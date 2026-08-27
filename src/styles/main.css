@@ -584,6 +584,67 @@ body {
   font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; opacity: .55; font-weight: 700;
 }
 
+/* --------------------------- case study narrative ---------------------------- */
+
+.cs-chapter { display: flex; align-items: baseline; gap: .85rem; }
+.cs-chapter .num {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: .8rem; opacity: .4; letter-spacing: .06em; flex: none;
+}
+
+.cs-lead {
+  font-size: clamp(1.05rem, 1.9vw, 1.35rem);
+  line-height: 1.55;
+  max-width: 44ch;
+  opacity: .85;
+}
+
+.cs-quoteband { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+@media (min-width: 900px) { .cs-quoteband { grid-template-columns: repeat(3, 1fr); } }
+.cs-quoteband blockquote { border: 0; padding: 0; }
+.cs-quoteband p {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1.28; letter-spacing: -0.01em;
+}
+.cs-quoteband cite {
+  display: block; margin-top: .9rem; font-style: normal;
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; opacity: .5; font-weight: 700;
+}
+
+details.cs-more {
+  border-top: 2.5px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-bottom: 2.5px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+details.cs-more + details.cs-more { border-top: 0; }
+details.cs-more > summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 1.15rem 0;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(.98rem, 1.6vw, 1.12rem);
+  transition: opacity .25s;
+}
+details.cs-more > summary::-webkit-details-marker { display: none; }
+details.cs-more > summary:hover { opacity: .65; }
+details.cs-more > summary .hint {
+  font-family: var(--font-sans); font-weight: 600;
+  font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; opacity: .5;
+  text-align: right;
+}
+details.cs-more > summary .mark {
+  flex: none; width: 1.9rem; height: 1.9rem; border-radius: 999px;
+  border: 2.5px solid currentColor;
+  display: grid; place-items: center; font-size: 1rem; line-height: 1;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+details[open].cs-more > summary .mark { transform: rotate(45deg); }
+.cs-more-body { padding-bottom: 2.5rem; }
+.cs-more-body > * + * { margin-top: 1.5rem; }
+.cs-more-body h4 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 1.02rem; margin-top: 2rem;
+}
+
 /* ------------------------------ contact form -------------------------------- */
 
 .field3 {

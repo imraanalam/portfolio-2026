@@ -271,6 +271,16 @@ function pageEnter() {
   }
 }
 
+function initDisclosures() {
+  const items = document.querySelectorAll('details.cs-more');
+  if (!items.length) return;
+  items.forEach((d) => {
+    d.addEventListener('toggle', () => {
+      ScrollTrigger.refresh();
+    });
+  });
+}
+
 function initPageExit() {
   const veil = document.querySelector('.circle-veil');
   document.addEventListener('click', (e) => {
@@ -313,6 +323,7 @@ initCursor();
 initClock();
 initCopy();
 initPageExit();
+initDisclosures();
 
 document.fonts.ready.then(() => pageEnter());
 window.addEventListener('load', () => ScrollTrigger.refresh());
