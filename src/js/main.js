@@ -20,6 +20,7 @@ const THEMES = {
   teal: { bg: '#0e8584', fg: '#fff8f0' },
   pink: { bg: '#e0388c', fg: '#fff8f0' },
   navy: { bg: '#182a9e', fg: '#fff8f0' },
+  violet: { bg: '#5b2fe0', fg: '#fff8f0' },
 };
 
 /* ------------------------------ smooth scroll ------------------------------ */
