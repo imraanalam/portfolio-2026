@@ -34,7 +34,7 @@ export default function About() {
     <Layout current="about">
       <section className="page-head">
         <div className="page-head-lattice" aria-hidden="true">
-          <Lattice state="stack" cols={18} rows={9} className="lattice" seed={5} />
+          <Lattice state="stack" autoFit className="lattice" seed={5} />
         </div>
         <div className="wrap">
           <p className="t-meta">About</p>

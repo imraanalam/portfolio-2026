@@ -405,6 +405,25 @@ html.no-js [data-split] {
   pointer-events: none;
 }
 
+/* Ambient instances fade out on every edge rather than stopping at one.
+   A decorative texture with a hard rectangular boundary reads as cropped,
+   and it is the boundary that reads that way, not the cells: whatever the
+   layout does near the edge is invisible by the time it gets there. The
+   hero specimen is deliberately excluded, because it is a framed object. */
+.page-head-lattice .lattice,
+.cs-hero-lattice .lattice,
+.system-teaser-lattice .lattice,
+.site-footer-lattice .lattice {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+
 /* ==========================================================================
    Footer
    The close of the argument, not a utility strip.
@@ -1040,7 +1059,6 @@ html.no-js [data-split] {
   inset: 0;
   z-index: -1;
   opacity: 0.6;
-  mask-image: linear-gradient(to bottom, transparent, #000 40%, transparent);
 }
 .system-teaser-inner {
   display: grid;
@@ -1095,7 +1113,6 @@ html.no-js [data-split] {
   inset: 0;
   z-index: -1;
   opacity: 0.7;
-  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 25%, transparent 80%);
 }
 .page-head-title {
   margin: 0.5rem 0 0;
@@ -2001,7 +2018,6 @@ html.no-js [data-split] {
   inset: 0;
   z-index: -1;
   opacity: 0.55;
-  mask-image: radial-gradient(ellipse 85% 75% at 45% 40%, #000 25%, transparent 78%);
 }
 .cs-back {
   border-bottom: 1px solid currentColor;

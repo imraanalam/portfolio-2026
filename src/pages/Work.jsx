@@ -44,7 +44,7 @@ export default function Work() {
     <Layout current="work">
       <section className="page-head">
         <div className="page-head-lattice" aria-hidden="true">
-          <Lattice state="table" cols={20} rows={8} className="lattice" seed={19} />
+          <Lattice state="table" autoFit className="lattice" seed={19} />
         </div>
         <div className="wrap">
           <p className="t-meta">Work · {PROJECTS.length} case studies</p>

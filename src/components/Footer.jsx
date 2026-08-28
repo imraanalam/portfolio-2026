@@ -38,7 +38,7 @@ export default function Footer({ minimal = false }) {
     <footer className={`site-footer${minimal ? ' is-minimal' : ''}`}>
       {!minimal && (
         <div className="site-footer-lattice" aria-hidden="true">
-          <Lattice state="line" cols={24} rows={4} className="lattice" seed={12} />
+          <Lattice state="line" autoFit className="lattice" seed={12} />
         </div>
       )}
 

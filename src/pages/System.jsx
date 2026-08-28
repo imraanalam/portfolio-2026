@@ -84,7 +84,7 @@ export default function System() {
     <Layout current="system">
       <section className="page-head">
         <div className="page-head-lattice" aria-hidden="true">
-          <Lattice state="scale" cols={20} rows={9} className="lattice" seed={3} />
+          <Lattice state="scale" autoFit className="lattice" seed={3} />
         </div>
         <div className="wrap">
           <p className="t-meta">Design system</p>

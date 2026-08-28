@@ -59,7 +59,7 @@ export default function Contact() {
     <Layout current="contact" footer="minimal">
       <section className="page-head contact-head">
         <div className="page-head-lattice" aria-hidden="true">
-          <Lattice state="line" cols={22} rows={10} className="lattice" seed={44} />
+          <Lattice state="line" autoFit className="lattice" seed={44} />
         </div>
         <div className="wrap">
           <p className="t-meta">Contact · usually replies within a day</p>

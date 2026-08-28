@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { gsap, EASE, prefersReducedMotion, hasFinePointer } from '@/utils/motion';
 
 /**
@@ -19,6 +19,9 @@ import { gsap, EASE, prefersReducedMotion, hasFinePointer } from '@/utils/motion
    aspect. A fixed 2:1 box cropped under "slice" and the cells drifted out of
    register with the panel behind them. */
 const UNIT = 100;
+/* Breathing room around the grid. Some states place cells beyond the nominal
+   bounds by design, and without this the container slices them. */
+const PAD = 60;
 const DEFAULT_CELL = 26; // unit cell edge, scaled per state
 
 
@@ -78,14 +81,23 @@ const LAYOUTS = {
     const row = Math.floor(i / g.cols);
     const bx = Math.min(2, Math.floor(col / Math.ceil(g.cols / 3)));
     const by = Math.min(1, Math.floor(row / Math.ceil(g.rows / 2)));
-    const bw = g.w / 3;
-    const bh = g.h / 2;
+
+    /* Laid out inside an inset area, and each block is a fraction of its own
+       cell, so a block can never reach the edge. An earlier version derived
+       the block from the full width and relied on a clamp to rein it in,
+       which left the outer blocks sliced by the container. Bounded by
+       construction is the version that cannot regress. */
+    const inset = g.cw * 0.6;
+    const areaW = g.w - inset * 2;
+    const areaH = g.h - inset * 2;
+    const bw = areaW / 3;
+    const bh = areaH / 2;
+
     return {
-      // A small per-row offset keeps it reading as stacked cards, not one slab.
-      x: (bx + 0.5) * bw + (row % 3) * 7,
-      y: (by + 0.5) * bh + (col % 2) * 5,
-      sx: (bw * 0.68) / g.cell,
-      sy: (bh * 0.52) / g.cell,
+      x: inset + (bx + 0.5) * bw,
+      y: inset + (by + 0.5) * bh,
+      sx: (bw * 0.8) / g.cell,
+      sy: (bh * 0.66) / g.cell,
       o: 0.07,
       rot: 0,
     };
@@ -113,17 +125,53 @@ const LAYOUTS = {
 
 export default function Lattice({
   state = 'grid',
-  cols = 20,
-  rows = 10,
+  cols: colsProp = 20,
+  rows: rowsProp = 10,
   parallax = false,
   className = '',
   seed = 7,
   // Larger cells turn the motif from a background texture into an object you
   // look at. The hero uses this; ambient instances keep the default.
   cell = DEFAULT_CELL,
+  /* Ambient instances fill a container whose aspect has nothing to do with
+     cols/rows. Under "slice" the SVG scales to cover and crops, which slices
+     the edge cells in half. autoFit derives the grid from the container
+     instead, so the viewBox matches it and nothing is ever cut off. */
+  autoFit = false,
 }) {
   const groupRef = useRef(null);
+  const svgRef = useRef(null);
   const cellRefs = useRef([]);
+  const [fit, setFit] = useState(null);
+
+  useEffect(() => {
+    if (!autoFit) return undefined;
+    const host = svgRef.current?.parentElement;
+    if (!host) return undefined;
+
+    const measure = (w, h) => {
+      if (!w || !h) return;
+      // One cell every ~66px keeps the texture at a consistent density
+      // whatever the container turns out to be.
+      const PITCH = 66;
+      const c = Math.max(6, Math.min(36, Math.round(w / PITCH)));
+      const r = Math.max(3, Math.min(20, Math.round(h / PITCH)));
+      setFit((prev) => (prev && prev.cols === c && prev.rows === r ? prev : { cols: c, rows: r }));
+    };
+
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      measure(width, height);
+    });
+    ro.observe(host);
+    const rect = host.getBoundingClientRect();
+    measure(rect.width, rect.height);
+
+    return () => ro.disconnect();
+  }, [autoFit]);
+
+  const cols = autoFit && fit ? fit.cols : colsProp;
+  const rows = autoFit && fit ? fit.rows : rowsProp;
 
   const geom = useMemo(() => {
     const w = cols * UNIT;
@@ -161,8 +209,20 @@ export default function Lattice({
     const ctx = gsap.context(() => {
       cells.forEach((node, i) => {
         const t = layout(i, geom);
+
+        /* Keep every cell inside the viewBox. Several states place cells
+           beyond it by design: scattered offsets by almost two cells, and a
+           stack block is a third of the width. Without this the edge cells
+           are sliced by the container and the motif looks cut off. Clamped
+           against the cell's own scaled half-size, so it is the visible edge
+           that is bounded, not the centre point. */
+        const halfW = (geom.cell * Math.abs(t.sx)) / 2;
+        const halfH = (geom.cell * Math.abs(t.sy)) / 2;
+        const x = Math.min(Math.max(t.x, halfW), geom.w - halfW);
+        const y = Math.min(Math.max(t.y, halfH), geom.h - halfH);
+
         gsap.to(node, {
-          x: t.x, y: t.y,
+          x, y,
           scaleX: t.sx, scaleY: t.sy,
           rotation: t.rot,
           opacity: t.o,
@@ -202,14 +262,19 @@ export default function Lattice({
 
   return (
     <svg
+      ref={svgRef}
       className={className}
-      viewBox={`0 0 ${geom.w} ${geom.h}`}
-      preserveAspectRatio="xMidYMid slice"
+      viewBox={`${-PAD} ${-PAD} ${geom.w + PAD * 2} ${geom.h + PAD * 2}`}
+      /* autoFit already matches the container, so stretching to it is exact
+         to within one rounded cell and never crops. Fixed instances keep
+         slice, where the caller has matched the aspect deliberately. */
+      preserveAspectRatio={autoFit ? 'none' : 'xMidYMid slice'}
       aria-hidden="true"
       focusable="false"
     >
       <g ref={groupRef}>
         {Array.from({ length: count }, (_, i) => {
+          // Grid is always inside the box, so no clamp needed for first paint.
           const t = LAYOUTS.grid(i, geom);
           return (
             <rect
@@ -222,7 +287,7 @@ export default function Lattice({
               rx={Math.max(1.5, cell * 0.14)}
               fill={accents.has(i) ? 'var(--lattice-active)' : 'var(--lattice-idle)'}
               opacity={t.o}
-              style={{ transform: `translate(${t.x}px, ${t.y}px)` }}
+              transform={`translate(${t.x} ${t.y})`}
             />
           );
         })}

@@ -15,7 +15,7 @@ export default function SystemTeaser() {
   return (
     <section className="system-teaser">
       <div className="system-teaser-lattice" aria-hidden="true">
-        <Lattice state="scale" cols={18} rows={8} className="lattice" seed={31} />
+        <Lattice state="scale" autoFit className="lattice" seed={31} />
       </div>
 
       <div className="wrap system-teaser-inner">

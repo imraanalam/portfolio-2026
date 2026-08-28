@@ -19,7 +19,7 @@ export function CSHero({ project }) {
   return (
     <section className="cs-hero">
       <div className="cs-hero-lattice" aria-hidden="true">
-        <Lattice state="stack" cols={20} rows={10} className="lattice" seed={11} />
+        <Lattice state="stack" autoFit className="lattice" seed={11} />
       </div>
       <div className="wrap">
         <p className="t-meta">
