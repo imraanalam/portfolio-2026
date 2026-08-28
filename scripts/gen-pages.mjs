@@ -11,6 +11,7 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PROJECTS } from '../src/data/projects.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://imraan.co.in';
@@ -23,7 +24,7 @@ export const PAGES = [
     entry: '/src/entries/home.jsx',
     title: 'Imraan Alam · Product Designer · Design Systems & B2B SaaS',
     description:
-      'Product designer working on B2B and SaaS systems that got too complex to use. Design systems, complex data interfaces and research-led product work for IKEA, Kaiser Permanente, Shipeezi and Z2Data.',
+      'Product designer working on B2B and SaaS systems that got too complex to use. Design systems, complex data interfaces and research-led product work.',
     ogTitle: 'Imraan Alam · Product Designer',
     ogDescription: 'Product design for systems that got too complex to use.',
     preloadSerif: true,
@@ -56,7 +57,7 @@ export const PAGES = [
     entry: '/src/entries/system.jsx',
     title: 'Design system · Imraan Alam',
     description:
-      'The tokens, type scale, spacing and components this site is built from, documented live with the design decision, usage and accessibility behaviour behind each one.',
+      'The tokens, type scale, spacing and components this site is built from, documented live from the stylesheet it actually runs on.',
     ogTitle: 'The design system behind this site',
     ogDescription: 'Not a screenshot of a component library. The real thing, documented.',
   },
@@ -153,7 +154,22 @@ ${p.person ? personLd : ''}
 `;
 }
 
-for (const p of PAGES) {
+/* Case studies derive their head tags from the project data, so a project's
+   framing is written once and cannot drift between the index and its page. */
+const CASE_STUDIES = PROJECTS.filter((p) => p.migrated).map((p) => ({
+  file: `work/${p.slug}.html`,
+  url: p.href,
+  entry: `/src/entries/work-${p.slug}.jsx`,
+  title: `${p.client} · ${p.shortTitle} · Imraan Alam`,
+  description: p.argument,
+  ogTitle: `${p.client} · ${p.title}`,
+  // og description can run longer than the meta one; search snippets cap ~160.
+  ogDescription: p.argument,
+  ogImage: `/images/covers/${p.slug}.webp`,
+  preloadSerif: true,
+}));
+
+for (const p of [...PAGES, ...CASE_STUDIES]) {
   const out = resolve(root, p.file);
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, template(p));

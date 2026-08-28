@@ -1,340 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IKEA · Supply chain traceability platform · Imraan Alam</title>
-  <meta name="description" content="Case study: designing a raw material traceability platform for IKEA, replacing spreadsheets and email threads with a live record of timber and plants moving across continents." />
-  <meta property="og:title" content="IKEA · Supply chain traceability platform" />
-  <meta property="og:description" content="Tracing raw materials from forest to facility, for twelve different kinds of user." />
-  <meta property="og:image" content="/images/covers/ikea.webp" />
+
+  <title>IKEA · Supply chain traceability · Imraan Alam</title>
+  <meta name="description" content="Twelve roles needed to see where a material was, and the record had to answer all twelve questions without being reorganised for each." />
+  <link rel="canonical" href="https://imraan.co.in/work/ikea.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://imraan.co.in/work/ikea.html" />
+  <meta property="og:title" content="IKEA · Tracing raw materials from forest to facility" />
+  <meta property="og:description" content="Twelve roles needed to see where a material was, and the record had to answer all twelve questions without being reorganised for each." />
+  <meta property="og:image" content="https://imraan.co.in/images/covers/ikea.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IKEA · Tracing raw materials from forest to facility" />
+  <meta name="twitter:description" content="Twelve roles needed to see where a material was, and the record had to answer all twelve questions without being reorganised for each." />
+  <meta name="twitter:image" content="https://imraan.co.in/images/covers/ikea.webp" />
+
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)" />
+
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script>document.documentElement.classList.add('js')</script>
-  <script type="module" crossorigin src="/assets/lenis-CgRStV-j.js"></script>
-  <script type="module" crossorigin src="/assets/main-CgsA1K2p.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-CxlH9N_4.css">
+
+  <link rel="preload" href="/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Applied before first paint so the correct theme never flashes. -->
+  <script>
+    document.documentElement.classList.remove('no-js');
+    try {
+      var t = localStorage.getItem('ia-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="/assets/ikea-DNeNltKB.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/Layout-pDzMTDPo.js">
+  <link rel="modulepreload" crossorigin href="/assets/projects-B90qv-lK.js">
+  <link rel="modulepreload" crossorigin href="/assets/CaseStudy-C3CAGW9O.js">
+  <link rel="stylesheet" crossorigin href="/assets/Layout-D84QxuNh.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="circle-veil cover" aria-hidden="true"></div>
-
-  <div class="pre3" aria-hidden="true">
-    <div class="bands"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="pre-word">imraan alam©</div>
-  </div>
-
-  <header class="cap-header" data-header>
-    <a class="cap-logo" href="/">ia©</a>
-    <nav class="contents" aria-label="Primary">
-      <a class="cap-link" href="/work/" aria-current="page">Work</a>
-      <a class="cap-link" href="/about.html">About</a>
-      <a class="cap-link" href="/contact.html">Contact</a>
-    </nav>
-  </header>
-
-  <main id="main">
-
-    <!-- ============================== HERO ============================== -->
-    <section data-theme="navy">
-      <div class="wrap3 pb-20 pt-40 md:pt-48">
-        <p class="kicker mb-6" data-rv><a class="link-und" href="/work/">Work</a> · 03 of 06 · 2024</p>
-        <h1 class="t-display t-page max-w-4xl" data-sp>
-          A traceability platform for
-          <span class="squig">IKEA<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 25 4 50 12 T 100 11 T 150 12 T 197 8"/></svg></span>
-        </h1>
-        <p class="t-lede mt-8 max-w-2xl opacity-90" data-rv data-delay="0.25">
-          Timber and plants move across continents before they reach a store. Twelve
-          roles needed to see where a material was, and nobody could. Four months from
-          discovery to delivery, as the only designer in an eight-person squad.
-        </p>
-        <div class="cs3-meta mt-10" data-rv-group>
-          <span class="chip">UI/UX Designer (solo)</span>
-          <span class="chip">4 months · 2024</span>
-          <span class="chip">Supply chain · B2B</span>
-          <span class="chip">8-person Agile squad</span>
-        </div>
-        <div class="mt-14" data-pop>
-          <div class="shot3" style="border-color:rgba(255,248,240,.35)">
-            <img src="/images/ikea/04.webp" alt="The Tracing Events screen: a searchable list of lot and batch cards beside a linked chain of transformation events, each showing date, transaction ID, unit of measure, facility, organisation and attachment" loading="eager" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ INTRO ============================ -->
-    <section data-theme="ink" class="on-dark-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="cs-lead max-w-3xl" data-rv>
-          In this case study I describe how I replaced a supply chain that lived in
-          spreadsheets and email threads with a single platform where any raw material
-          can be traced from forest to facility.
-        </p>
-        <p class="cs-lead mt-6 max-w-3xl opacity-70" data-rv>
-          I start with the twelve user types the platform had to serve at once. Then the
-          research that turned complaints into requirements, and the one screen that took
-          most of the design time.
-        </p>
-
-        <div class="mt-20 grid gap-12 md:grid-cols-12">
-          <div class="md:col-span-4">
-            <p class="kicker" data-rv>Context</p>
-            <div class="cs-body mt-5 opacity-75" data-rv-group>
-              <p>IKEA staff and vendors had no live view of the raw materials moving through the supply chain. An audit found tracking gaps, alerting scattered across email, and a heavy manual reporting burden.</p>
-            </div>
-          </div>
-          <div class="md:col-span-4">
-            <p class="kicker" data-rv>My objective</p>
-            <div class="cs-body mt-5 opacity-75" data-rv-group>
-              <p>One internal platform where teams and vendors trace materials live, built to WCAG accessibility standards, delivered in four months.</p>
-            </div>
-          </div>
-          <div class="md:col-span-4">
-            <p class="kicker" data-rv>My role</p>
-            <div class="cs-body mt-5 opacity-75" data-rv-group>
-              <p>Solo designer inside an eight-person Agile squad. Research, information architecture, interaction design and high-fidelity UI, through to handoff.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ PROBLEMS ============================ -->
-    <section data-theme="paper" class="on-light-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>Research</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          Everyone described the same gap in different vocabulary.
-        </h2>
-        <p class="cs-lead mt-8" data-rv>
-          Structured interviews with a Supply Chain Manager, a Procurement Director and an
-          Operations Manager surfaced four problems that kept recurring.
-        </p>
-
-        <div class="cs-cards two mt-12" data-rv-group>
-          <article class="cs-card">
-            <h4>Visibility lived in spreadsheets</h4>
-            <p>The current location of a material was knowable, but only by asking someone who would then check a file. Nothing was queryable.</p>
-          </article>
-          <article class="cs-card">
-            <h4>Alerting was fragmented</h4>
-            <p>Exceptions arrived as email, to whoever happened to be on a thread. There was no way to subscribe to a condition rather than a conversation.</p>
-          </article>
-          <article class="cs-card">
-            <h4>Reporting was manual</h4>
-            <p>Compliance reporting meant assembling a document by hand from several sources, which is slow, and which is also where errors enter.</p>
-          </article>
-          <article class="cs-card">
-            <h4>Twelve roles, one platform</h4>
-            <p>Warehouse managers, logistics coordinators, QA inspectors, compliance officers and sustainability managers all needed the same data for different reasons.</p>
-          </article>
-        </div>
-
-        <figure class="cs-fig mt-16" data-pop>
-          <div class="shot3"><img src="/images/ikea/stakeholders.webp" alt="Stakeholder map of twelve IKEA user types, each with a distinct reason to open the platform" loading="lazy" /></div>
-          <figcaption>Twelve roles mapped before any interface work, each with a different reason to open the same record.</figcaption>
-        </figure>
-
-        <div class="cs-callout mt-16 max-w-4xl" data-rv>
-          <p>Twelve user types is not twelve interfaces. It means one record has to answer twelve different questions without being reorganised for each of them.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ REQUIREMENTS ============================ -->
-    <section data-theme="paper" class="on-light-section">
-      <div class="wrap3 pb-24 md:pb-32">
-        <p class="kicker" data-rv>From research to requirements</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          A complaint is not a requirement until you write down what it implies.
-        </h2>
-        <p class="cs-lead mt-8" data-rv>
-          I ran every finding through a pain point, need and expectation matrix, so that no
-          design decision rested on a paraphrase of what somebody said in a room.
-        </p>
-
-        <figure class="cs-fig mt-14" data-pop>
-          <div class="shot3"><img src="/images/ikea/research.webp" alt="The pain points to needs to expectations matrix, translating interview findings into design requirements" loading="lazy" /></div>
-          <figcaption>"Difficulty locating materials" becomes "real-time location updates" becomes a requirement the build can be checked against.</figcaption>
-        </figure>
-
-        <p class="mt-14 max-w-3xl opacity-75" data-rv>
-          The value of the matrix was not the translation. It was that a requirement could be
-          traced back to the person who raised it, which settled several later arguments about
-          whether something was necessary.
-        </p>
-      </div>
-    </section>
-
-    <!-- ============================ THE HARD SCREEN ============================ -->
-    <section data-theme="navy">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>The design</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          One screen took most of the four months.
-        </h2>
-        <p class="cs-lead mt-8 max-w-3xl" data-rv>
-          Every material carries a history: date, transaction ID, facility, organisation,
-          event type, quantity, unit of measure and attachments. All of it matters to
-          somebody, and all of it on screen at once is unreadable. This is the whole
-          problem of the product in one component.
-        </p>
-
-        <figure class="cs-fig mt-14" data-pop>
-          <div class="shot3"><img src="/images/ikea/exploration.webp" alt="Several explored layouts for the traceability event card, evaluated for scannability and behaviour at smaller screen sizes" loading="lazy" /></div>
-          <figcaption>Compact header row, expandable panel, grouped key and value table. Each dropped for a specific reason.</figcaption>
-        </figure>
-
-        <div class="cs-cards two mt-16" data-rv-group>
-          <article class="cs-card">
-            <h4>What I dropped</h4>
-            <span class="role">Compact rows and expandable panels</span>
-            <p>A compact row fits more events on screen and forces every field into an abbreviation. Users then learn a private vocabulary, which is fine until a vendor opens it.</p>
-            <p>An expandable panel keeps the list short and hides the comparison. The question people actually ask is what changed between two events, and that is impossible when only one can be open.</p>
-          </article>
-          <article class="cs-card">
-            <h4>What shipped</h4>
-            <span class="role">A labelled event card in a linked chain</span>
-            <p>Every field carries its label permanently, so nothing has to be memorised or learned. Attachments are visible at the event they belong to rather than collected elsewhere.</p>
-            <p>Cards are joined into the transformation chain that produced them, so dried wood becoming board becoming a finished box reads as one lineage rather than five unrelated rows.</p>
-          </article>
-        </div>
-
-        <div class="cs-callout mt-16 max-w-4xl" data-rv>
-          <p>Density is not the goal in a traceability tool. Being able to defend the record to an auditor is the goal, and that needs labels present, not inferred.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ WHAT SHIPPED ============================ -->
-    <section data-theme="paper" class="on-light-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>What shipped</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          Forest to facility, in one searchable record.
-        </h2>
-
-        <figure class="cs-fig mt-14" data-pop>
-          <div class="shot3"><img src="/images/ikea/tracing.webp" alt="The final Tracing Events view and Products table, with searchable material history by batch and serial number" loading="lazy" /></div>
-          <figcaption>Tracing Events and a 130+ entry Products table, searchable by batch and serial number.</figcaption>
-        </figure>
-
-        <div class="mt-16 grid gap-12 md:grid-cols-12">
-          <div class="md:col-span-6">
-            <h3 class="t-display t-card" data-sp>The platform</h3>
-            <div class="cs-body mt-5 opacity-80" data-rv-group>
-              <p>A searchable Tracing Events view, a Products table of 130+ entries, a real-time dashboard, facility management, a configurable alert centre and one-click compliance reports.</p>
-              <p>Manual spreadsheet reporting was replaced by scheduled automated reports, and email alerting was consolidated into one place where a person subscribes to a condition rather than a thread.</p>
-            </div>
-          </div>
-          <div class="md:col-span-6">
-            <h3 class="t-display t-card" data-sp>Accessibility was a requirement, not a pass</h3>
-            <div class="cs-body mt-5 opacity-80" data-rv-group>
-              <p>WCAG was in the brief, which meant contrast, keyboard paths and semantics were designed in rather than retrofitted before launch.</p>
-              <p>On a screen this dense that constraint helped. It ruled out the colour-only status indicators and the tightly packed rows I would otherwise have been tempted by.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ RESULTS ============================ -->
-    <section data-theme="ink" class="on-dark-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>Results</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          What shipped, and what I can defend.
-        </h2>
-
-        <div class="stat-pills mt-12" data-rv-group>
-          <div class="stat-pill"><span class="n"><span data-counter="12">0</span></span><span class="l">User types served</span></div>
-          <div class="stat-pill"><span class="n"><span data-counter="130">0</span>+</span><span class="l">Products traced</span></div>
-          <div class="stat-pill"><span class="n"><span data-counter="4">0</span>mo</span><span class="l">Discovery to delivery</span></div>
-          <div class="stat-pill"><span class="n">WCAG</span><span class="l">Built to standard</span></div>
-        </div>
-
-        <div class="mt-20 grid gap-x-12 gap-y-14 md:grid-cols-2">
-          <div>
-            <h3 class="t-display t-card" data-sp>Reporting</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>Manual spreadsheet assembly was replaced by scheduled automated reports and one-click compliance exports. This is the change I am most confident in, because the manual process it replaced no longer exists.</p>
-            </div>
-          </div>
-          <div>
-            <h3 class="t-display t-card" data-sp>Alerting</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>Scattered email notifications became one configurable alert centre. People subscribe to conditions rather than depending on being included on a thread.</p>
-            </div>
-          </div>
-          <div>
-            <h3 class="t-display t-card" data-sp>Validation</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>Usability sessions with staff and vendors ran before release and changed the final workflows. The event card in particular went through several rounds because of what those sessions surfaced.</p>
-            </div>
-          </div>
-          <div>
-            <h3 class="t-display t-card" data-sp>What I won't claim</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>A number for adoption or vendor satisfaction. Feedback in sessions was positive and I did not run a measured study, so a figure here would be decoration rather than evidence.</p>
-            </div>
-          </div>
-        </div>
-
-        <blockquote class="mt-20 max-w-4xl" data-sp>
-          <p class="quote3"><span class="q">“</span>This is the first time I've seen our
-          supply chain this clearly.<span class="q">”</span></p>
-          <footer class="kicker mt-6">IKEA stakeholder, usability session</footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- ============================ NEXT ============================ -->
-    <section data-theme="ink" class="on-dark-section">
-      <div class="wrap3 pb-24 md:pb-32">
-        <div class="grid gap-10 md:grid-cols-12">
-          <div class="md:col-span-7">
-            <p class="kicker" data-rv>What I'd do next</p>
-            <h2 class="t-display t-section mt-6" data-sp>
-              Twelve roles still share one default view.
-            </h2>
-          </div>
-          <div class="cs-body opacity-75 md:col-span-4 md:col-start-9" data-rv-group>
-            <p>A QA inspector and a sustainability manager open the same record for different reasons, and both currently scan past most of it. Saved views per role would be the cheapest next improvement, built from what each role actually filters on rather than from what we assumed in the stakeholder map.</p>
-            <p>After that, instrument the search. Which materials get looked up, and which searches return nothing, would tell us more about the gaps than another round of interviews.</p>
-          </div>
-        </div>
-
-        <a class="next3 mt-24" href="/work/petsworld.html">
-          <p class="kicker justify-center" data-rv>Next case study · 04 of 06</p>
-          <p class="t-display t-section mt-4">eCommerce app for Petsworld →</p>
-        </a>
-      </div>
-    </section>
-
-    <footer data-theme="blue">
-      <div class="wrap3 pb-10 pt-24 md:pt-32">
-        <p class="kicker" data-rv>Got a project in mind?</p>
-        <h2 class="t-display t-page mt-5" data-sp>
-          Let's make it
-          <span class="squig">feel simple<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 25 4 50 12 T 100 11 T 150 12 T 197 8"/></svg></span>
-        </h2>
-        <div class="mt-10" data-pop>
-          <a class="email-pill" href="mailto:imraan.ux@gmail.com">imraan.ux@gmail.com</a>
-        </div>
-        <div class="soft-line mt-16 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-sm font-semibold">
-          <span class="opacity-80">© 2026 Imraan Alam</span>
-          <span class="flex gap-5">
-            <a class="link-und" href="https://www.linkedin.com/in/imraanalam/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="link-und" href="https://dribbble.com/imraanalam" target="_blank" rel="noopener">Dribbble</a>
-            <a class="link-und" href="/imraan-alam-cv.pdf" target="_blank" rel="noopener">CV</a>
-          </span>
-          <span class="opacity-80">Hyderabad · <span data-time>·</span></span>
-        </div>
-      </div>
-    </footer>
-
-  </main>
+  <div id="root"></div>
 </body>
 </html>

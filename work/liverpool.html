@@ -1,280 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liverpool · Mobile POS for shop floor sales reps · Imraan Alam</title>
-  <meta name="description" content="Case study: a mobile point of sale for Liverpool sales reps, designed so a sale can be closed beside the customer instead of at a fixed till." />
-  <meta property="og:title" content="Liverpool · Mobile POS for shop floor sales reps" />
-  <meta property="og:description" content="Designing a till that walks, for staff who lose the sale by walking away from it." />
-  <meta property="og:image" content="/images/covers/liverpool.webp" />
+
+  <title>Liverpool · Mobile POS for the shop floor · Imraan Alam</title>
+  <meta name="description" content="A rep who has to walk a customer to a till often arrives without them. Every decision was settled on seconds." />
+  <link rel="canonical" href="https://imraan.co.in/work/liverpool.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://imraan.co.in/work/liverpool.html" />
+  <meta property="og:title" content="Liverpool · A till that walks the shop floor" />
+  <meta property="og:description" content="A rep who has to walk a customer to a till often arrives without them. Every decision was settled on seconds." />
+  <meta property="og:image" content="https://imraan.co.in/images/covers/liverpool.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Liverpool · A till that walks the shop floor" />
+  <meta name="twitter:description" content="A rep who has to walk a customer to a till often arrives without them. Every decision was settled on seconds." />
+  <meta name="twitter:image" content="https://imraan.co.in/images/covers/liverpool.webp" />
+
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)" />
+
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script>document.documentElement.classList.add('js')</script>
-  <script type="module" src="/src/js/main.js"></script>
+
+  <link rel="preload" href="/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Applied before first paint so the correct theme never flashes. -->
+  <script>
+    document.documentElement.classList.remove('no-js');
+    try {
+      var t = localStorage.getItem('ia-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="circle-veil cover" aria-hidden="true"></div>
-
-  <div class="pre3" aria-hidden="true">
-    <div class="bands"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="pre-word">imraan alam©</div>
-  </div>
-
-  <header class="cap-header" data-header>
-    <a class="cap-logo" href="/">ia©</a>
-    <nav class="contents" aria-label="Primary">
-      <a class="cap-link" href="/work/" aria-current="page">Work</a>
-      <a class="cap-link" href="/about.html">About</a>
-      <a class="cap-link" href="/contact.html">Contact</a>
-    </nav>
-  </header>
-
-  <main id="main">
-
-    <!-- ============================== HERO ============================== -->
-    <section data-theme="pink">
-      <div class="wrap3 pb-20 pt-40 md:pt-48">
-        <p class="kicker mb-6" data-rv><a class="link-und" href="/work/">Work</a> · 06 of 06 · 2023</p>
-        <h1 class="t-display t-page max-w-4xl" data-sp>
-          A mobile POS for
-          <span class="squig">Liverpool<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 25 4 50 12 T 100 11 T 150 12 T 197 8"/></svg></span>
-        </h1>
-        <p class="t-lede mt-8 max-w-2xl opacity-90" data-rv data-delay="0.25">
-          A sales rep who has to walk a customer to a till often arrives without them.
-          Orders, product lookup and personal performance, in the rep's hand, on the
-          floor. Two months, concept to handoff.
-        </p>
-        <div class="cs3-meta mt-10" data-rv-group>
-          <span class="chip">UI/UX Designer (solo)</span>
-          <span class="chip">2 months · 2023</span>
-          <span class="chip">Retail · B2B</span>
-          <span class="chip">Mobile POS</span>
-        </div>
-        <div class="mt-14" data-pop>
-          <div class="shot3" style="border-color:rgba(255,248,240,.35)">
-            <img src="/images/liverpool/01.webp" alt="Mobile POS app screens covering product search, checkout and the rep performance dashboard" loading="eager" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ INTRO ============================ -->
-    <section data-theme="ink" class="on-dark-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="cs-lead max-w-3xl" data-rv>
-          In this case study I describe a short project with one clear constraint. A shop
-          floor rep has a customer's attention for a limited time, and every second the
-          interface takes is borrowed from that.
-        </p>
-
-        <div class="mt-20 grid gap-12 md:grid-cols-12">
-          <div class="md:col-span-4">
-            <p class="kicker" data-rv>Context</p>
-            <div class="cs-body mt-5 opacity-75" data-rv-group>
-              <p>Liverpool's reps worked the floor but could not transact on it. Order workflows were long, product lookup was slow, and a rep had no view of their own performance.</p>
-            </div>
-          </div>
-          <div class="md:col-span-4">
-            <p class="kicker" data-rv>My objective</p>
-            <div class="cs-body mt-5 opacity-75" data-rv-group>
-              <p>Equip a rep to close a sale where the conversation is happening, without walking the customer anywhere.</p>
-            </div>
-          </div>
-          <div class="md:col-span-4">
-            <p class="kicker" data-rv>My role</p>
-            <div class="cs-body mt-5 opacity-75" data-rv-group>
-              <p>Solo designer, concept through to annotated handoff, working across distributed teams in Agile sprints.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ PROBLEMS ============================ -->
-    <section data-theme="paper" class="on-light-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>Research</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          I watched reps work before I asked them anything.
-        </h2>
-        <p class="cs-lead mt-8" data-rv>
-          Interviews with in-store sales staff and observation of daily routines found three
-          bottlenecks, all of which cost the sale at a different point in the conversation.
-        </p>
-
-        <div class="cs-cards three mt-12" data-rv-group>
-          <article class="cs-card">
-            <h4>Product lookup was slow</h4>
-            <p>A question about size or stock created a pause. Pauses are where a customer decides to think about it and come back.</p>
-          </article>
-          <article class="cs-card">
-            <h4>Payment flows confused</h4>
-            <p>The checkout sequence was long enough that reps hesitated to start it in front of a customer, which defeats the point of a mobile till.</p>
-          </article>
-          <article class="cs-card">
-            <h4>No performance visibility</h4>
-            <p>Reps could not see their own numbers, so the feedback loop on a good or bad day arrived days later from someone else.</p>
-          </article>
-        </div>
-
-        <div class="cs-callout mt-16 max-w-4xl" data-rv>
-          <p>In retail POS, speed is not a nice quality of the interface. It is the feature. Every design decision here was settled by asking which option costs the rep fewer seconds in front of a customer.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ THE WORK ============================ -->
-    <section data-theme="pink">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>The design</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          Four things a rep needs, and nothing between them.
-        </h2>
-        <p class="cs-lead mt-8 max-w-3xl" data-rv>
-          Product search, checkout, customer lookup and a live performance view. Each
-          reachable without leaving the conversation, because a rep who has to navigate
-          is a rep who has stopped selling.
-        </p>
-
-        <div class="mt-14 grid gap-8 md:grid-cols-2">
-          <div class="shot3" data-rv><img src="/images/liverpool/02.webp" alt="A sales rep handing the point of sale device to a customer" loading="lazy" /></div>
-          <div class="shot3 md:mt-14" data-rv><img src="/images/liverpool/03.webp" alt="The checkout flow on the mobile device" loading="lazy" /></div>
-        </div>
-
-        <div class="mt-16 grid gap-12 md:grid-cols-12">
-          <div class="md:col-span-6">
-            <h3 class="t-display t-card" data-sp>The device gets handed over</h3>
-            <div class="cs-body mt-5 opacity-85" data-rv-group>
-              <p>At payment the rep passes the device to the customer, which means part of this interface is used by someone who has never seen it and will see it once.</p>
-              <p>That screen had to be legible without any explanation, and it had to make it obvious what the customer is agreeing to. It is the only screen in the product with a genuinely cold audience.</p>
-            </div>
-          </div>
-          <div class="md:col-span-6">
-            <h3 class="t-display t-card" data-sp>Performance in the rep's hand</h3>
-            <div class="cs-body mt-5 opacity-85" data-rv-group>
-              <p>A real-time view of a rep's own sales was the feature staff responded to most in testing, and it is the one least connected to the original brief.</p>
-              <p>It costs almost nothing to build on top of transaction data that already exists, and it changes the tool from something a rep is given into something a rep uses on purpose.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ PILOT ============================ -->
-    <section data-theme="paper" class="on-light-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>Validation</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          Piloted on the floor, not in a meeting room.
-        </h2>
-        <p class="cs-lead mt-8" data-rv>
-          In-store pilot testing with real staff during real trading shaped the final
-          navigation and interface. A shop floor introduces conditions a usability lab
-          never will: noise, interruption, a queue forming, and a rep who is being watched
-          by the customer they are serving.
-        </p>
-
-        <p class="mt-8 max-w-3xl opacity-75" data-rv>
-          The clearest lesson was about micro-interactions. Confirmations that felt
-          unnecessary in review turned out to matter a great deal in front of a customer,
-          because a rep needs to know an action landed before they say it did out loud.
-        </p>
-      </div>
-    </section>
-
-    <!-- ============================ RESULTS ============================ -->
-    <section data-theme="ink" class="on-dark-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>Results</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          What shipped, and what I can defend.
-        </h2>
-
-        <div class="stat-pills mt-12" data-rv-group>
-          <div class="stat-pill"><span class="n"><span data-counter="4">0</span></span><span class="l">Core rep tasks</span></div>
-          <div class="stat-pill"><span class="n"><span data-counter="2">0</span>mo</span><span class="l">Concept to handoff</span></div>
-          <div class="stat-pill"><span class="n">Live</span><span class="l">Rep performance view</span></div>
-          <div class="stat-pill"><span class="n">Pilot</span><span class="l">Tested in store</span></div>
-        </div>
-
-        <div class="mt-20 grid gap-x-12 gap-y-14 md:grid-cols-2">
-          <div>
-            <h3 class="t-display t-card" data-sp>Where the sale happens</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>Reps can complete an order on the floor rather than walking a customer to a fixed till. That is a change in what is possible, not an improvement in degree, and it is the outcome I am most confident in.</p>
-            </div>
-          </div>
-          <div>
-            <h3 class="t-display t-card" data-sp>Order entry</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>Structured product search and a shortened checkout removed the free-text steps where entry errors were being introduced. Fewer places to mistype means fewer mistypes.</p>
-            </div>
-          </div>
-          <div>
-            <h3 class="t-display t-card" data-sp>Staff response</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>Feedback from pilot staff was positive on clarity from the first day, and the performance dashboard was the feature they asked to keep.</p>
-            </div>
-          </div>
-          <div>
-            <h3 class="t-display t-card" data-sp>What I won't claim</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>Numbers for checkout speed, error rates or conversion. This was a two-month engagement ending at handoff, and I was not there to measure what happened afterwards. Anything specific would be invented.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ NEXT ============================ -->
-    <section data-theme="ink" class="on-dark-section">
-      <div class="wrap3 pb-24 md:pb-32">
-        <div class="grid gap-10 md:grid-cols-12">
-          <div class="md:col-span-7">
-            <p class="kicker" data-rv>What I'd do next</p>
-            <h2 class="t-display t-section mt-6" data-sp>
-              Two months bought a design, not an answer.
-            </h2>
-          </div>
-          <div class="cs-body opacity-75 md:col-span-4 md:col-start-9" data-rv-group>
-            <p>The pilot proved reps could use it. It did not establish whether it sells more, and that is the only question the business actually asked. Timing checkout completion against the fixed tills, in the same store on the same days, would have answered it cheaply.</p>
-            <p>I would also design the handover screen properly as its own problem. It is the one surface a customer touches, and it inherited its patterns from the rep-facing screens rather than earning them.</p>
-          </div>
-        </div>
-
-        <a class="next3 mt-24" href="/work/shipeezi.html">
-          <p class="kicker justify-center" data-rv>Next case study · 01 of 06</p>
-          <p class="t-display t-section mt-4">Design system for Shipeezi →</p>
-        </a>
-      </div>
-    </section>
-
-    <footer data-theme="blue">
-      <div class="wrap3 pb-10 pt-24 md:pt-32">
-        <p class="kicker" data-rv>Got a project in mind?</p>
-        <h2 class="t-display t-page mt-5" data-sp>
-          Let's make it
-          <span class="squig">feel simple<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 25 4 50 12 T 100 11 T 150 12 T 197 8"/></svg></span>
-        </h2>
-        <div class="mt-10" data-pop>
-          <a class="email-pill" href="mailto:imraan.ux@gmail.com">imraan.ux@gmail.com</a>
-        </div>
-        <div class="soft-line mt-16 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-sm font-semibold">
-          <span class="opacity-80">© 2026 Imraan Alam</span>
-          <span class="flex gap-5">
-            <a class="link-und" href="https://www.linkedin.com/in/imraanalam/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="link-und" href="https://dribbble.com/imraanalam" target="_blank" rel="noopener">Dribbble</a>
-            <a class="link-und" href="/imraan-alam-cv.pdf" target="_blank" rel="noopener">CV</a>
-          </span>
-          <span class="opacity-80">Hyderabad · <span data-time>·</span></span>
-        </div>
-      </div>
-    </footer>
-
-  </main>
+  <div id="root"></div>
+  <script type="module" src="/src/entries/work-liverpool.jsx"></script>
 </body>
 </html>

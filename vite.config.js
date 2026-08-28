@@ -30,7 +30,7 @@ export default defineConfig({
         playground: resolve(__dirname, 'playground.html'),
         contact: resolve(__dirname, 'contact.html'),
 
-        // Case studies, still static HTML pending the case study template
+        // Case studies
         shipeezi: resolve(__dirname, 'work/shipeezi.html'),
         'shipeezi-filter': resolve(__dirname, 'work/shipeezi-filter.html'),
         ikea: resolve(__dirname, 'work/ikea.html'),

@@ -1,311 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Petsworld · eCommerce app for iOS and Android · Imraan Alam</title>
-  <meta name="description" content="Case study: designing a pet supplies shopping app around repeat purchase rather than discovery, for customers buying the same things on a schedule." />
-  <meta property="og:title" content="Petsworld · eCommerce app for iOS and Android" />
-  <meta property="og:description" content="Designing for the customer who already knows what they want to buy." />
-  <meta property="og:image" content="/images/covers/petsworld.webp" />
+
+  <title>Petsworld · eCommerce app built for restocking · Imraan Alam</title>
+  <meta name="description" content="Research reframed the brief: a repeat purchase problem wearing the clothes of a browsing problem." />
+  <link rel="canonical" href="https://imraan.co.in/work/petsworld.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://imraan.co.in/work/petsworld.html" />
+  <meta property="og:title" content="Petsworld · Customers were not shopping. They were restocking" />
+  <meta property="og:description" content="Research reframed the brief: a repeat purchase problem wearing the clothes of a browsing problem." />
+  <meta property="og:image" content="https://imraan.co.in/images/covers/petsworld.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Petsworld · Customers were not shopping. They were restocking" />
+  <meta name="twitter:description" content="Research reframed the brief: a repeat purchase problem wearing the clothes of a browsing problem." />
+  <meta name="twitter:image" content="https://imraan.co.in/images/covers/petsworld.webp" />
+
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)" />
+
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script>document.documentElement.classList.add('js')</script>
-  <script type="module" crossorigin src="/assets/lenis-CgRStV-j.js"></script>
-  <script type="module" crossorigin src="/assets/main-CgsA1K2p.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-CxlH9N_4.css">
+
+  <link rel="preload" href="/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Applied before first paint so the correct theme never flashes. -->
+  <script>
+    document.documentElement.classList.remove('no-js');
+    try {
+      var t = localStorage.getItem('ia-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="/assets/petsworld-BQHdCnK2.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/Layout-pDzMTDPo.js">
+  <link rel="modulepreload" crossorigin href="/assets/projects-B90qv-lK.js">
+  <link rel="modulepreload" crossorigin href="/assets/CaseStudy-C3CAGW9O.js">
+  <link rel="stylesheet" crossorigin href="/assets/Layout-D84QxuNh.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="circle-veil cover" aria-hidden="true"></div>
-
-  <div class="pre3" aria-hidden="true">
-    <div class="bands"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="pre-word">imraan alam©</div>
-  </div>
-
-  <header class="cap-header" data-header>
-    <a class="cap-logo" href="/">ia©</a>
-    <nav class="contents" aria-label="Primary">
-      <a class="cap-link" href="/work/" aria-current="page">Work</a>
-      <a class="cap-link" href="/about.html">About</a>
-      <a class="cap-link" href="/contact.html">Contact</a>
-    </nav>
-  </header>
-
-  <main id="main">
-
-    <!-- ============================== HERO ============================== -->
-    <section data-theme="coral">
-      <div class="wrap3 pb-20 pt-40 md:pt-48">
-        <p class="kicker mb-6" data-rv><a class="link-und" href="/work/">Work</a> · 04 of 06 · 2024</p>
-        <h1 class="t-display t-page max-w-4xl" data-sp>
-          A shopping app for
-          <span class="squig">Petsworld<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 25 4 50 12 T 100 11 T 150 12 T 197 8"/></svg></span>
-        </h1>
-        <p class="t-lede mt-8 max-w-2xl opacity-90" data-rv data-delay="0.25">
-          Pet owners buy the same food, the same litter, on roughly the same cycle. The
-          app was built for discovery, and most of its customers were not discovering
-          anything. iOS and Android, four months.
-        </p>
-        <div class="cs3-meta mt-10" data-rv-group>
-          <span class="chip">UI/UX Designer</span>
-          <span class="chip">4 months · 2024</span>
-          <span class="chip">eCommerce · Startup</span>
-          <span class="chip">iOS &amp; Android</span>
-        </div>
-        <div class="mt-14" data-pop>
-          <div class="shot3" style="border-color:rgba(255,248,240,.35)">
-            <img src="/images/petsworld/02.webp" alt="Onboarding and home screens from the Petsworld app" loading="eager" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ INTRO ============================ -->
-    <section data-theme="ink" class="on-dark-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="cs-lead max-w-3xl" data-rv>
-          In this case study I describe how research reframed the brief. The ask was a
-          better shopping experience. What the research described was a repeat purchase
-          problem wearing the clothes of a browsing problem.
-        </p>
-        <p class="cs-lead mt-6 max-w-3xl opacity-70" data-rv>
-          I start with the surveys and the competitor audit, then the journey map that
-          changed the priority order, then the decision that most of the app hangs from.
-        </p>
-
-        <div class="mt-20 grid gap-12 md:grid-cols-12">
-          <div class="md:col-span-4">
-            <p class="kicker" data-rv>Context</p>
-            <div class="cs-body mt-5 opacity-75" data-rv-group>
-              <p>A pet supplies retailer moving to mobile. Browsing was slow, reordering was clumsy, and once an order shipped the customer had no visibility of it at all.</p>
-            </div>
-          </div>
-          <div class="md:col-span-4">
-            <p class="kicker" data-rv>My objective</p>
-            <div class="cs-body mt-5 opacity-75" data-rv-group>
-              <p>Not more sales. A shopping experience that respects how little time the customer has, on a phone, one-handed, usually while doing something else.</p>
-            </div>
-          </div>
-          <div class="md:col-span-4">
-            <p class="kicker" data-rv>My role</p>
-            <div class="cs-body mt-5 opacity-75" data-rv-group>
-              <p>Research, journey mapping, flows and wireframes through to high-fidelity UI for both platforms, with user testing before release.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ PROBLEMS ============================ -->
-    <section data-theme="paper" class="on-light-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>Research</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          Customers were not shopping. They were restocking.
-        </h2>
-        <p class="cs-lead mt-8" data-rv>
-          Surveys and interviews with pet owners, plus an audit of competitors, turned up
-          three problems. The third one is the one that reordered the whole project.
-        </p>
-
-        <div class="cs-cards three mt-12" data-rv-group>
-          <article class="cs-card">
-            <h4>Browsing was slow</h4>
-            <p>Finding a specific product took too many steps for someone standing in a kitchen with a bag of food in one hand.</p>
-          </article>
-          <article class="cs-card">
-            <h4>Post-purchase was a void</h4>
-            <p>Once an order shipped there was nothing to look at. The customer's anxiety did not end at checkout, but the app's interest in them did.</p>
-          </article>
-          <article class="cs-card">
-            <h4>Reordering was treated as shopping</h4>
-            <p>Buying the same food again required the same journey as buying it the first time. That is the most common task in the product and it was the least supported.</p>
-          </article>
-        </div>
-
-        <div class="cs-callout mt-16 max-w-4xl" data-rv>
-          <p>Discovery is what an eCommerce app is usually optimised for, and repeat purchase is what a pet supplies customer actually does. Designing for the browsing customer means designing for the minority of sessions.</p>
-        </div>
-
-        <figure class="cs-fig mt-16" data-pop>
-          <div class="shot3"><img src="/images/petsworld/09.webp" alt="The customer journey map covering rapid reordering, order tracking and discovery" loading="lazy" /></div>
-          <figcaption>Three critical journeys mapped. Reordering moved to the front because it is the one that repeats.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============================ THE DECISION ============================ -->
-    <section data-theme="coral">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>The design</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          The known customer gets a shortcut, not a shop.
-        </h2>
-        <p class="cs-lead mt-8 max-w-3xl" data-rv>
-          Once reordering is the primary job, the home screen stops being a storefront and
-          becomes a starting point. What you bought before is the fastest route to what you
-          want now, and it is information the app already has.
-        </p>
-
-        <div class="cs-cards two mt-14" data-rv-group>
-          <article class="cs-card">
-            <h4>What I moved away from</h4>
-            <span class="role">A catalogue-first home screen</span>
-            <p>Categories, promotions and a search bar. It is the default pattern and it treats every visit as a first visit, so a returning customer pays the full cost of navigation to buy the thing they bought last month.</p>
-          </article>
-          <article class="cs-card">
-            <h4>What shipped</h4>
-            <span class="role">Previous orders as the primary path</span>
-            <p>One-tap reordering from purchase history, with personalised suggestions built from what the customer actually buys. Browsing is still there for the sessions that need it, one level down rather than in the way.</p>
-          </article>
-        </div>
-
-        <div class="mt-16 grid gap-8 md:grid-cols-2">
-          <div class="shot3" data-rv><img src="/images/petsworld/03.webp" alt="Product browsing screens" loading="lazy" /></div>
-          <div class="shot3 md:mt-14" data-rv><img src="/images/petsworld/04.webp" alt="Checkout and one-tap reorder flows" loading="lazy" /></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ TRACKING ============================ -->
-    <section data-theme="paper" class="on-light-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>After checkout</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          Order tracking is a trust feature, not a logistics feature.
-        </h2>
-        <p class="cs-lead mt-8" data-rv>
-          A customer who cannot see where their order is will open the app repeatedly to
-          check, then contact support, then hesitate before the next purchase. Real-time
-          tracking is cheaper than any of those outcomes.
-        </p>
-
-        <figure class="cs-fig mt-14" data-pop>
-          <div class="shot3"><img src="/images/petsworld/05.webp" alt="Order tracking screens showing real-time delivery status" loading="lazy" /></div>
-          <figcaption>Status visible without asking for it, which removes the reason to contact support and the reason to worry.</figcaption>
-        </figure>
-
-        <div class="mt-16 grid gap-12 md:grid-cols-12">
-          <div class="md:col-span-6">
-            <h3 class="t-display t-card" data-sp>Built for one hand</h3>
-            <div class="cs-body mt-5 opacity-80" data-rv-group>
-              <p>Every primary action sits within thumb reach. The context is someone holding a lead, a bag or a cat, and a design that assumes two hands and full attention will be used with neither.</p>
-            </div>
-          </div>
-          <div class="md:col-span-6">
-            <h3 class="t-display t-card" data-sp>Testing changed the navigation</h3>
-            <div class="cs-body mt-5 opacity-80" data-rv-group>
-              <p>User testing before release reshaped navigation, button placement and the checkout sequence. The version that launched is not the version I first drew, which is what testing before release is for.</p>
-            </div>
-          </div>
-        </div>
-
-        <figure class="cs-fig mt-16" data-pop>
-          <div class="shot3"><img src="/images/petsworld/08.webp" alt="Final app screens across the shopping and account experience" loading="lazy" /></div>
-          <figcaption>The shipped app across both platforms.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============================ RESULTS ============================ -->
-    <section data-theme="ink" class="on-dark-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>Results</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          What shipped, and what I can defend.
-        </h2>
-
-        <div class="stat-pills mt-12" data-rv-group>
-          <div class="stat-pill"><span class="n">1-tap</span><span class="l">Reordering</span></div>
-          <div class="stat-pill"><span class="n"><span data-counter="3">0</span></span><span class="l">Journeys mapped</span></div>
-          <div class="stat-pill"><span class="n"><span data-counter="2">0</span></span><span class="l">Platforms shipped</span></div>
-          <div class="stat-pill"><span class="n"><span data-counter="4">0</span>mo</span><span class="l">To launch</span></div>
-        </div>
-
-        <div class="mt-20 grid gap-x-12 gap-y-14 md:grid-cols-2">
-          <div>
-            <h3 class="t-display t-card" data-sp>The reframe</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>The clearest outcome is not a metric. It is that the brief changed. The team came in asking for a better storefront and shipped a product organised around repeat purchase, because the research said that was the actual behaviour.</p>
-            </div>
-          </div>
-          <div>
-            <h3 class="t-display t-card" data-sp>Post-purchase</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>Real-time order tracking replaced a gap where customers previously had nothing. That is verifiable, because the feature did not exist before.</p>
-            </div>
-          </div>
-          <div>
-            <h3 class="t-display t-card" data-sp>Pre-release testing</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>Navigation, button placement and the checkout sequence all changed on the evidence of user testing rather than on opinion, before anything reached a customer.</p>
-            </div>
-          </div>
-          <div>
-            <h3 class="t-display t-card" data-sp>What I won't claim</h3>
-            <div class="cs-body mt-4 opacity-85" data-rv-group>
-              <p>A conversion or repeat-order figure. Both moved in the right direction after launch and I do not have clean before-and-after data, so putting a percentage on it would be a guess dressed as a result.</p>
-            </div>
-          </div>
-        </div>
-
-        <blockquote class="mt-20 max-w-4xl" data-sp>
-          <p class="quote3"><span class="q">“</span>It just works, and I actually
-          enjoy using it.<span class="q">”</span></p>
-          <footer class="kicker mt-6">Petsworld customer, post-launch</footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- ============================ NEXT ============================ -->
-    <section data-theme="ink" class="on-dark-section">
-      <div class="wrap3 pb-24 md:pb-32">
-        <div class="grid gap-10 md:grid-cols-12">
-          <div class="md:col-span-7">
-            <p class="kicker" data-rv>What I'd do next</p>
-            <h2 class="t-display t-section mt-6" data-sp>
-              Reordering should not need a tap either.
-            </h2>
-          </div>
-          <div class="cs-body opacity-75 md:col-span-4 md:col-start-9" data-rv-group>
-            <p>If a customer buys the same food every five weeks, the app knows that by the third order. A predicted reorder date, adjustable rather than automatic, is the obvious next step and it needs no new data.</p>
-            <p>Pet profiles and AR try-on for toys and accessories were on the roadmap. I would put both behind the reorder prediction, because one serves the behaviour that already exists and the others hope to create a new one.</p>
-          </div>
-        </div>
-
-        <a class="next3 mt-24" href="/work/kaiser.html">
-          <p class="kicker justify-center" data-rv>Next case study · 05 of 06</p>
-          <p class="t-display t-section mt-4">POS portal for Kaiser Permanente →</p>
-        </a>
-      </div>
-    </section>
-
-    <footer data-theme="blue">
-      <div class="wrap3 pb-10 pt-24 md:pt-32">
-        <p class="kicker" data-rv>Got a project in mind?</p>
-        <h2 class="t-display t-page mt-5" data-sp>
-          Let's make it
-          <span class="squig">feel simple<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 25 4 50 12 T 100 11 T 150 12 T 197 8"/></svg></span>
-        </h2>
-        <div class="mt-10" data-pop>
-          <a class="email-pill" href="mailto:imraan.ux@gmail.com">imraan.ux@gmail.com</a>
-        </div>
-        <div class="soft-line mt-16 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-sm font-semibold">
-          <span class="opacity-80">© 2026 Imraan Alam</span>
-          <span class="flex gap-5">
-            <a class="link-und" href="https://www.linkedin.com/in/imraanalam/" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="link-und" href="https://dribbble.com/imraanalam" target="_blank" rel="noopener">Dribbble</a>
-            <a class="link-und" href="/imraan-alam-cv.pdf" target="_blank" rel="noopener">CV</a>
-          </span>
-          <span class="opacity-80">Hyderabad · <span data-time>·</span></span>
-        </div>
-      </div>
-    </footer>
-
-  </main>
+  <div id="root"></div>
 </body>
 </html>
