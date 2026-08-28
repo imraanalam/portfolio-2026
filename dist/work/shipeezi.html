@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shipeezi · SaaS Platform &amp; Design System · Imraan Alam</title>
-  <meta name="description" content="Case study: rebuilding Shipeezi's fragmented B2B logistics SaaS platform around one token-based, multi-brand design system, cutting frontend delivery time ~40%." />
-  <meta property="og:title" content="Shipeezi · SaaS Platform &amp; Design System" />
-  <meta property="og:description" content="A token-based design system that unified a fragmented logistics platform." />
+  <title>Shipeezi Design System · 50+ components, two brands · Imraan Alam</title>
+  <meta name="description" content="Case study: building a 50+ component, token-based design system from scratch for Shipeezi, a logistics platform its customers resell under their own brand." />
+  <meta property="og:title" content="Shipeezi Design System · 50+ components, two brands" />
+  <meta property="og:description" content="Building a design system from scratch for a product that was never allowed to stop shipping." />
   <meta property="og:image" content="/images/covers/shipeezi.webp" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
   <script>document.documentElement.classList.add('js')</script>
-  <script type="module" crossorigin src="/assets/main-CltHjqxK.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-Cxy3a-Ra.css">
+  <script type="module" crossorigin src="/assets/main-Bkd59jB6.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-Byo2VLoc.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,127 +36,393 @@
 
   <main id="main">
 
-    <!-- HERO -->
+    <!-- ============================== HERO ============================== -->
     <section data-theme="blue">
       <div class="wrap3 pb-20 pt-40 md:pt-48">
         <p class="kicker mb-6" data-rv><a class="link-und" href="/work/">Work</a> · 01 of 06 · 2025</p>
-        <h1 class="t-display t-page max-w-5xl" data-sp>
-          SaaS platform for
-          <span class="squig">Shipeezi<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 25 4 50 12 T 100 11 T 150 12 T 197 8"/></svg></span>
+        <h1 class="t-display t-page max-w-4xl" data-sp>
+          A design system built
+          <span class="squig">from scratch<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 25 4 50 12 T 100 11 T 150 12 T 197 8"/></svg></span>
+          for Shipeezi
         </h1>
         <p class="t-lede mt-8 max-w-2xl opacity-90" data-rv data-delay="0.25">
-          Rebuilding a fragmented logistics platform around one token-based, multi-brand
-          design system: Tailwind &amp; ShadCN, light &amp; dark, web &amp; mobile.
+          A freight operations platform its customers resell under their own brand.
+          50+ components, 156 design variables, two brands and twelve core flows,
+          in ten months, without the roadmap ever pausing.
         </p>
         <div class="cs3-meta mt-10" data-rv-group>
           <span class="chip">Senior Product Designer</span>
-          <span class="chip">10 months</span>
-          <span class="chip">Supply chain · SaaS</span>
-          <span class="chip">12 core flows</span>
+          <span class="chip">Sole designer on the system</span>
+          <span class="chip">10 months · 2025</span>
+          <span class="chip">B2B logistics SaaS</span>
         </div>
         <div class="mt-14" data-pop>
           <div class="shot3" style="border-color:rgba(255,248,240,.35)">
-            <img src="/images/covers/shipeezi.webp" alt="Abstract component grid artwork for the Shipeezi design system" loading="eager" />
+            <img src="/images/shipeezi/system.webp" alt="The Shipeezi DS V2 Figma file with the variable collections panel open beside Kanban card instances for six business objects, in light and dark" loading="eager" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CHALLENGE + WORK -->
-    <section data-theme="paper" class="on-light-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>The situation</p>
-        <div class="mt-6 grid gap-10 md:grid-cols-12">
-          <h2 class="t-display t-section md:col-span-7" data-sp>
-            Bootstrap here, Material UI there, and no real structure anywhere.
-          </h2>
-          <div class="space-y-5 opacity-75 md:col-span-4 md:col-start-9" data-rv-group>
-            <p>Different developers built the frontend with different components: the same UI element implemented three ways, with no single source of truth. Every new feature piled on more visual debt and slowed the team.</p>
-            <p>And it was costing sales: prospects enquired but didn't convert, put off by the duct-taped experience.</p>
-          </div>
-        </div>
-
-        <p class="kicker mt-24" data-rv>The task</p>
-        <div class="mt-6 grid gap-10 md:grid-cols-12">
-          <h2 class="t-display t-section md:col-span-7" data-sp>
-            Modernize the platform, and leave a system future designers could build on.
-          </h2>
-          <div class="space-y-5 opacity-75 md:col-span-4 md:col-start-9" data-rv-group>
-            <p>My mandate as Senior Product Designer: a one-year modernization replacing the legacy foundation with a single design system for two brands and twelve core flows.</p>
-            <p>The constraint that shaped every decision: ship it for a fast-moving engineering team without ever pausing the product roadmap.</p>
-          </div>
-        </div>
-
-        <p class="kicker mt-24" data-rv>The approach</p>
-
-        <div class="mt-10 grid gap-10 md:grid-cols-12 md:items-center">
-          <div class="md:col-span-4">
-            <h3 class="t-display t-card" data-sp>It started with an audit</h3>
-            <p class="mt-5 opacity-75" data-rv>
-              Working in atomic design, I inventoried every existing component into a
-              matrix, each one scored MVP vs. later, with build status and documentation
-              coverage for usage, variants, accessibility and content. That's how I decided
-              what was truly needed before drawing a single new screen.
-            </p>
-          </div>
-          <div class="md:col-span-8" data-rv>
-            <div class="shot3"><img src="/images/shipeezi/audit.webp" alt="Design system component matrix scoring every component MVP vs later with documentation coverage" loading="lazy" /></div>
-          </div>
-        </div>
-
-        <div class="mt-20 grid gap-10 md:grid-cols-12 md:items-center">
-          <div class="md:col-span-4">
-            <h3 class="t-display t-card" data-sp>One token-based foundation</h3>
-            <p class="mt-5 opacity-75" data-rv>
-              A full variable system (color scales, typography, sizing and radius) built
-              in Figma and synced with Tailwind CSS and ShadCN. From it came the real
-              organisms: Kanban cards for Quotes, Orders, Shipments, Storage, Movements and
-              Transshipment, plus smart tables with multi-select filters, search and saved views.
-            </p>
-          </div>
-          <div class="md:col-span-8" data-rv>
-            <div class="shot3"><img src="/images/shipeezi/system.webp" alt="Design system instance preview, Kanban cards for quotes, orders, shipments, storage, movements and transshipment" loading="lazy" /></div>
-          </div>
-        </div>
-
-        <div class="mt-20 grid gap-10 md:grid-cols-12 md:items-center">
-          <div class="md:col-span-4">
-            <h3 class="t-display t-card" data-sp>Two brands, one system</h3>
-            <p class="mt-5 opacity-75" data-rv>
-              I weighed an off-the-shelf design system and rejected it: it would take longer
-              to bend to Shipeezi and never fit precisely. Building tokenized from scratch made
-              white-label real: each tenant uploads a logo and sets primary, secondary and
-              tertiary colors with a live preview.
-            </p>
-          </div>
-          <div class="md:col-span-8" data-rv>
-            <div class="shot3"><img src="/images/shipeezi/branding.webp" alt="Multi-brand white-label branding settings, a tenant sets logo and brand colors with a live device preview" loading="lazy" /></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- OUTCOMES -->
+    <!-- ============================ INTRO ============================ -->
     <section data-theme="ink" class="on-dark-section">
       <div class="wrap3 py-24 md:py-32">
-        <p class="kicker" data-rv>The results</p>
-        <div class="stat-pills mt-10" data-rv-group>
-          <div class="stat-pill"><span class="n"><span data-counter="40">0</span>%</span><span class="l">Faster delivery</span></div>
-          <div class="stat-pill"><span class="n"><span data-counter="25">0</span>%</span><span class="l">Faster onboarding</span></div>
-          <div class="stat-pill"><span class="n"><span data-counter="30">0</span>%</span><span class="l">Higher satisfaction</span></div>
+        <p class="cs-lead max-w-3xl" data-rv>
+          In this case study I describe how I replaced a frontend assembled from three
+          different UI libraries with one token-based design system, and how I landed it
+          in a product that was never allowed to stop shipping.
+        </p>
+        <p class="cs-lead mt-6 max-w-3xl opacity-70" data-rv>
+          I start with the audit that decided what to build. Then the three decisions that
+          shaped the system: building rather than adopting one, serving six business objects
+          with a single card, and writing documentation engineers would actually open.
+        </p>
+
+        <div class="mt-20 grid gap-12 md:grid-cols-12">
+          <div class="md:col-span-4">
+            <p class="kicker" data-rv>Context</p>
+            <div class="cs-body mt-5 opacity-75" data-rv-group>
+              <p>Shipeezi's frontend had been built over several years by developers who each reached for whatever library was nearest. Nobody owned the components. Every feature added more of them.</p>
+            </div>
+          </div>
+          <div class="md:col-span-4">
+            <p class="kicker" data-rv>My objective</p>
+            <div class="cs-body mt-5 opacity-75" data-rv-group>
+              <p>One design system that two brands could run on, that a fast-moving engineering team could adopt without pausing, and that would still be intact after I left.</p>
+            </div>
+          </div>
+          <div class="md:col-span-4">
+            <p class="kicker" data-rv>My role</p>
+            <div class="cs-body mt-5 opacity-75" data-rv-group>
+              <p>Sole designer on the system. Audit, token architecture, component design, documentation and rollout sequencing, embedded with the frontend team rather than handing over to it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PROBLEMS ============================ -->
+    <section data-theme="paper" class="on-light-section">
+      <div class="wrap3 py-24 md:py-32">
+        <p class="kicker" data-rv>Research</p>
+        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
+          I audited the interface and asked the people building it what hurt.
+        </h2>
+        <p class="cs-lead mt-8" data-rv>
+          Designers and engineers described the same five problems in different words.
+        </p>
+
+        <div class="cs-cards three mt-12" data-rv-group>
+          <article class="cs-card">
+            <h4>Three libraries</h4>
+            <p>Bootstrap in the older screens, Material UI in the newer ones, hand-written CSS wherever neither fit.</p>
+          </article>
+          <article class="cs-card">
+            <h4>No source of truth</h4>
+            <p>The same element existed three times. Engineers picked whichever one was already imported in the file they had open.</p>
+          </article>
+          <article class="cs-card">
+            <h4>Nothing documented</h4>
+            <p>No guidance on when to use what. New developers learned by copying whichever screen they were about to touch.</p>
+          </article>
+          <article class="cs-card">
+            <h4>Fixes didn't hold</h4>
+            <p>Correcting a dropdown in Quotes did not correct the dropdown in Orders, because they were not the same dropdown.</p>
+          </article>
+          <article class="cs-card">
+            <h4>Branding was hardcoded</h4>
+            <p>Shipeezi's customers resell the product under their own name. Every new brand meant touching code.</p>
+          </article>
+        </div>
+
+        <div class="cs-callout mt-16 max-w-4xl" data-rv>
+          <p>A design system gets sold as a consistency problem. It is really a decision problem. Every ambiguous component is a decision an engineer has to make under time pressure, and they will make it by proximity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ THE PLAN ============================ -->
+    <section data-theme="paper" class="on-light-section">
+      <div class="wrap3 pb-24 md:pb-32">
+        <p class="kicker" data-rv>The plan</p>
+        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
+          The first thing I built was a spreadsheet.
+        </h2>
+        <p class="cs-lead mt-8" data-rv>
+          I inventoried every element the product already rendered into one matrix. Its job
+          was not to count components. It was to decide what not to build, and to fix the
+          meaning of "finished" before anyone could negotiate it.
+        </p>
+
+        <figure class="cs-fig mt-14" data-pop>
+          <div class="shot3"><img src="/images/shipeezi/audit.webp" alt="The component matrix: every element grouped by atomic level, scored MVP or Later, with a build status and four separate documentation columns for usage, variants, accessibility and content" loading="lazy" /></div>
+          <figcaption>Every element scored for the release it belonged to, and tracked against four separate definitions of documented.</figcaption>
+        </figure>
+
+        <div class="mt-16 grid gap-12 md:grid-cols-12">
+          <div class="md:col-span-6">
+            <h3 class="t-display t-card" data-sp>Documentation got four columns</h3>
+            <div class="cs-body mt-5 opacity-80" data-rv-group>
+              <p>Usage, variants, accessibility and content are tracked separately because they fail separately. A component can have every variant drawn and no guidance on when to reach for it, which is how you get a correct component in the wrong place.</p>
+              <p>It also ended the argument about whether something was done. Done was four ticks, visible to anyone who opened the sheet.</p>
+            </div>
+          </div>
+          <div class="md:col-span-6">
+            <h3 class="t-display t-card" data-sp>MVP was a build order, not a wish list</h3>
+            <div class="cs-body mt-5 opacity-80" data-rv-group>
+              <p>Foundation went in whole, because nothing above it can be rebuilt cheaply. Selectors were cut hard: button, checkbox, radio and toggle shipped, while button group and slider went to Later.</p>
+              <p>Most inputs were deferred, and the notes column recorded why. Autocomplete could not sensibly exist before search and menu did, so dependencies set the sequence rather than my preference.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DECISION 1 ============================ -->
+    <section data-theme="blue">
+      <div class="wrap3 py-24 md:py-32">
+        <p class="kicker" data-rv>Decision one</p>
+        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
+          Build the system rather than adopt one.
+        </h2>
+        <p class="cs-lead mt-8 max-w-3xl" data-rv>
+          Adopting a mature library would have been faster to start and much easier to
+          defend in a planning meeting. I costed it properly. One requirement killed it.
+        </p>
+
+        <figure class="cs-fig mt-14" data-pop>
+          <div class="shot3"><img src="/images/shipeezi/branding.webp" alt="Shipeezi branding settings: logo and icon upload, three required brand colour fields with picker and reset, and a live laptop preview" loading="lazy" /></div>
+          <figcaption>A customer uploads a logo, sets three colours, and the product becomes theirs. Everything downstream has to keep working.</figcaption>
+        </figure>
+
+        <div class="mt-16 grid gap-12 md:grid-cols-12">
+          <div class="md:col-span-6">
+            <h3 class="t-display t-card" data-sp>White-label is not a theme</h3>
+            <div class="cs-body mt-5 opacity-85" data-rv-group>
+              <p>Every library will accept a brand colour. None will guarantee that once a customer enters a pale amber, every foreground still sits legibly on every surface, in light and dark, across every component.</p>
+              <p>So brand colours are not values in this system. Primary and secondary are eleven-step ramps, sitting alongside slate, amber, emerald, rose and purple. A component references a step, never the customer's raw hex, so a hover state stays coherent whatever colour arrives.</p>
+            </div>
+          </div>
+          <div class="md:col-span-6">
+            <h3 class="t-display t-card" data-sp>What building cost me</h3>
+            <div class="cs-body mt-5 opacity-85" data-rv-group>
+              <p>Months, during which the product looked exactly as broken as before. More seriously, it cost the accessibility work a mature library has already had tested by thousands of teams.</p>
+              <p>Focus management, keyboard semantics, screen reader announcements: all mine, per component. That is why accessibility is a tracked column in the audit rather than an assumption.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DECISION 2 ============================ -->
+    <section data-theme="paper" class="on-light-section">
+      <div class="wrap3 py-24 md:py-32">
+        <p class="kicker" data-rv>Decision two</p>
+        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
+          Six business objects, one card.
+        </h2>
+        <p class="cs-lead mt-8" data-rv>
+          Shipeezi moves work through Kanban boards, and six different things sit on them.
+          A shipment carries a bill of lading, an ETA, a carrier and two ports. A storage box
+          carries a warehouse location, a capacity and a utilisation bar. A movement carries
+          an object, a from, a to and who moved it. The data is genuinely different.
+        </p>
+
+        <div class="cs-cards two mt-12" data-rv-group>
+          <article class="cs-card">
+            <h4>What I did not build</h4>
+            <span class="role">Six cards, or one card with a type property</span>
+            <p>Six components is what you get when each squad builds the card its feature needs. It works on day one and is unrecoverable by month six, because moving the overflow menu is now six changes and one will be missed.</p>
+            <p>One card with every field as a toggle collapses into hundreds of meaningless variants, and someone eventually builds a Quote that looks like a Transshipment because nothing stopped them.</p>
+          </article>
+          <article class="cs-card">
+            <h4>What shipped</h4>
+            <span class="role">One card assembled from slots</span>
+            <p>A header holding a reference and a type badge. A body of label and value rows the consumer fills. A footer for the person and the overflow menu.</p>
+            <p>What differs between a Quote and a Transshipment is the content passed in, not the component. The same rule runs through the organism layer: a page header is a page header, not a page header for Orders with a variant for Shipments.</p>
+          </article>
+        </div>
+
+        <div class="cs-callout mt-16 max-w-4xl" data-rv>
+          <p>The test I used on every component: if a designer has to detach it to build their screen, the component is wrong. Detaching is not misuse. It is the most honest feedback the system ever gets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DECISION 3 ============================ -->
+    <section data-theme="blush" class="on-light-section">
+      <div class="wrap3 py-24 md:py-32">
+        <p class="kicker" data-rv>Decision three</p>
+        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
+          Nobody reads documentation. They interrogate it.
+        </h2>
+        <p class="cs-lead mt-8" data-rv>
+          An engineer opens a component page with one question and about twenty seconds of
+          patience. What props does this take, what values do they accept, what happens if I
+          pass nothing. A page that opens with philosophy fails that reader, and a reader who
+          fails twice stops coming back and starts guessing.
+        </p>
+
+        <figure class="cs-fig mt-14" data-pop>
+          <div class="shot3"><img src="/images/shipeezi/01.webp" alt="Documentation pages for Popover and Notification bell, each opening with a properties table of property, type and default, then instance previews grouped by property in light and dark" loading="lazy" /></div>
+          <figcaption>Breadcrumb, name, one-line definition, properties, then previews grouped by the property being varied. Identical on all 50+ pages.</figcaption>
+        </figure>
+
+        <figure class="cs-fig mt-14" data-pop>
+          <div class="shot3"><img src="/images/shipeezi/03.webp" alt="The Alert documentation page: properties table for alert type, leading icon, heading, description and close icon, with all four types previewed with and without description in light and dark" loading="lazy" /></div>
+          <figcaption>Alert, with all four types shown together in both themes. Error and success are locked to semantic ramps, so a tenant's branding cannot reach them.</figcaption>
+        </figure>
+
+        <div class="mt-16 grid gap-12 md:grid-cols-12">
+          <div class="md:col-span-6">
+            <h3 class="t-display t-card" data-sp>Properties first, in the engineer's language</h3>
+            <div class="cs-body mt-5 opacity-80" data-rv-group>
+              <p>Types are written as the literal union an engineer will type, not as prose describing it. Previews are grouped by property rather than shown as one hero example, so the full range is visible at a glance.</p>
+              <p>That grouping is where most component bugs were caught, because a variant that looks wrong next to its siblings is obvious in a way it never is alone.</p>
+            </div>
+          </div>
+          <div class="md:col-span-6">
+            <h3 class="t-display t-card" data-sp>Every page links to the code</h3>
+            <div class="cs-body mt-5 opacity-80" data-rv-group>
+              <p>Each page carries a link straight to the ShadCN component it maps to. There is no translation table between what a designer calls a property and what an engineer calls a prop, so there is nothing to keep in sync.</p>
+              <p>The template never varies. Once someone has read one page they can use every other page without reading it, which is the only documentation success condition that matters at any real scale.</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="cs-fig mt-20" data-pop>
+          <div class="shot3"><img src="/images/shipeezi/02.webp" alt="The File type documentation page showing around sixty file extension icons in light and dark, beside the Language Selector page with its size, state and flag properties" loading="lazy" /></div>
+          <figcaption>File type has one property and sixty outputs. Before it existed, documents, comments and attachments each picked their own icon.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ ROLLOUT ============================ -->
+    <section data-theme="ink" class="on-dark-section">
+      <div class="wrap3 py-24 md:py-32">
+        <p class="kicker" data-rv>Rollout</p>
+        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
+          A system that arrives as a rewrite gets cancelled.
+        </h2>
+        <p class="cs-lead mt-8" data-rv>
+          The roadmap was not going to pause and I never asked it to. A big-bang migration
+          spends nine months at eighty percent complete while feature work keeps landing on
+          the foundation it is meant to replace, and then it gets quietly deprioritised.
+        </p>
+
+        <div class="mt-14 grid gap-12 md:grid-cols-12">
+          <div class="md:col-span-6">
+            <h3 class="t-display t-card" data-sp>Foundation first, because it is invisible</h3>
+            <div class="cs-body mt-5 opacity-85" data-rv-group>
+              <p>Tokens go in underneath components that already exist. Colours and spacing move to variables, the values stay as they were, and nothing on screen changes.</p>
+              <p>The riskiest work shipped with no visual diff, no QA cycle and no stakeholder review. By the time anyone was looking at components, the hard part was already in production.</p>
+            </div>
+          </div>
+          <div class="md:col-span-6">
+            <h3 class="t-display t-card" data-sp>Then new work had to use it, and only new work</h3>
+            <div class="cs-body mt-5 opacity-85" data-rv-group>
+              <p>Existing screens were left alone unless a ticket was already opening them, in which case migrating that screen became part of that ticket.</p>
+              <p>Bootstrap and Material left the codebase without a single migration ticket ever being scheduled. The work rode along with work that was happening anyway, which was the only budget available.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-callout mt-16 max-w-4xl" data-rv>
+          <p>The constraint was not a nuisance to work around. It selected the architecture. A system that has to be adopted in fragments has to be built to work in fragments, and that is a stronger system than one that only makes sense once complete.</p>
+        </div>
+
+        <p class="mt-16 max-w-3xl opacity-70" data-rv>
+          The honest cost: for months the product was half migrated, and a half-migrated
+          product looks worse than a consistently old one. Two visual languages side by side
+          read as carelessness. I still think it was right, because the alternative was a
+          system that never shipped, but the middle was uncomfortable to defend.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================ RESULTS ============================ -->
+    <section data-theme="ink" class="on-dark-section">
+      <div class="wrap3 pb-24 md:pb-32">
+        <p class="kicker" data-rv>Results</p>
+        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
+          What shipped, and what I can defend.
+        </h2>
+
+        <div class="stat-pills mt-12" data-rv-group>
+          <div class="stat-pill"><span class="n"><span data-counter="50">0</span>+</span><span class="l">Components</span></div>
+          <div class="stat-pill"><span class="n"><span data-counter="156">0</span></span><span class="l">Design variables</span></div>
+          <div class="stat-pill"><span class="n"><span data-counter="12">0</span></span><span class="l">Core flows</span></div>
           <div class="stat-pill"><span class="n"><span data-counter="2">0</span></span><span class="l">Brands, one system</span></div>
         </div>
-        <ul class="outcome3 mt-12 max-w-3xl" data-rv-group>
-          <li>One single source of truth, the same UI element stopped being built three ways.</li>
-          <li>Legacy Bootstrap and Material clutter eliminated from the codebase.</li>
-          <li>Fully tokenized for light/dark and future brand expansion.</li>
-          <li>Post-redesign, the team began onboarding new customers, and existing ones welcomed the change.</li>
-        </ul>
+
+        <div class="mt-20 grid gap-x-12 gap-y-14 md:grid-cols-2">
+          <div>
+            <h3 class="t-display t-card" data-sp>Component coverage</h3>
+            <div class="cs-body mt-4 opacity-85" data-rv-group>
+              <p>50+ documented components, from foundation through to the organisms every screen assembles from. New screens are built from what exists rather than from scratch, which was not true of a single screen when I started.</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="t-display t-card" data-sp>Token coverage</h3>
+            <div class="cs-body mt-4 opacity-85" data-rv-group>
+              <p>156 variables: 79 colours as seven eleven-step ramps, 38 typography, 35 sizing on a four-pixel base, plus opacity, radius, border and container. One definition per colour and per spacing step, upstream of every component.</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="t-display t-card" data-sp>Legacy removal</h3>
+            <div class="cs-body mt-4 opacity-85" data-rv-group>
+              <p>Bootstrap and Material UI are gone from the codebase, and they left without a single scheduled migration ticket. Twelve core flows now run on the system, in light and dark.</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="t-display t-card" data-sp>Multi-brand</h3>
+            <div class="cs-body mt-4 opacity-85" data-rv-group>
+              <p>Two brands live on one system. White-label is self-serve end to end: a tenant uploads a logo, sets three colours, and sees the result before saving. No engineering involvement per customer.</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="t-display t-card" data-sp>Delivery speed</h3>
+            <div class="cs-body mt-4 opacity-85" data-rv-group>
+              <p>Frontend delivery got faster, and engineers put it down to not having to decide which component to use or rebuild one that existed. I believe the mechanism. I will not put a percentage on it, because nobody baselined cycle time before the work started, and a number produced afterwards would be decoration.</p>
+            </div>
+          </div>
+          <div>
+            <h3 class="t-display t-card" data-sp>What I won't claim</h3>
+            <div class="cs-body mt-4 opacity-85" data-rv-group>
+              <p>That the redesign won deals. Leadership's read was that the old interface was costing conversions, and that belief is why the work got funded. It is not something anyone measured, and sales, pricing and the product all moved in the same period.</p>
+            </div>
+          </div>
+        </div>
+
         <blockquote class="mt-20 max-w-4xl" data-sp>
           <p class="quote3"><span class="q">“</span>It's the first time I haven't had to guess
           what a component should look like.<span class="q">”</span></p>
           <footer class="kicker mt-6">Frontend engineer, Shipeezi</footer>
         </blockquote>
+      </div>
+    </section>
+
+    <!-- ============================ OUTCOME ============================ -->
+    <section data-theme="ink" class="on-dark-section">
+      <div class="wrap3 pb-24 md:pb-32">
+        <div class="grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-7">
+            <p class="kicker" data-rv>What I'd do next</p>
+            <h2 class="t-display t-section mt-6" data-sp>
+              The system can't currently tell me whether it is working.
+            </h2>
+          </div>
+          <div class="cs-body opacity-75 md:col-span-4 md:col-start-9" data-rv-group>
+            <p>Adoption is a feeling. It should be a number, and it is cheap to get one: count imports of system components against total component usage, tracked weekly. A component nobody imports is a component with a problem, and today I would only find out by noticing.</p>
+            <p>After that, contrast validation on tenant colour input. The branding form accepts any hex, and the live preview is already there. It should be doing more work.</p>
+          </div>
+        </div>
+
+        <p class="mt-20 max-w-3xl opacity-70" data-rv>
+          I was the only designer on the system, but none of it would have survived contact
+          with the product without the Shipeezi frontend team, who took the components
+          seriously enough to argue with me about them.
+        </p>
 
         <a class="next3 mt-24" href="/work/shipeezi-filter.html">
           <p class="kicker justify-center" data-rv>Next case study · 02 of 06</p>

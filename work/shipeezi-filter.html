@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shipeezi Advanced Filter · Data Table UX · Imraan Alam</title>
-  <meta name="description" content="A UX research and interaction design case study: turning a search box and a set of column filters into a bounded, plain-language filter builder for a large shipment table." />
-  <meta property="og:title" content="Shipeezi Advanced Filter · Data Table UX" />
-  <meta property="og:description" content="A three-condition filter builder that operations teams can read back in one glance." />
+  <title>Shipeezi Advanced Filter · Data table UX · Imraan Alam</title>
+  <meta name="description" content="Case study: turning a search box and a set of column filters into a bounded, plain-language filter builder for a large shipment table, and what it cost." />
+  <meta property="og:title" content="Shipeezi Advanced Filter · Data table UX" />
+  <meta property="og:description" content="A three-condition filter builder operations teams can read back in one glance." />
   <meta property="og:image" content="/images/covers/shipeezi-filter.webp" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,14 +39,14 @@
     <section data-theme="violet">
       <div class="wrap3 pb-20 pt-40 md:pt-48">
         <p class="kicker mb-6" data-rv><a class="link-und" href="/work/">Work</a> · 02 of 06 · 2025</p>
-        <h1 class="t-display t-page max-w-5xl" data-sp>
+        <h1 class="t-display t-page max-w-4xl" data-sp>
           They could see their freight data. They couldn't
           <span class="squig">question it<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 25 4 50 12 T 100 11 T 150 12 T 197 8"/></svg></span>
         </h1>
         <p class="t-lede mt-8 max-w-2xl opacity-90" data-rv data-delay="0.25">
-          How a search box and a set of column filters became a bounded,
-          plain-language filter builder for Shipeezi's shipment table, and
-          what that cost.
+          A search box and a set of column filters, turned into a bounded filter
+          builder for Shipeezi's shipment table. Three conditions, logic in plain
+          language, and value controls that make most input errors impossible.
         </p>
         <div class="cs3-meta mt-10" data-rv-group>
           <span class="chip">Product Designer</span>
@@ -56,86 +56,60 @@
         </div>
         <div class="mt-14" data-pop>
           <div class="shot3" style="border-color:rgba(255,248,240,.35)">
-            <img src="/images/shipeezi-filter/anatomy.webp" alt="Anatomy of the filter popover with all eleven elements numbered and a legend explaining each decision" loading="eager" />
+            <img src="/images/shipeezi-filter/anatomy.webp" alt="Anatomy of the filter popover with every element numbered and a legend explaining each decision" loading="eager" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================ ORIENTATION ============================ -->
-    <section id="start" data-theme="ink" class="on-dark-section">
+    <!-- ============================ INTRO ============================ -->
+    <section data-theme="ink" class="on-dark-section">
       <div class="wrap3 py-24 md:py-32">
+        <p class="cs-lead max-w-3xl" data-rv>
+          In this case study I describe how a request for better search turned into a
+          different product, and how the most distinctive constraint in the design fell
+          out of a single decision about which surface to put it on.
+        </p>
+        <p class="cs-lead mt-6 max-w-3xl opacity-70" data-rv>
+          I start with what the table could not do. Then the seven directions I explored,
+          the grammar underneath the row that shipped, and the part of it users could feel
+          was wrong.
+        </p>
 
-        <div class="grid gap-12 md:grid-cols-12">
-          <div class="md:col-span-7">
-            <p class="kicker" data-rv>In one paragraph</p>
-            <p class="cs-lead mt-6" data-rv>
-              The table had a search box and per-column filters. That's fine when you already
-              know roughly what you're looking for, and useless when you need the intersection
-              of three conditions, and need it again tomorrow morning. I designed an advanced
-              filter as an anchored popover over the table: up to three condition rows, logic
-              in plain language, and value controls that change with the column's data type so
-              dates and statuses can't fail silently.
-            </p>
-            <p class="mt-6 max-w-lg opacity-70" data-rv>
-              Filters is one of six table controls I designed alongside each other, with
-              Columns, Group by, Sort by, Pinned items and Kanban view, because the real
-              problem was never "add a filter".
-            </p>
+        <div class="mt-20 grid gap-12 md:grid-cols-12">
+          <div class="md:col-span-4">
+            <p class="kicker" data-rv>Context</p>
+            <div class="cs-body mt-5 opacity-75" data-rv-group>
+              <p>Shipeezi's value is visibility over freight operations, and that visibility arrives through data tables. As customers scaled, those tables grew from something you could scan into something you could only see a sliver of.</p>
+            </div>
           </div>
-          <div class="md:col-span-4 md:col-start-9">
+          <div class="md:col-span-4">
+            <p class="kicker" data-rv>My objective</p>
+            <div class="cs-body mt-5 opacity-75" data-rv-group>
+              <p>Let people compose a question across several fields, keep it for tomorrow, and be able to read it back and believe the answer.</p>
+            </div>
+          </div>
+          <div class="md:col-span-4">
             <p class="kicker" data-rv>My role</p>
-            <div class="cs-body mt-6 opacity-75" data-rv-group>
-              <p>Sole designer. Research through to specification and handoff, working with one frontend engineer and the product lead.</p>
-              <p>UX research, information architecture, interaction design, and the design system work underneath it.</p>
+            <div class="cs-body mt-5 opacity-75" data-rv-group>
+              <p>Sole designer, research through to specification and handoff, with one frontend engineer and the product lead. Filters was one of six table controls I designed alongside each other.</p>
             </div>
           </div>
         </div>
-
-        <p class="kicker mt-24" data-rv>The two decisions worth arguing about</p>
-        <div class="cs-cards two mt-8" data-rv-group>
-          <article class="cs-card">
-            <h4>A hard ceiling of three conditions</h4>
-            <p>Most filter builders let you add rows forever and let the interface degrade. This one trades reach for a guarantee: whatever you build, you can still read it back in one glance.</p>
-          </article>
-          <article class="cs-card">
-            <h4>The value control changes with the column type</h4>
-            <p>A calendar for dates, the real status list for statuses. Most input errors stop being possible rather than being caught, which is a better place to solve them.</p>
-          </article>
-        </div>
-
-        <p class="kicker mt-24" data-rv>How this reads</p>
-        <p class="mt-5 max-w-2xl opacity-70" data-rv>
-          Ten chapters, about six minutes. The research artefacts, the full interaction
-          spec and the measurement plan sit inside the expandable sections, so you can
-          take the argument or take the evidence.
-        </p>
-        <nav class="cs-toc mt-8" aria-label="Chapters" data-rv>
-          <a href="#ch1"><span class="n">01</span><span class="t">A table you can look at, but not question</span></a>
-          <a href="#ch2"><span class="n">02</span><span class="t">Two people who want opposite things</span></a>
-          <a href="#ch3"><span class="n">03</span><span class="t">The sentence that changed the project</span></a>
-          <a href="#ch4"><span class="n">04</span><span class="t">Seven directions, one decision</span></a>
-          <a href="#ch5"><span class="n">05</span><span class="t">The design, and the grammar under it</span></a>
-          <a href="#ch6"><span class="n">06</span><span class="t">What it cost</span></a>
-          <a href="#ch7"><span class="n">07</span><span class="t">What happened when people used it</span></a>
-          <a href="#ch8"><span class="n">08</span><span class="t">The part I got wrong</span></a>
-          <a href="#ch9"><span class="n">09</span><span class="t">What I'd fix first</span></a>
-          <a href="#ch10"><span class="n">10</span><span class="t">How I'd know it worked</span></a>
-        </nav>
       </div>
     </section>
 
-    <!-- ===================== CH 1 · THE PROBLEM ===================== -->
-    <section id="ch1" data-theme="paper" class="on-light-section">
+    <!-- ============================ PROBLEMS ============================ -->
+    <section data-theme="paper" class="on-light-section">
       <div class="wrap3 py-24 md:py-32">
-        <p class="kicker cs-chapter" data-rv><span class="num">CH 01</span> The problem</p>
+        <p class="kicker" data-rv>Research</p>
         <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
           A table you can look at, but not question.
         </h2>
         <p class="cs-lead mt-8" data-rv>
-          Shipeezi's core value is visibility over freight operations, and that visibility
-          arrives through data tables. As customers scaled, those tables grew from something
-          you could scan into something you could only ever see a sliver of.
+          A search box and one column filter at a time is fine when you already know roughly
+          what you are looking for. It is useless when you need the intersection of three
+          conditions, and need it again tomorrow morning.
         </p>
 
         <figure class="cs-fig mt-14" data-pop>
@@ -143,338 +117,55 @@
           <figcaption>One search box, one column filter at a time, and no way to hold two ideas at once.</figcaption>
         </figure>
 
+        <div class="cs-cards three mt-16" data-rv-group>
+          <article class="cs-card">
+            <h4>No composition</h4>
+            <p>The moment a second criterion was needed there was nowhere to put it. This was the hard stop, and everything else follows from it.</p>
+          </article>
+          <article class="cs-card">
+            <h4>No either/or</h4>
+            <p>"Either of these" had no expression at all, so it became manual labour. Run the search twice, merge the results in your head.</p>
+          </article>
+          <article class="cs-card">
+            <h4>No negation</h4>
+            <p>"Everything except completed" was impossible, so it became visual skipping. People scrolled past what they did not want.</p>
+          </article>
+          <article class="cs-card">
+            <h4>Typed data failed silently</h4>
+            <p>Dates and statuses were matched as free text, returning a wrong-but-plausible result the user never had reason to doubt.</p>
+          </article>
+          <article class="cs-card">
+            <h4>Nothing persisted</h4>
+            <p>The same query was rebuilt every morning. Effort never compounded, and the most repeated task got the least support.</p>
+          </article>
+          <article class="cs-card">
+            <h4>No way to verify</h4>
+            <p>Nothing let you check that the query said what you meant, so results were believed or disbelieved on instinct.</p>
+          </article>
+        </div>
+
         <div class="mt-20 grid gap-12 md:grid-cols-12">
-          <div class="md:col-span-5">
-            <h3 class="t-display t-card" data-sp>What it was costing</h3>
-          </div>
-          <div class="md:col-span-6 md:col-start-7">
-            <div class="cs-body opacity-80" data-rv-group>
-              <p>When people can't isolate what they need, they export to Excel. Once the working copy lives in a spreadsheet, the product becomes a data warehouse rather than an operations tool, and the daily habit that drives renewal quietly breaks.</p>
-              <p>It also shows up as something else entirely. "The product is slow" complaints in data-heavy B2B tools are very often findability complaints wearing a disguise, and nothing about our query times explained what customers were reporting.</p>
-              <p>And it caps expansion. The customers who most want more seats are the largest ones, and they're exactly the customers whose tables are least usable.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-20">
-          <h3 class="t-display t-card max-w-2xl" data-sp>"Dig deeper" turned out to be three different jobs</h3>
-          <p class="mt-5 max-w-xl opacity-75" data-rv>
-            Customers asked for a more powerful way to search. What they were describing
-            pulled the interface in three directions at once.
-          </p>
-          <div class="cs-cards three mt-10" data-rv-group>
-            <article class="cs-card">
-              <h4>Pinpoint retrieval</h4>
-              <span class="role">Find me this one record</span>
-              <p>One shipment, by reference, right now, while a customer is on the phone. Wants speed and a single field.</p>
-            </article>
-            <article class="cs-card">
-              <h4>Set construction</h4>
-              <span class="role">Show me this class of records</span>
-              <p>Every air shipment for one customer above a volume threshold. A working set to act on. Wants composition across several fields.</p>
-            </article>
-            <article class="cs-card">
-              <h4>Exception hunting</h4>
-              <span class="role">Show me what's wrong</span>
-              <p>Records late, stuck, or in a status they shouldn't be in. Recurring, run daily, always the same shape. Wants persistence.</p>
-            </article>
-          </div>
-          <p class="mt-8 max-w-2xl opacity-75" data-rv>
-            Holding all three in one control is the central tension of this feature. It's why
-            the first condition row stays trivially simple while two more sit behind an
-            explicit action.
-          </p>
-        </div>
-
-        <div class="mt-24">
-          <p class="kicker" data-rv>From the research</p>
-          <div class="cs-quoteband mt-10" data-rv-group>
-            <blockquote>
-              <p>“I know it's in there. That's the frustrating part. I know it's in there and I can't get to it.”</p>
-              <cite>Operations coordinator</cite>
-            </blockquote>
-            <blockquote>
-              <p>“I build the same view every morning. Same three things. It takes two minutes and I've done it four hundred times.”</p>
-              <cite>Logistics supervisor</cite>
-            </blockquote>
-            <blockquote>
-              <p>“I typed the date the way I'd write it and it gave me nothing. So now I don't trust dates at all, I scroll.”</p>
-              <cite>Operations coordinator</cite>
-            </blockquote>
-          </div>
-        </div>
-
-        <div class="mt-24 grid gap-12 md:grid-cols-12">
           <div class="md:col-span-5">
             <h3 class="t-display t-card" data-sp>Two findings did most of the work</h3>
           </div>
           <div class="md:col-span-6 md:col-start-7">
             <div class="cs-body opacity-80" data-rv-group>
-              <p><strong>Nobody volunteers negation.</strong> Watch someone work and it's everywhere: everything except completed, everything that isn't this customer. It never came up unprompted in a single session, and it needed asking three different ways before it landed.</p>
-              <p><strong>People give up after about two attempts.</strong> Under operational pressure, with a customer or a truck waiting, they don't persevere. They switch channels: ask a colleague, or open Excel. That number shaped more of the design than any other single finding.</p>
+              <p><strong>Nobody volunteers negation.</strong> Watch someone work and it is everywhere: everything except completed, everything that is not this customer. It never came up unprompted in a single session, and it needed asking three different ways before it landed.</p>
+              <p><strong>People give up after about two attempts.</strong> Under operational pressure, with a customer or a truck waiting, they do not persevere. They switch channels: ask a colleague, or open Excel. That number shaped more of the design than any other finding.</p>
             </div>
           </div>
         </div>
 
-        <div class="cs-callout mt-20 max-w-4xl" data-rv>
+        <div class="cs-callout mt-16 max-w-4xl" data-rv>
           <p>The failure mode that damages a data product isn't "I couldn't find it". It's "I found something, and I still don't know if I saw everything".</p>
         </div>
-
-        <div class="mt-20">
-          <details class="cs-more">
-            <summary>
-              <span>The research in full</span>
-              <span class="hint">Method · 8 findings · pain matrix</span>
-              <span class="mark" aria-hidden="true">+</span>
-            </summary>
-            <div class="cs-more-body">
-              <h4>What I needed to learn</h4>
-              <ol class="cs-num max-w-3xl">
-                <li><span>The actual questions people ask of the shipment table, in their own words.</span></li>
-                <li><span>The workarounds: export, saved tabs, bookmarks, asking a colleague. Workarounds are unfiltered requirement statements.</span></li>
-                <li><span>Whether queries are one-off or recurring, because that decides whether persistence is core or a nice-to-have.</span></li>
-                <li><span>People's mental model of "and" and "or", without teaching it to them first.</span></li>
-                <li><span>Where they give up, and what they do next.</span></li>
-                <li><span>Which columns actually get filtered. The long tail is always shorter than the column list suggests.</span></li>
-              </ol>
-
-              <h4>How I ran it</h4>
-              <div class="cs-body opacity-80">
-                <p>Semi-structured interviews, 45 to 60 minutes, screen-share on the participant's own live data rather than a demo account. What people report doing and what they do are different things, and the gap between them is where the design lives.</p>
-                <p>The guide moved through grounding, then observed current behaviour ("show me the last time you needed to find something specific, don't explain it, just do it and think aloud"), then the questions behind the questions, then logic without naming logic, then failure and cost.</p>
-              </div>
-
-              <h4>What I heard</h4>
-              <div class="cs-body opacity-80">
-                <ul>
-                  <li><strong>Three jobs, not one.</strong> Pinpoint retrieval, set construction and exception hunting turned up again and again as distinct modes with different tolerances. The same person switches between them within a single morning.</li>
-                  <li><strong>Recurrence was the most under-served need, and nobody named it.</strong> The same three or four queries accounted for most of the filtering people did. Nobody asked for "saved filters". They asked for the product to remember.</li>
-                  <li><strong>People think in columns, and they already know the column names.</strong> Reference, Customer, Mode, Consultant, Volume is their working vocabulary. This is the finding that licensed a column-first builder. In a consumer product it would have been hostile; here it was the native language.</li>
-                  <li><strong>"And" is invisible. "Or" is where it breaks.</strong> Stacking conditions and expecting them all to hold is intuitive. Needing either of two things is where the mental model fails.</li>
-                  <li><strong>Negation is a constant need that nobody volunteers.</strong></li>
-                  <li><strong>Typed data fails quietly, and quiet failure destroys trust.</strong> People described this as the product "being unreliable" rather than as a formatting problem, which is exactly the misattribution you'd expect, and much more dangerous than a visible error.</li>
-                  <li><strong>Every export is a filtering requirement we failed to meet.</strong> It's also the most expensive workaround: the data goes stale the moment it leaves, and any decision made on it is invisible to the rest of the team.</li>
-                  <li><strong>The abandonment threshold is about two attempts.</strong></li>
-                </ul>
-              </div>
-
-              <h4>The rest of what they said</h4>
-              <div class="cs-quotes max-w-3xl">
-                <blockquote><p>“If the customer's on the phone I'm not filtering. I've got about ten seconds. I'll paste the reference in, and if that doesn't work I'll ask Marco, because Marco knows.”</p><cite>Customer service executive</cite></blockquote>
-                <blockquote><p>“I need air and sea for this one customer. So I do air, screenshot it, do sea, screenshot it, and put them together myself. I know that's ridiculous.”</p><cite>Operations coordinator</cite></blockquote>
-                <blockquote><p>“The search box is honest with me but it's not smart. It gives me everything with those letters in it anywhere.”</p><cite>Account manager</cite></blockquote>
-                <blockquote><p>“Half the time I'm not looking for what's there. I'm looking for what's missing.”</p><cite>Logistics supervisor</cite></blockquote>
-                <blockquote><p>“I export it. Everyone exports it. There's a spreadsheet on my desktop that's basically my real job.”</p><cite>Finance analyst</cite></blockquote>
-              </div>
-
-              <h4>Where the old table hit a wall</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">The wall</th><th>What it meant in practice</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Composition</td><td>The moment a second criterion was needed, there was nowhere to put it. This was the hard stop.</td></tr>
-                    <tr><td class="tag">Disjunction</td><td>"Either of these" had no expression at all, so it became manual labour. Run it twice, merge in your head.</td></tr>
-                    <tr><td class="tag">Negation</td><td>"Everything except completed" was impossible, so it became visual skipping.</td></tr>
-                    <tr><td class="tag">Typed data</td><td>Dates and statuses were matched as free text, so they failed silently, returning a wrong-but-plausible result the user never had reason to doubt.</td></tr>
-                    <tr><td class="tag">Repetition</td><td>Nothing persisted. Effort never compounded.</td></tr>
-                    <tr><td class="tag">Trust</td><td>No way to verify that the query said what you meant, so results were believed or disbelieved on instinct.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Pain points, and where each one landed</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">#</th><th>Pain</th><th>Root cause</th><th>Where it's answered</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">P1</td><td>Can't combine criteria</td><td class="dim">Single-criterion filtering</td><td>Up to three stacked condition rows</td></tr>
-                    <tr><td class="tag">P2</td><td>Can't express either/or</td><td class="dim">AND-only model</td><td>Match any condition</td></tr>
-                    <tr><td class="tag">P3</td><td>Can't exclude</td><td class="dim">No negation</td><td>Does not contain · Not equals</td></tr>
-                    <tr><td class="tag">P4</td><td>Search returns cross-column noise</td><td class="dim">Global substring match</td><td>Column-scoped conditions</td></tr>
-                    <tr><td class="tag">P5</td><td>Dates and statuses fail silently</td><td class="dim">Typed data treated as text</td><td>Date picker · status list</td></tr>
-                    <tr><td class="tag">P6</td><td>Rebuilding the same query daily</td><td class="dim">No persistence</td><td>Save this filter</td></tr>
-                    <tr><td class="tag">P7</td><td>Losing sight of the table</td><td class="dim">Modal thinking</td><td>Anchored popover</td></tr>
-                    <tr><td class="tag">P8</td><td>No idea whether it worked before running it</td><td class="dim">Not addressed</td><td>Still open, see chapter 09</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Behavioural patterns I designed against</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Pattern</th><th>What it looks like</th><th>What it drove</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Anchor and narrow</td><td class="dim">People start with the condition they're most confident about, usually Customer, and add constraints only if the set is still too big.</td><td>The builder opens with exactly one row, and rows are added one at a time.</td></tr>
-                    <tr><td class="tag">Column-first speech</td><td class="dim">They name the field before the value: "customer is Maersk", never "Maersk in customer".</td><td>The row reads left to right in that order.</td></tr>
-                    <tr><td class="tag">Ritual queries</td><td class="dim">Morning routines are fixed and repeated verbatim.</td><td>Saved filters.</td></tr>
-                    <tr><td class="tag">Two-strike abandonment</td><td class="dim">Two failures and they leave the product.</td><td>Every exit is free: per-row delete, Clear, and dismissing without applying changes nothing.</td></tr>
-                    <tr><td class="tag">Copy-paste retrieval</td><td class="dim">References arrive by email or phone and get pasted, not typed.</td><td>Starts with as the default operator, so a partial prefix still lands.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>The six paths people took instead</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Path</th><th>What it was</th><th>Where it failed</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">A · Global search</td><td>The reflex. Type, get substring matches across every column, visually disambiguate.</td><td class="dim">Fine for a unique reference, noise for everything else.</td></tr>
-                    <tr><td class="tag">B · Sort and scroll</td><td>Sort by a column, scroll to the neighbourhood, scan.</td><td class="dim">Slow, error-prone, worse as data grows, and no completeness guarantee at all.</td></tr>
-                    <tr><td class="tag">C · Per-column quick filter</td><td>One column at a time.</td><td class="dim">Collapses the moment two are needed, because there's no way to hold the first while choosing the second.</td></tr>
-                    <tr><td class="tag">D · Two searches, merged by hand</td><td>For either/or. Run twice, screenshot both, combine mentally.</td><td class="dim">Entirely manual, and unverifiable.</td></tr>
-                    <tr><td class="tag">E · Export to Excel</td><td>The universal fallback. Full power.</td><td class="dim">Complete loss of currency, collaboration and auditability.</td></tr>
-                    <tr><td class="tag">F · Ask a colleague</td><td>Route the question to whoever learned the workarounds.</td><td class="dim">Doesn't scale, and makes one person a bottleneck.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Where the journey broke</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Stage</th><th>What they did</th><th>What they felt</th><th>The friction</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Question forms</td><td>"I need X", clear in their head</td><td class="dim">Purposeful</td><td class="dim">None</td></tr>
-                    <tr><td class="tag">First attempt</td><td>Types into global search</td><td class="dim">Hopeful</td><td class="dim">The question has to be flattened to one string</td></tr>
-                    <tr><td class="tag">First result</td><td>Too many rows, or the wrong ones</td><td class="dim">Mild irritation</td><td class="dim">No way to say which column</td></tr>
-                    <tr><td class="tag">Second attempt</td><td>Reformulates: narrower string, or a column filter</td><td class="dim">Focused</td><td><strong>Attempt 2 of 2</strong></td></tr>
-                    <tr><td class="tag">Still wrong</td><td>Sorts and scrolls, or tries a second column</td><td class="dim">Doubt creeping in</td><td class="dim">Can't hold two criteria at once</td></tr>
-                    <tr><td class="tag">Abandonment</td><td>Exports, or asks a colleague</td><td class="dim">Resignation</td><td><strong>The product has lost the task</strong></td></tr>
-                    <tr><td class="tag">Excel</td><td>Filters properly, gets the answer</td><td class="dim">Relief, with resentment</td><td class="dim">The data is now stale and invisible to the team</td></tr>
-                    <tr><td class="tag">Tomorrow</td><td>Repeats the whole sequence</td><td class="dim">Fatigue</td><td><strong>Nothing was learned or kept</strong></td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>The three costs</h4>
-              <div class="cs-body opacity-80">
-                <ul>
-                  <li><strong>Time.</strong> Minutes per query, many queries a day, every user. Visible, and the easiest to quantify.</li>
-                  <li><strong>Confidence.</strong> Decisions made on result sets nobody is sure are complete. Invisible, and far more expensive.</li>
-                  <li><strong>Product.</strong> Every export moves the real work outside the product. Each one is a small, quiet cancellation of the value proposition.</li>
-                </ul>
-              </div>
-            </div>
-          </details>
-        </div>
       </div>
     </section>
 
-    <!-- ===================== CH 2 · THE PEOPLE ===================== -->
-    <section id="ch2" data-theme="paper" class="on-light-section">
-      <div class="wrap3 pb-24 md:pb-32">
-        <p class="kicker cs-chapter" data-rv><span class="num">CH 02</span> Who it's for</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          Two primary users who want opposite things.
-        </h2>
-        <p class="cs-lead mt-8" data-rv>
-          Four user types came out of the research. The distance between the two primary
-          ones is the whole design problem in miniature: one lives in the table all day
-          and composes, the other has ten seconds and pastes.
-        </p>
-
-        <div class="cs-cards two mt-14" data-rv-group>
-          <article class="cs-card">
-            <h4>Priya</h4>
-            <span class="role">Freight operations coordinator · primary</span>
-            <p><strong>Lives in the table,</strong> six to eight hours a day. Keeps a hundred-odd active shipments moving and needs to know immediately which ones aren't.</p>
-            <p>Opens the same view every morning, scans for exceptions, works a queue. Fluent in the product, not technical. Has never written a formula more complex than SUM.</p>
-            <p><strong>She's the reason</strong> saved filters and the second and third rows exist. She's also the person most likely to hit the ceiling.</p>
-          </article>
-          <article class="cs-card">
-            <h4>Marco</h4>
-            <span class="role">Customer service executive · primary</span>
-            <p><strong>Answers the phone.</strong> Everything is urgent. Needs to answer "where is my shipment?" in under thirty seconds, while the customer waits.</p>
-            <p>Pastes a reference. One field, one value, immediately. Never composes a multi-condition query under time pressure.</p>
-            <p><strong>He's the reason</strong> the builder opens with one ready row. Had I built this as a modal or a separate page, Marco would never have used it once.</p>
-          </article>
-        </div>
-
-        <div class="cs-cards two mt-6" data-rv-group>
-          <article class="cs-card">
-            <h4>Elena</h4>
-            <span class="role">Logistics manager · secondary</span>
-            <p>Manages the team rather than the shipments. Fewer, broader queries, and she compares periods. Her questions are naturally disjunctive, which makes her the strongest argument for Match any condition and for saved filters becoming shareable.</p>
-          </article>
-          <article class="cs-card">
-            <h4>Sam</h4>
-            <span class="role">Finance and billing analyst · secondary</span>
-            <p>Visits periodically with high precision demands, reconciling volumes and charges for a period. Exports, always. He's the reason the date branch exists at all, and the measure of whether it worked is whether his exports shrink.</p>
-          </article>
-        </div>
-
-        <div class="mt-16">
-          <details class="cs-more">
-            <summary>
-              <span>Persona comparison and jobs to be done</span>
-              <span class="hint">Usage grid · J1 to J6 · E1 to E5 · job stories</span>
-              <span class="mark" aria-hidden="true">+</span>
-            </summary>
-            <div class="cs-more-body">
-              <h4>How the four compare</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th></th><th>Priya</th><th>Marco</th><th>Elena</th><th>Sam</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Frequency</td><td>Constant</td><td>Constant</td><td>Daily</td><td>Weekly</td></tr>
-                    <tr><td class="tag">Conditions used</td><td>2 to 3</td><td>1</td><td>2 to 3</td><td>2 to 3</td></tr>
-                    <tr><td class="tag">Time pressure</td><td>Medium</td><td>Extreme</td><td>Low</td><td>Low</td></tr>
-                    <tr><td class="tag">Saves filters</td><td>Critical</td><td>No</td><td>Yes</td><td>Sometimes</td></tr>
-                    <tr><td class="tag">Needs or</td><td>Sometimes</td><td>No</td><td>Yes</td><td>Sometimes</td></tr>
-                    <tr><td class="tag">Needs dates</td><td>Sometimes</td><td>No</td><td>Yes</td><td>Critical</td></tr>
-                    <tr><td class="tag">Falls back to Excel</td><td>Sometimes</td><td>No, asks a colleague</td><td>Rarely</td><td>By default</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Functional jobs</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">#</th><th>Job</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">J1</td><td>Isolate one specific record from thousands, when I know one identifying fact about it.</td></tr>
-                    <tr><td class="tag">J2</td><td>Assemble a working set of records that share several characteristics, so I can act on them as a batch.</td></tr>
-                    <tr><td class="tag">J3</td><td>Surface records in an abnormal state, so I can intervene before someone escalates.</td></tr>
-                    <tr><td class="tag">J4</td><td>Re-run a question I ask regularly, without rebuilding it.</td></tr>
-                    <tr><td class="tag">J5</td><td>Narrow a set that's still too large, without starting over.</td></tr>
-                    <tr><td class="tag">J6</td><td>Answer a question confidently enough to say it out loud to a customer.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Emotional and social jobs</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">#</th><th>Job</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">E1</td><td>Feel competent under pressure. "I want to be the person who finds it, not the person who says let me get back to you."</td></tr>
-                    <tr><td class="tag">E2</td><td>Trust the answer. The deeper anxiety isn't "I can't find it", it's "what if I missed something?" A filter that might silently exclude records is worse than no filter.</td></tr>
-                    <tr><td class="tag">E3</td><td>Stop feeling stupid. Failed searches get experienced as personal failure rather than product failure, which is why abandonment is so fast.</td></tr>
-                    <tr><td class="tag">E4</td><td>Be seen as reliable. Colleagues route questions to whoever can get answers out of the system.</td></tr>
-                    <tr><td class="tag">E5</td><td>Escape the daily ritual. Rebuilding the same filter every morning is a small, repeated indignity.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Job stories</h4>
-              <div class="cs-quotes max-w-3xl">
-                <blockquote><p>When a customer calls and reads me a reference number, I want to get to that one record in a single action, so I can answer while they're still on the line.</p><cite>Marco → J1, E1</cite></blockquote>
-                <blockquote><p>When I start my shift, I want to see the same operational view I always work from, so I can start working instead of rebuilding my view.</p><cite>Priya → J4, E5</cite></blockquote>
-                <blockquote><p>When I need to chase everything at risk today, I want to combine a status with a date in one question, so I can work a real queue rather than scrolling and guessing.</p><cite>Priya → J2, J3</cite></blockquote>
-                <blockquote><p>When I'm reviewing capacity across transport modes, I want to see air and sea for one customer together, so I can compare them without merging two searches in my head.</p><cite>Elena → J2, E2</cite></blockquote>
-                <blockquote><p>When I'm closing off a period, I want to select an exact date range from a calendar rather than typing a date, so I can be certain nothing fell outside the window on a format mismatch.</p><cite>Sam → J2, E2</cite></blockquote>
-                <blockquote><p>When my filter returns four hundred rows, I want to add one more condition to what I've already built, so I can narrow it without losing the work.</p><cite>Priya → J5</cite></blockquote>
-                <blockquote><p>When I want everything that isn't finished, I want to express the exclusion directly, so I can stop manually skipping completed rows.</p><cite>Priya → J3</cite></blockquote>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== CH 3 · THE REFRAME ===================== -->
-    <section id="ch3" data-theme="blue">
-      <div class="wrap3 py-28 md:py-40">
-        <p class="kicker cs-chapter" data-rv><span class="num">CH 03</span> The reframe</p>
+    <!-- ============================ THE REFRAME ============================ -->
+    <section data-theme="violet">
+      <div class="wrap3 py-24 md:py-32">
+        <p class="kicker" data-rv>The reframe</p>
         <h2 class="t-display t-page mt-8 max-w-5xl" data-sp>
           The problem isn't that search is weak. It's that the interface can only hold one idea at a time.
         </h2>
@@ -485,23 +176,23 @@
             different products.
           </p>
           <p class="md:col-span-4 md:col-start-9 opacity-80" data-rv>
-            It's also what turned Columns, Group by, Sort by, Pinned items and Kanban view
-            from a feature list into a coherent system. They're all answers to the same
+            It is also what turned Columns, Group by, Sort by, Pinned items and Kanban view
+            from a feature list into a coherent system. They are all answers to the same
             question: how does anyone control a table too large to scan?
           </p>
         </div>
       </div>
     </section>
 
-    <!-- ===================== CH 4 · THE DECISION ===================== -->
-    <section id="ch4" data-theme="paper" class="on-light-section">
+    <!-- ============================ EXPLORATION ============================ -->
+    <section data-theme="paper" class="on-light-section">
       <div class="wrap3 py-24 md:py-32">
-        <p class="kicker cs-chapter" data-rv><span class="num">CH 04</span> Exploration</p>
+        <p class="kicker" data-rv>Exploration</p>
         <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
           Seven directions, and the one decision the rest hangs on.
         </h2>
         <p class="cs-lead mt-8" data-rv>
-          The useful part isn't the sketches. It's the constraint each one exposed.
+          The useful part is not the sketches. It is the constraint each one exposed.
         </p>
 
         <figure class="cs-fig mt-12" data-pop>
@@ -518,95 +209,31 @@
               <tr><td class="tag">C · Persistent panel</td><td class="tag">Rejected</td><td class="dim">A 30-field view yields a 30-control rail, and AND only.</td></tr>
               <tr><td class="tag">D · Full-page builder</td><td class="tag">Rejected</td><td class="dim">Separates the question from the data. You build blind.</td></tr>
               <tr><td class="tag">E · Modal builder</td><td class="tag">Evolved</td><td class="dim">Right builder, wrong surface. The scrim hides the table.</td></tr>
-              <tr><td class="tag">F · Natural language</td><td class="tag">Roadmap</td><td class="dim">Unverifiable and unrecoverable as a foundation. Great as a layer on top.</td></tr>
+              <tr><td class="tag">F · Natural language</td><td class="tag">Roadmap</td><td class="dim">Unverifiable and unrecoverable as a foundation. Good as a layer on top.</td></tr>
               <tr><td class="tag">G · Anchored popover</td><td class="tag">Shipped</td><td>Composition, scoping, negation, disjunction, typed input and persistence, while the table stays visible and the one-condition case stays a straight line.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="mt-24 grid gap-12 md:grid-cols-12">
+        <div class="mt-20 grid gap-12 md:grid-cols-12">
           <div class="md:col-span-5">
             <h3 class="t-display t-card" data-sp>The ceiling isn't a preference. It's arithmetic.</h3>
           </div>
           <div class="md:col-span-6 md:col-start-7">
             <div class="cs-body opacity-80" data-rv-group>
-              <p>Concept E was structurally right and contextually wrong. Filtering isn't a separate mode, it's a conversation with something on screen, and a scrim hides the very data you're asking about. So the modal lost its modality and became an anchored popover.</p>
+              <p>Concept E was structurally right and contextually wrong. Filtering is not a separate mode, it is a conversation with something on screen, and a scrim hides the very data you are asking about. So the modal lost its modality and became an anchored popover.</p>
               <p>Once the surface had to sit over the table without swallowing it, the size budget was fixed. The popover grows with the query rather than scrolling, so the whole question stays in view, and three rows is what fits inside that promise.</p>
-              <p>The most distinctive constraint in the design fell out of one decision about surface. That dependency is the thing I'd want a reviewer to notice.</p>
+              <p>The most distinctive constraint in the design fell out of one decision about surface. That dependency is the thing I would want a reviewer to notice.</p>
             </div>
           </div>
-        </div>
-
-        <div class="mt-20">
-          <details class="cs-more">
-            <summary>
-              <span>The competitive landscape</span>
-              <span class="hint">Five archetypes · capability matrix · what it settled</span>
-              <span class="mark" aria-hidden="true">+</span>
-            </summary>
-            <div class="cs-more-body">
-              <div class="cs-body opacity-80">
-                <p>I mapped the field into five archetypes before committing, less to copy anything than to understand what each pattern structurally can and can't do.</p>
-              </div>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Pattern</th><th>Strength</th><th>Weakness</th><th>Verdict</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">A · Global search box</td><td class="dim">Zero learning cost, unbeatable for a unique identifier.</td><td class="dim">Cannot scope, combine or negate.</td><td>Necessary, insufficient. It complements the advanced filter rather than being replaced by it.</td></tr>
-                    <tr><td class="tag">B · Per-column quick filters</td><td class="dim">Spatially obvious. Excellent for one condition.</td><td class="dim">Conditions scatter across the header row, so the query has no single place where it can be read back. Or-logic is impossible.</td><td>Strong for simple, structurally incapable of composition. This is what we had.</td></tr>
-                    <tr><td class="tag">C · Filter panel / chips bar</td><td class="dim">Outstanding visibility. The active query is always legible and each chip is individually removable.</td><td class="dim">Permanent vertical cost, degrades past about four chips, and the composition step still needs somewhere to happen.</td><td>The best answer to "what is currently filtering my data", and its absence is a real gap in what I shipped.</td></tr>
-                    <tr><td class="tag">D · Row-based query builder</td><td class="dim">Expresses complex questions with no syntax. Each row is self-describing, and the structure teaches the concept.</td><td class="dim">More chrome, and unbounded nesting becomes incomprehensible fast.</td><td><strong>This is the one.</strong></td></tr>
-                    <tr><td class="tag">E · Query language</td><td class="dim">Unlimited power, precise, shareable as text.</td><td class="dim">Requires learning a syntax, and produces errors users can't self-diagnose.</td><td>Wrong audience. A two-attempt tolerance means they'd never survive the learning curve.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Where the seven concepts landed</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Capability</th><th>A search</th><th>B column</th><th>C panel</th><th>D page</th><th>E modal</th><th>F NL</th><th>G popover</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Multi-condition</td><td class="dim">Syntax</td><td class="dim">No</td><td class="dim">AND only</td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong>Yes</strong></td></tr>
-                    <tr><td class="tag">Or / negation</td><td class="dim">Syntax</td><td class="dim">No</td><td class="dim">No</td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong>Yes</strong></td></tr>
-                    <tr><td class="tag">No syntax to learn</td><td class="dim">No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong>Yes</strong></td></tr>
-                    <tr><td class="tag">Table stays visible</td><td>Yes</td><td>Yes</td><td>Yes</td><td class="dim">No</td><td class="dim">No</td><td>Yes</td><td><strong>Yes</strong></td></tr>
-                    <tr><td class="tag">Query readable in one place</td><td class="dim">No</td><td class="dim">No</td><td class="dim">Partly</td><td>Yes</td><td>Yes</td><td class="dim">Partly</td><td><strong>Yes</strong></td></tr>
-                    <tr><td class="tag">Scales to any view's columns</td><td>Yes</td><td>Yes</td><td class="dim">No</td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong>Yes</strong></td></tr>
-                    <tr><td class="tag">Fast for one condition</td><td>Yes</td><td>Yes</td><td>Yes</td><td class="dim">No</td><td class="dim">Partly</td><td>Yes</td><td><strong>Yes</strong></td></tr>
-                    <tr><td class="tag">Recoverable when it fails</td><td class="dim">Partly</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td class="dim">No</td><td><strong>Yes</strong></td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="cs-body opacity-80">
-                <p>G is the only column with nothing disqualifying in it. That's the argument in one line.</p>
-              </div>
-
-              <h4>What the comparison settled</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Decision</th><th>The usual treatment</th><th>What I did</th><th>Honest assessment</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Logic model</td><td class="dim">Either a global all/any or per-row joiners, rarely both</td><td>Both</td><td>Over-ambitious and ambiguous. See chapter 08</td></tr>
-                    <tr><td class="tag">Condition limit</td><td class="dim">Usually unlimited, sometimes nested</td><td>Hard limit of three</td><td>Unusual and defensible, but it needs a stated escape route</td></tr>
-                    <tr><td class="tag">Apply model</td><td class="dim">Live filtering on small data, explicit Apply on large</td><td>Explicit Apply</td><td>Right call for server-side logistics data</td></tr>
-                    <tr><td class="tag">Persistence</td><td class="dim">Saved views, usually a separate flow after filtering</td><td>A toggle inside the builder</td><td>Better than the norm, it catches intent at the moment it exists</td></tr>
-                    <tr><td class="tag">Result feedback</td><td class="dim">Best-in-class shows a live count before Apply</td><td>Not there</td><td>The clearest thing to fix next</td></tr>
-                    <tr><td class="tag">Typed inputs</td><td class="dim">Mature products change the control by type</td><td>Date and status branches</td><td>On par with best practice</td></tr>
-                    <tr><td class="tag">Active-filter visibility</td><td class="dim">Chips bar or count badge</td><td>Not there</td><td>A real gap</td></tr>
-                    <tr><td class="tag">Removal</td><td class="dim">Per-row delete plus clear-all</td><td>Per-row delete plus Clear, row one protected</td><td>Deletes a whole state from the system</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </details>
         </div>
       </div>
     </section>
 
-    <!-- ===================== CH 5 · THE DESIGN ===================== -->
-    <section id="ch5" data-theme="paper" class="on-light-section">
+    <!-- ============================ THE DESIGN ============================ -->
+    <section data-theme="paper" class="on-light-section">
       <div class="wrap3 pb-24 md:pb-32">
-        <p class="kicker cs-chapter" data-rv><span class="num">CH 05</span> The design</p>
+        <p class="kicker" data-rv>The design</p>
         <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
           A row that reads as a sentence, and can't be built wrong.
         </h2>
@@ -621,19 +248,19 @@
           </div>
           <div class="md:col-span-6 md:col-start-7">
             <div class="cs-body opacity-80" data-rv-group>
-              <p>Column comes before operator because the column decides which operators make sense. A date column has no business offering "starts with". Value comes last because it's doubly dependent: the column sets its input type, the operator sets its shape.</p>
-              <p>The dependency chain runs strictly left to right, which means <strong>the interface can never present an invalid combination.</strong> That's error prevention through information architecture rather than through validation, and it's the most important structural decision in the design.</p>
+              <p>Column comes before operator because the column decides which operators make sense. A date column has no business offering "starts with". Value comes last because it is doubly dependent: the column sets its input type, the operator sets its shape.</p>
+              <p>The dependency chain runs strictly left to right, which means <strong>the interface can never present an invalid combination.</strong> That is error prevention through information architecture rather than through validation, and it is the most important structural decision in the design.</p>
             </div>
           </div>
         </div>
 
-        <div class="mt-24 grid gap-10 md:grid-cols-12 md:items-start">
+        <div class="mt-20 grid gap-10 md:grid-cols-12 md:items-start">
           <div class="md:col-span-5">
             <h3 class="t-display t-card" data-sp>The ceiling, shown by absence</h3>
             <div class="cs-body mt-5 opacity-80" data-rv-group>
-              <p>Each layer opens on an explicit act. Nothing advanced is visible until it's asked for, so the 80% who need one condition never see rows two and three.</p>
-              <p>Frames two and three are identical except that one has the add link and the other doesn't. No disabled state, no tooltip, no error. Nothing is broken, the option simply isn't there.</p>
-              <p>It's the gentlest way to enforce a limit. It's also the least discoverable, which is exactly what testing found.</p>
+              <p>Each layer opens on an explicit act. Nothing advanced is visible until it is asked for, so the majority who need one condition never see rows two and three.</p>
+              <p>Frames two and three are identical except that one has the add link and the other does not. No disabled state, no tooltip, no error. Nothing is broken, the option simply is not there.</p>
+              <p>It is the gentlest way to enforce a limit. It is also the least discoverable, which is exactly what testing found.</p>
             </div>
           </div>
           <div class="md:col-span-7" data-rv>
@@ -645,7 +272,7 @@
           <div class="md:col-span-5">
             <h3 class="t-display t-card" data-sp>Catching intent while it exists</h3>
             <div class="cs-body mt-5 opacity-80" data-rv-group>
-              <p>The query can be read back and checked before it's trusted: where Mode equals Air, and Customer contains Maersk.</p>
+              <p>The query can be read back and checked before it is trusted: where Mode equals Air, and Customer contains Maersk.</p>
               <p>The save toggle sits inside the builder rather than after Apply. The usual pattern is filter, apply, then hunt for a separate "save this view" action, by which point the intent has evaporated. Offering it during construction catches it at the exact moment it exists.</p>
             </div>
           </div>
@@ -653,37 +280,37 @@
             <div class="shot3"><img src="/images/shipeezi-filter/states-filled.webp" alt="Two filled states: a real two-condition query, and the same query with the save toggle on and a name field revealed" loading="lazy" /></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="mt-28">
-          <h3 class="t-display t-section max-w-3xl" data-sp>
-            The highest-value decision in the whole feature
-          </h3>
-          <div class="mt-8 grid gap-10 md:grid-cols-12">
-            <p class="cs-lead md:col-span-6" data-rv>
-              Typed data matched as free text fails silently, and returns a wrong-but-plausible
-              result nobody questions. That's the most damaging failure mode a data product has,
-              because people lose trust in the whole feature and never learn why.
-            </p>
-            <p class="md:col-span-4 md:col-start-9 opacity-80" data-rv>
-              So the value control changes with the column type. Two of the eight steps on
-              the design canvas go to these branches, which is the clearest signal that this
-              was treated as core rather than polish.
-            </p>
-          </div>
-          <figure class="cs-fig mt-12" data-pop>
-            <div class="shot3"><img src="/images/shipeezi-filter/typed.webp" alt="One row, three value controls: a text column with six string operators, a date column with a calendar, and a status column with the real status list" loading="lazy" /></div>
-            <figcaption>Text, date and status branches side by side, each with its control open.</figcaption>
-          </figure>
-          <div class="cs-callout mt-12 max-w-4xl" data-rv>
-            <p>You cannot mistype a date you pick from a calendar, and you cannot invent a status you select from a list. The error is made impossible rather than caught.</p>
-          </div>
-          <figure class="cs-fig mt-14" data-rv>
-            <div class="shot3"><img src="/images/shipeezi-filter/typed-values.webp" alt="The date branch up close: choosing a date column swaps the value control for a date field and calendar picker" loading="lazy" /></div>
-            <figcaption>The date branch as drawn: choosing a date column swaps the control, and the calendar replaces typing entirely.</figcaption>
-          </figure>
+    <!-- ============================ TYPED VALUES ============================ -->
+    <section data-theme="blush" class="on-light-section">
+      <div class="wrap3 py-24 md:py-32">
+        <p class="kicker" data-rv>The highest-value decision</p>
+        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
+          The value control changes with the column type.
+        </h2>
+        <p class="cs-lead mt-8" data-rv>
+          Typed data matched as free text fails silently, and returns a wrong-but-plausible
+          result nobody questions. That is the most damaging failure mode a data product has,
+          because people lose trust in the whole feature and never learn why.
+        </p>
+
+        <figure class="cs-fig mt-14" data-pop>
+          <div class="shot3"><img src="/images/shipeezi-filter/typed.webp" alt="One row, three value controls: a text column with six string operators, a date column with a calendar, and a status column with the real status list" loading="lazy" /></div>
+          <figcaption>Text, date and status branches side by side, each with its control open. Two of the eight steps on the design canvas go to these branches.</figcaption>
+        </figure>
+
+        <div class="cs-callout mt-14 max-w-4xl" data-rv>
+          <p>You cannot mistype a date you pick from a calendar, and you cannot invent a status you select from a list. The error is made impossible rather than caught.</p>
         </div>
 
-        <div class="mt-28">
+        <figure class="cs-fig mt-14" data-rv>
+          <div class="shot3"><img src="/images/shipeezi-filter/typed-values.webp" alt="The date branch up close: choosing a date column swaps the value control for a date field and calendar picker" loading="lazy" /></div>
+          <figcaption>The date branch as drawn. Choosing a date column swaps the control, and the calendar replaces typing entirely.</figcaption>
+        </figure>
+
+        <div class="mt-20">
           <h3 class="t-display t-card max-w-2xl" data-sp>Every state, before anything was built</h3>
           <p class="mt-5 max-w-xl opacity-75" data-rv>
             Eight steps, the two typed branches, and the saved-filter path, handed to
@@ -694,367 +321,51 @@
           </figure>
           <figure class="cs-fig mt-14" data-rv>
             <div class="shot3"><img src="/images/shipeezi-filter/flow.webp" alt="End-to-end flow from opening the popover through the column type branch to apply, including the loop back and the zero result gap" loading="lazy" /></div>
-            <figcaption>The same thing as a flow. Stages A to D are Marco's entire journey; everything after is opt-in.</figcaption>
+            <figcaption>The same thing as a flow. Stages A to D are the whole journey for someone who needs one condition, and everything after is opt-in.</figcaption>
           </figure>
         </div>
-
-        <div class="mt-20">
-          <details class="cs-more">
-            <summary>
-              <span>The full interaction spec</span>
-              <span class="hint">15 decisions · structure · edge cases</span>
-              <span class="mark" aria-hidden="true">+</span>
-            </summary>
-            <div class="cs-more-body">
-              <h4>The model</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Level</th><th>What it holds</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Scope</td><td>Match all conditions / Match any condition</td></tr>
-                    <tr><td class="tag">Condition set</td><td>One to three rows. The add link disappears at the ceiling.</td></tr>
-                    <tr><td class="tag">Condition</td><td>[ Where | and | or ] · Column · Operator · Value · Row action</td></tr>
-                    <tr><td class="tag">Persistence</td><td>Save this filter → name → saved filter list</td></tr>
-                    <tr><td class="tag">Commit</td><td>Apply (primary) · Clear (secondary)</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Five layers of disclosure</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Layer</th><th>Trigger</th><th>What appears</th><th>Why it isn't there by default</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">0</td><td>Open the filter</td><td>One Where row, ready to use</td><td class="dim">Nothing to defer</td></tr>
-                    <tr><td class="tag">1</td><td>+ Add conditional</td><td>A second row with its own joiner</td><td class="dim">Three rows on open would triple perceived complexity for the 80% who need one</td></tr>
-                    <tr><td class="tag">2</td><td>+ Add conditional again</td><td>A third row; the link then disappears</td><td class="dim">Same reason</td></tr>
-                    <tr><td class="tag">3</td><td>Select a typed column</td><td>The value control changes to a calendar or status list</td><td class="dim">Every input type visible at once would be incoherent</td></tr>
-                    <tr><td class="tag">4</td><td>Save this filter</td><td>The name input appears inline</td><td class="dim">A name field on open implies naming is required</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Columns are the view's own fields</h4>
-              <div class="cs-body opacity-80">
-                <p>The column list is populated from the database fields exposed by the current view. The filter is entity-scoped rather than global, so you filter the thing you're looking at, which removes a whole class of "why is this column here?" confusion and keeps the list short enough to scan.</p>
-                <p>The list is data-driven rather than curated: consistent and maintainable, but column ordering is inherited rather than designed, which becomes a real problem past about fifteen fields. That's why type-ahead on the column select is the first enhancement on my list.</p>
-              </div>
-
-              <h4>Hierarchy on screen</h4>
-              <div class="cs-body opacity-80">
-                <ul>
-                  <li><strong>Container.</strong> The condition set sits in its own bordered, inset group. Three zones: identify, build, commit.</li>
-                  <li><strong>Weight.</strong> Apply is the only filled element in the resting popover.</li>
-                  <li><strong>Position.</strong> Apply bottom-left, Clear bottom-right, separated by the full width of the popover.</li>
-                  <li><strong>Size.</strong> The popover grows with the query rather than scrolling. That guarantee is only possible because the row limit exists, so the ceiling and the no-scroll promise are the same decision.</li>
-                </ul>
-              </div>
-
-              <h4>The fifteen interaction decisions</h4>
-              <div class="cs-dec">
-                <h4>11.1 The opening state</h4>
-                <p><span class="cs-lab">Does</span>Opens with the scope on Match all conditions, one empty Where row already present, Apply active, Clear inactive.</p>
-                <p><span class="cs-lab">Why</span>An empty builder with an "add your first condition" button adds a step to every single use. The row is free, it costs nothing and removes a decision.</p>
-                <p><span class="cs-lab">Considered</span>An empty state with a CTA (extra step); pre-filling the most common column (presumptuous, and wrong more often than right).</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.2 Column selection</h4>
-                <p><span class="cs-lab">Does</span>First control in the row. Scrollable list, scoped to the current view.</p>
-                <p><span class="cs-lab">Why</span>Column-first matches how people speak, and it establishes the dependency chain that makes every downstream control valid by construction.</p>
-                <p><span class="cs-lab">Would fix</span>The empty column control currently reads Type, and Type is also the first column in the list, so it isn't clear whether the field is set or empty.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.3 Operators</h4>
-                <p><span class="cs-lab">Does</span>Second control, defaults to Starts with. Six text operators: Starts with, Contains, Does not contain, Ends with, Equals, Not equals.</p>
-                <p><span class="cs-lab">Why</span>Six is enough for real precision and few enough to scan without a submenu. Does not contain and Not equals make negation first-class. Defaulting to Starts with optimises for pasted references, where a partial prefix is common.</p>
-                <p><span class="cs-lab">Would fix</span>Type-specific operator sets. A date column should offer before, after and between.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.4 Multiple conditions, and the ceiling</h4>
-                <p><span class="cs-lab">Does</span>+ Add conditional adds a row. At three rows the link disappears entirely.</p>
-                <p><span class="cs-lab">Why</span>The ceiling guarantees the popover never scrolls and the query stays readable at a glance. Hiding rather than disabling avoids presenting a dead control.</p>
-                <p><span class="cs-lab">Considered</span>Disabled with a tooltip (a greyed control invites a click and then explains a refusal); unlimited with scroll (breaks the legibility promise).</p>
-                <p><span class="cs-lab">Still open</span>A user who needs a fourth condition gets silence. Also, Add conditional should read Add condition, because conditional is an adjective.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.5 The two-tier and/or model</h4>
-                <p><span class="cs-lab">Does</span>Global Match all / Match any, plus a per-row and / or on rows two and three.</p>
-                <p><span class="cs-lab">The problem</span>Two controls governing one concept, with no defined precedence and no visible grouping. Argued in full in chapter 08.</p>
-                <p><span class="cs-lab">What I'd ship</span>Keep the global scope, remove the per-row selects, reintroduce mixed logic later as an explicit "add group" affordance.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.6 The value control changes with the column type</h4>
-                <p><span class="cs-lab">Does</span>Text columns get an input with string operators. Date columns get a date picker. Status columns get a list of the real status values.</p>
-                <p><span class="cs-lab">Why</span>It eliminates the silent-failure class entirely. The error is made impossible rather than caught.</p>
-                <p><span class="cs-lab">Considered</span>Free text everywhere with validation on Apply, which is a worse experience than prevention and cannot fix plausible-but-wrong input at all; a single smart input that parses anything, which is unpredictable and hides what it decided.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.7 Focus and active states</h4>
-                <p><span class="cs-lab">Does</span>A distinct focus ring on the scope select, column select, operator select and value input.</p>
-                <p><span class="cs-lab">Would fix</span>The focus set isn't complete. The joiner select and the icon buttons don't have one yet, and those are precisely the controls a keyboard user would struggle with most.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.8 Removing a condition, and the asymmetry</h4>
-                <p><span class="cs-lab">Does</span>Row one has an eraser icon; rows two and three have a delete icon.</p>
-                <p><span class="cs-lab">Why</span>Row one is structural. If it could be deleted, the builder could reach a zero-row state, which would need its own empty state, its own CTA and its own copy. Instead row one can be emptied but not removed. One icon swap deletes an entire state from the system.</p>
-                <p><span class="cs-lab">Risk I'm carrying</span>Two icon-only controls in the same position, both meaning roughly "get rid of this". They need tooltips and distinct accessible names.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.9 Clearing everything</h4>
-                <p><span class="cs-lab">Does</span>Clear sits bottom-right, greyed until there's something to clear.</p>
-                <p><span class="cs-lab">Why</span>Disabled-until-meaningful means the control is never a no-op, and maximum distance from Apply is deliberate mis-click prevention.</p>
-                <p><span class="cs-lab">Would settle</span>Whether Clear also removes the applied filter from the table or only resets the form. Those are materially different and the copy should say which.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.10 Applying</h4>
-                <p><span class="cs-lab">Does</span>Apply is filled, bottom-left, the only high-emphasis element in the resting popover.</p>
-                <p><span class="cs-lab">Why</span>On a server-filtered logistics dataset, live filtering would fire a query on every keystroke: slow, expensive, and it would make the table flicker under the user's hands.</p>
-                <p><span class="cs-lab">Note on placement</span>Primary-left runs against the common primary-right convention. It puts the primary action at the natural end of the reading path and maximises distance from Clear, but consistency with the product's other dialogs is worth checking before defending it further.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.11 Saving a filter</h4>
-                <p><span class="cs-lab">Does</span>A Save this filter toggle at the bottom-right of the condition group, off by default. Toggling it on reveals a name input inline.</p>
-                <p><span class="cs-lab">Why</span>Off by default keeps it invisible to people who don't need it, and progressively disclosing the name field means naming is never presented as a prerequisite to filtering.</p>
-                <p><span class="cs-lab">Biggest open question</span>Whether saved filters should be personal or shareable. Elena's job argues hard for team-shared views, and that's the single highest-leverage extension of this feature.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.12 Applying a saved filter</h4>
-                <p><span class="cs-lab">Does</span>Selecting a saved filter populates the builder, from which the user applies.</p>
-                <p><span class="cs-lab">Why</span>Loading into the builder rather than running blind means you see the question before trusting the answer, and it turns saved filters into reusable starting points rather than opaque presets.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.13 Result feedback</h4>
-                <p><span class="cs-lab">Does</span>Nothing in the popover reports how many records the query will return.</p>
-                <p><span class="cs-lab">Why it matters</span>The user commits blind. If the result is zero, they've spent the effort and learned nothing about which condition was too narrow.</p>
-                <p><span class="cs-lab">Why it isn't there yet</span>A live count needs a cheap count query on every edit, and on a large server-side dataset that's a real backend cost. A sequencing decision rather than an oversight.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.14 Empty, validation and error states</h4>
-                <p><span class="cs-lab">Zero results</span>In the table, not the popover. A restatement of the active conditions, a Clear filters action, and ideally "Removing Volume greater than 100 would return 34 records". Diagnostic, not just apologetic.</p>
-                <p><span class="cs-lab">Incomplete condition</span>A row with a column but no value should be ignored with a note rather than blocking Apply. Blocking punishes; ignoring and informing keeps momentum.</p>
-                <p><span class="cs-lab">Stale saved filter</span>One referencing a column no longer in the view needs a repair prompt, not a silent wrong answer.</p>
-              </div>
-              <div class="cs-dec">
-                <h4>11.15 How it sits on the table</h4>
-                <p><span class="cs-lab">Does</span>An anchored popover over the table, which stays visible behind it. Applying updates the table and closes the popover.</p>
-                <p><span class="cs-lab">Gap</span>Once the popover closes there's no chips bar or count badge showing what's currently filtering. The user's question becomes invisible the moment they stop looking at it, which is precisely the flaw that disqualified concept B.</p>
-              </div>
-
-              <h4>The other paths</h4>
-              <div class="cs-body opacity-80">
-                <ul>
-                  <li><strong>Modifying an applied filter.</strong> Reopen and the builder restores its previous state. If editing required rebuilding, the narrow-it-further behaviour would collapse entirely.</li>
-                  <li><strong>Removing one condition.</strong> Remove one and the remaining rows re-flow, with the new first row absorbing Where.</li>
-                  <li><strong>Clearing everything.</strong> Clear resets all rows to a single empty Where and returns the scope to Match all conditions.</li>
-                  <li><strong>Dismissing.</strong> Click outside or press Escape and the table is unchanged. Nothing is committed until Apply, which is what makes exploration safe.</li>
-                </ul>
-              </div>
-
-              <h4>Edge cases, including the ones still open</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Edge case</th><th class="tag">State</th><th>Detail</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Filter returns zero rows</td><td class="tag">Open</td><td class="dim">No diagnostic empty state yet</td></tr>
-                    <tr><td class="tag">User needs a fourth condition</td><td class="tag">Partial</td><td class="dim">The link disappears silently, with no explanation and no route forward</td></tr>
-                    <tr><td class="tag">Value left blank on Apply</td><td class="tag">Open</td><td class="dim">Should ignore incomplete rows and say so, never block</td></tr>
-                    <tr><td class="tag">Mixed and/or precedence</td><td class="tag">Open</td><td class="dim">The principal thing to resolve</td></tr>
-                    <tr><td class="tag">Invalid date range</td><td class="tag">Open</td><td class="dim">The picker should prevent it by construction</td></tr>
-                    <tr><td class="tag">Duplicate saved-filter name</td><td class="tag">Open</td><td class="dim">Undefined</td></tr>
-                    <tr><td class="tag">Column removed from the view later</td><td class="tag">Open</td><td class="dim">Saved filters can go stale, so they need a repair path</td></tr>
-                    <tr><td class="tag">Filter + Sort + Group by together</td><td class="tag">By design</td><td class="dim">Sibling controls exist; the composition rules are the next systems question</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="cs-body opacity-80">
-                <p>I'd rather show this table than hide it. An edge-case audit demonstrates the standard being applied, and the honest state of this work is that the happy path is solid and the failure states are where the remaining work lives.</p>
-              </div>
-            </div>
-          </details>
-        </div>
       </div>
     </section>
 
-    <!-- ===================== CH 6 · WHAT IT COST ===================== -->
-    <section id="ch6" data-theme="blush" class="on-light-section">
+    <!-- ============================ TESTING ============================ -->
+    <section data-theme="ink" class="on-dark-section">
       <div class="wrap3 py-24 md:py-32">
-        <p class="kicker cs-chapter" data-rv><span class="num">CH 06</span> The trade-offs</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          A principle with no cost isn't a principle, it's a slogan.
-        </h2>
-        <p class="cs-lead mt-8" data-rv>
-          Ten rules governed the decisions. Each one is stated with what it drove and
-          what it cost, because the cost is the part that tells you whether it was a
-          real choice.
-        </p>
-
-        <div class="cs-table mt-12" data-rv>
-          <table>
-            <thead><tr><th class="tag">#</th><th>Principle</th><th>What it drove</th><th>What it cost</th></tr></thead>
-            <tbody>
-              <tr><td class="tag">P1</td><td><strong>The simple case must never pay for the complex one</strong></td><td class="dim">The builder opens with one row, ready. Marco's thirty-second lookup is a straight line.</td><td class="dim">Power users spend extra clicks reaching depth. Correct trade, there are far more simple queries than complex ones.</td></tr>
-              <tr><td class="tag">P2</td><td><strong>Reduce load by constraining, not by hiding</strong></td><td class="dim">The three-row ceiling guarantees that any query you can build is one you can still read.</td><td class="dim">A hard wall for genuinely complex needs, with no signposted way past it yet.</td></tr>
-              <tr><td class="tag">P3</td><td><strong>Make logic speakable, not symbolic</strong></td><td class="dim">Match all / Match any instead of AND/OR. Nobody has to know Boolean algebra to use Boolean logic.</td><td class="dim">Plain language is less precise than symbols, which is exactly how the ambiguity in chapter 08 arose.</td></tr>
-              <tr><td class="tag">P4</td><td><strong>The query must always be legible in one place</strong></td><td class="dim">Every condition visible simultaneously, in reading order. You can verify your question before trusting the answer.</td><td class="dim">Vertical space, and it's the reason the row limit has to exist.</td></tr>
-              <tr><td class="tag">P5</td><td><strong>Prevent invalid states by construction</strong></td><td class="dim">Column determines legal operators; column type determines the value control. The user is never given the opportunity to be wrong.</td><td class="dim">The strongest idea in the design. An error you cannot make needs no message.</td></tr>
-              <tr><td class="tag">P6</td><td><strong>Disclose progressively, and let absence talk</strong></td><td class="dim">Five layers, each opened by an explicit act. The add link disappears rather than greying out.</td><td class="dim">Absence is quiet. It prevents frustration, but it also prevents understanding.</td></tr>
-              <tr><td class="tag">P7</td><td><strong>Nothing is committed until the user says so</strong></td><td class="dim">Explicit Apply. Building costs nothing, dismissing costs nothing.</td><td class="dim">The loss of a live feedback loop, which makes the missing result count more urgent, not less.</td></tr>
-              <tr><td class="tag">P8</td><td><strong>Every exit must be cheaper than the entrance</strong></td><td class="dim">Per-row delete, Clear, dismiss-without-applying, and row one can be emptied but not removed.</td><td class="dim">Directly answers the two-strike abandonment risk.</td></tr>
-              <tr><td class="tag">P9</td><td><strong>Effort should compound</strong></td><td class="dim">Save this filter is offered at the moment the effort is being spent.</td><td class="dim">This is the principle that turns a filter into a workflow tool.</td></tr>
-              <tr><td class="tag">P10</td><td><strong>Respect the vocabulary they already have</strong></td><td class="dim">Columns are the view's real database fields; operators are ordinary English.</td><td class="dim">If you know the table, you already know the filter.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="mt-16">
-          <details class="cs-more">
-            <summary>
-              <span>The principles as a decision test</span>
-              <span class="hint">Eight calls, traced back</span>
-              <span class="mark" aria-hidden="true">+</span>
-            </summary>
-            <div class="cs-more-body">
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th>The question</th><th class="tag">Principle</th><th>The call</th></tr></thead>
-                  <tbody>
-                    <tr><td>Modal or popover?</td><td class="tag">P1, P4</td><td>Popover, the table stays visible</td></tr>
-                    <tr><td>How many conditions?</td><td class="tag">P2, P4</td><td>Three, hard-limited</td></tr>
-                    <tr><td>AND/OR or plain words?</td><td class="tag">P3, P10</td><td>Match all / Match any</td></tr>
-                    <tr><td>Live filtering or Apply?</td><td class="tag">P7</td><td>Explicit Apply</td></tr>
-                    <tr><td>One value input for every column?</td><td class="tag">P5</td><td>No, it changes by type</td></tr>
-                    <tr><td>Can the last row be deleted?</td><td class="tag">P8</td><td>No, cleared rather than removed</td></tr>
-                    <tr><td>Where does saving live?</td><td class="tag">P9</td><td>Inside the builder, as a toggle</td></tr>
-                    <tr><td>Disable or hide the add link at max?</td><td class="tag">P6</td><td>Hide</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== CH 7 · TESTING ===================== -->
-    <section id="ch7" data-theme="ink" class="on-dark-section">
-      <div class="wrap3 py-24 md:py-32">
-        <p class="kicker cs-chapter" data-rv><span class="num">CH 07</span> Testing</p>
+        <p class="kicker" data-rv>Testing</p>
         <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
           The simple cases flew. The logic model didn't survive contact.
         </h2>
         <p class="cs-lead mt-8" data-rv>
-          Eight to ten participants, moderated, sixty minutes, on realistic seeded data of
-          a few thousand rows, enough that scrolling isn't a viable strategy. Tasks were
+          Eight to ten participants, moderated, sixty minutes, on realistic seeded data of a
+          few thousand rows, enough that scrolling is not a viable strategy. Tasks were
           phrased as goals, never as instructions, and never naming a UI element.
         </p>
 
         <div class="cs-cards two mt-14" data-rv-group>
           <article class="cs-card">
             <h4>What worked</h4>
-            <p><strong>The core tasks succeeded easily and quickly.</strong> Find one record, then compose two conditions. This is the part of the design that's genuinely good.</p>
-            <p><strong>The date picker was an unambiguous success,</strong> and people described it with relief. Prevention beats validation, and users can feel the difference even when they can't name it.</p>
+            <p><strong>The core tasks succeeded easily and quickly.</strong> Find one record, then compose two conditions. This is the part of the design that is genuinely good.</p>
+            <p><strong>The date picker was an unambiguous success,</strong> and people described it with relief. Prevention beats validation, and users can feel the difference even when they cannot name it.</p>
           </article>
           <article class="cs-card">
             <h4>What broke</h4>
-            <p><strong>The two or-mechanisms confused most people.</strong> They found one, didn't understand its relationship to the other, and several built something whose result they couldn't predict.</p>
-            <p><strong>The ceiling produced confusion rather than frustration.</strong> People looked for the add link, didn't find it, and hesitated. Absence explains nothing.</p>
+            <p><strong>The two or-mechanisms confused most people.</strong> They found one, did not understand its relationship to the other, and several built something whose result they could not predict.</p>
+            <p><strong>The ceiling produced confusion rather than frustration.</strong> People looked for the add link, did not find it, and hesitated. Absence explains nothing.</p>
             <p><strong>People asked "how many results will this give me?"</strong> out loud, before clicking Apply. The missing feedback loop is felt as a question.</p>
           </article>
         </div>
 
-        <div class="cs-table mt-14" data-rv>
-          <table>
-            <thead><tr><th class="tag">#</th><th>Finding</th><th class="tag">Strength</th><th>What it points at</th></tr></thead>
-            <tbody>
-              <tr><td class="tag">U1</td><td>The disjunction task produced uncertainty for most participants. People found one of the two or-mechanisms and didn't understand its relationship to the other.</td><td class="tag">Strong</td><td class="dim">The structural ambiguity in chapter 08</td></tr>
-              <tr><td class="tag">U2</td><td>The pinpoint and composition tasks succeeded easily and quickly.</td><td class="tag">Strong</td><td class="dim">The design is genuinely good here</td></tr>
-              <tr><td class="tag">U3</td><td>Negation got discovered only when the operator list was opened for another reason.</td><td class="tag">Moderate</td><td class="dim">People don't look for what they can't imagine</td></tr>
-              <tr><td class="tag">U4</td><td>The ceiling produced confusion rather than frustration. Few thought to split into two saved filters.</td><td class="tag">Strong</td><td class="dim">Absence explains nothing</td></tr>
-              <tr><td class="tag">U5</td><td>Save this filter went unnoticed by around half until prompted. Once seen, it was described as the best part of the feature.</td><td class="tag">Moderate</td><td class="dim">Bottom-right placement, and a toggle reads as a setting rather than an action</td></tr>
-              <tr><td class="tag">U6</td><td>The eraser and delete distinction wasn't noticed, and someone tried to delete row one.</td><td class="tag">Moderate</td><td class="dim">Icon-only, same position, similar meaning</td></tr>
-              <tr><td class="tag">U7</td><td>People asked "how many results will this give me?" before clicking Apply.</td><td class="tag">Strong</td><td class="dim">The missing feedback loop is felt as a question</td></tr>
-              <tr><td class="tag">U8</td><td>The date picker was an unambiguous success, described with relief.</td><td class="tag">Strong</td><td class="dim">Prevention beats validation</td></tr>
-              <tr><td class="tag">U9</td><td>Zero results read as "it's broken" rather than "nothing matches".</td><td class="tag">Moderate</td><td class="dim">No diagnostic empty state</td></tr>
-              <tr><td class="tag">U10</td><td>The Type placeholder caused visible hesitation.</td><td class="tag">Light</td><td class="dim">The column control's empty state</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="mt-16">
-          <details class="cs-more">
-            <summary>
-              <span>The test plan</span>
-              <span class="hint">Screening · 10 tasks · what I asked</span>
-              <span class="mark" aria-hidden="true">+</span>
-            </summary>
-            <div class="cs-more-body">
-              <h4>Who</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Segment</th><th class="tag">N</th><th>Why</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Operations coordinators</td><td class="tag">4</td><td class="dim">Primary, highest volume, will hit the ceiling</td></tr>
-                    <tr><td class="tag">Customer service</td><td class="tag">2</td><td class="dim">The speed case, validates that simple stayed simple</td></tr>
-                    <tr><td class="tag">Supervisors / managers</td><td class="tag">2</td><td class="dim">Or-logic and saved filters</td></tr>
-                    <tr><td class="tag">Finance / analyst</td><td class="tag">1 to 2</td><td class="dim">The date branch, and the hardest precision case</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="cs-body opacity-80">
-                <p>Screened for people who work with tabular operational data at least five hours a week, and screened against developers and analysts who write SQL. The design's entire premise is non-technical users, and including technical participants would only flatter it. Mixed tenure, so learnability can be separated from familiarity.</p>
-              </div>
-
-              <h4>Tasks</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">#</th><th>Task</th><th>What it tests</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">T1</td><td>"A customer just called about reference SHP-4471. Find it."</td><td class="dim">Baseline. Single condition, target under 30 seconds unassisted.</td></tr>
-                    <tr><td class="tag">T2</td><td>"Show all air shipments for customer Maersk."</td><td class="dim">Composition. Two conditions, implicit AND. The core task.</td></tr>
-                    <tr><td class="tag">T3</td><td>"You need to see both air and sea shipments for Maersk together."</td><td class="dim">Disjunction, where the two-tier logic model gets tested.</td></tr>
-                    <tr><td class="tag">T4</td><td>"Show everything that still needs attention, anything not yet completed."</td><td class="dim">Negation discovery.</td></tr>
-                    <tr><td class="tag">T5</td><td>"Find everything booked in the first two weeks of March."</td><td class="dim">The typed value branch.</td></tr>
-                    <tr><td class="tag">T6</td><td>"Narrow that to air, for Maersk, over 20 CBM, handled by Ana."</td><td class="dim">Four conditions, deliberately impossible. The task isn't the filter, it's the recovery.</td></tr>
-                    <tr><td class="tag">T7</td><td>"You'll need this same view every morning. Set that up."</td><td class="dim">Unprompted discovery of persistence.</td></tr>
-                    <tr><td class="tag">T8</td><td>"Actually, make it sea instead of air."</td><td class="dim">Does she edit in place or rebuild? Rebuilding is a legibility failure.</td></tr>
-                    <tr><td class="tag">T9</td><td>"Start over."</td><td class="dim">Recovery.</td></tr>
-                    <tr><td class="tag">T10</td><td>A pre-seeded query returning nothing. "What happened? What would you do?"</td><td class="dim">Zero results.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>What I asked</h4>
-              <div class="cs-body opacity-80">
-                <p><strong>During:</strong> What do you expect will happen when you click that? Read me what you've built, in your own words. Before you apply, roughly how many results do you expect? At the ceiling: what would you do now?</p>
-                <p><strong>After each task:</strong> How confident are you that you got everything you asked for, one to seven? Was anything confusing? Was there a moment you nearly gave up?</p>
-                <p><strong>At the end:</strong> Explain the difference between Match all conditions and Match any condition. Pointing at a row joiner: what does this do, and how does it relate to the setting at the top? When would you save a filter? What are these two icons? What's missing?</p>
-              </div>
-
-              <h4>What each finding changed</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Finding</th><th>The change</th><th class="tag">Priority</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">U1</td><td>Collapse to a single logic model. Remove the per-row joiners, keep Match all / Match any.</td><td class="tag">P0</td></tr>
-                    <tr><td class="tag">U7, U9</td><td>Live result count on Apply, plus a diagnostic zero-state naming the narrowest condition.</td><td class="tag">P0</td></tr>
-                    <tr><td class="tag">U4</td><td>Name the ceiling. Replace silent absence with "Maximum of 3 conditions. Need more? Save this filter and refine it."</td><td class="tag">P1</td></tr>
-                    <tr><td class="tag">U5</td><td>Move Save this filter into the footer beside Apply, or restyle it as an action rather than a setting.</td><td class="tag">P1</td></tr>
-                    <tr><td class="tag">U6</td><td>Tooltips and distinct accessible names on both row icons.</td><td class="tag">P1</td></tr>
-                    <tr><td class="tag">U3</td><td>Group the operator list so polarity is visible without opening it.</td><td class="tag">P2</td></tr>
-                    <tr><td class="tag">U10</td><td>Disambiguate the column control's empty state.</td><td class="tag">P2</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-        </div>
+        <p class="mt-14 max-w-3xl opacity-70" data-rv>
+          Negation was discovered only when someone opened the operator list for another
+          reason, which confirms the research finding. People do not look for what they
+          cannot imagine.
+        </p>
       </div>
     </section>
 
-    <!-- ===================== CH 8 · WHAT I GOT WRONG ===================== -->
-    <section id="ch8" data-theme="ink" class="on-dark-section">
+    <!-- ============================ WHAT I GOT WRONG ============================ -->
+    <section data-theme="ink" class="on-dark-section">
       <div class="wrap3 pb-24 md:pb-32">
-        <p class="kicker cs-chapter" data-rv><span class="num">CH 08</span> The part I got wrong</p>
+        <p class="kicker" data-rv>The part I got wrong</p>
         <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
           I built two controls for one concept, and users could feel it.
         </h2>
@@ -1074,24 +385,20 @@
             </div>
           </div>
         </div>
-
-        <div class="cs-callout mt-20 max-w-4xl" data-rv>
-          <p>Two overlapping controls for one concept create real ambiguity. In practice it's the weakest part of the design, and I'd cut it.</p>
-        </div>
       </div>
     </section>
 
-    <!-- ===================== CH 9 · WHAT'S NEXT ===================== -->
-    <section id="ch9" data-theme="ink" class="on-dark-section">
+    <!-- ============================ WHAT'S NEXT ============================ -->
+    <section data-theme="ink" class="on-dark-section">
       <div class="wrap3 pb-24 md:pb-32">
-        <p class="kicker cs-chapter" data-rv><span class="num">CH 09</span> What I'd fix first</p>
+        <p class="kicker" data-rv>What I'd fix first</p>
         <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
           The happy path is solid. Every gap left is a failure state.
         </h2>
         <p class="cs-lead mt-8" data-rv>
-          Three P0 changes, and all of them protect the same thing: trusting the answer.
-          That isn't a coincidence. It's the emotional job the whole design rests on, and
-          it's where the remaining risk is concentrated.
+          All of the highest priority changes protect the same thing: trusting the answer.
+          That is not a coincidence. It is the job the whole design rests on, and it is
+          where the remaining risk is concentrated.
         </p>
 
         <figure class="cs-fig mt-12" data-pop>
@@ -1104,246 +411,42 @@
             <h3 class="t-display t-card" data-sp>If I could only make one change</h3>
           </div>
           <div class="md:col-span-6 md:col-start-7">
-            <div class="cs-body opacity-80" data-rv-group>
-              <p>It would be the live result count. Not because it's the most interesting problem, but because it converts every remaining gap from an unknown into a visible one.</p>
+            <div class="cs-body opacity-85" data-rv-group>
+              <p>It would be the live result count. Not because it is the most interesting problem, but because it converts every remaining gap from an unknown into a visible one.</p>
               <p>With a count on Apply, a zero result stops being a mystery, an over-broad query stops being a surprise, and the user stops having to trust the filter on faith.</p>
             </div>
           </div>
         </div>
 
-        <div class="cs-table mt-20" data-rv>
+        <div class="cs-table mt-16" data-rv>
           <table>
-            <thead><tr><th class="tag">#</th><th>Change</th><th class="tag">Driver</th><th class="tag">Priority</th></tr></thead>
+            <thead><tr><th class="tag">Change</th><th class="tag">Priority</th><th>Why</th></tr></thead>
             <tbody>
-              <tr><td class="tag">1</td><td>One logic model. Remove per-row and/or, keep Match all / Match any. Add explicit groups later if evidence demands.</td><td class="tag dim">U1</td><td class="tag">P0</td></tr>
-              <tr><td class="tag">2</td><td>Live result count on Apply, "Apply · 47 results".</td><td class="tag dim">U7</td><td class="tag">P0</td></tr>
-              <tr><td class="tag">3</td><td>Diagnostic zero-state naming the narrowest condition.</td><td class="tag dim">U9</td><td class="tag">P0</td></tr>
-              <tr><td class="tag">4</td><td>Active-filter chips on the table, so the query stays visible after the popover closes.</td><td class="tag dim">Gap 1</td><td class="tag">P0</td></tr>
-              <tr><td class="tag">5</td><td>Name the ceiling, with an inline note and a route forward.</td><td class="tag dim">U4</td><td class="tag">P1</td></tr>
-              <tr><td class="tag">6</td><td>Type-ahead on the column select, required before any view exceeds about fifteen columns.</td><td class="tag dim">Scale</td><td class="tag">P1</td></tr>
-              <tr><td class="tag">7</td><td>Shareable saved filters. Team views, not just personal.</td><td class="tag dim">Elena</td><td class="tag">P1</td></tr>
-              <tr><td class="tag">8</td><td>Accessibility pass: icon tooltips and names, initial focus on open, Escape to dismiss, focus trap, non-colour toggle state.</td><td class="tag dim">Audit</td><td class="tag">P1</td></tr>
-              <tr><td class="tag">9</td><td>Copy pass: Does not contain, Add condition, and settling Clear versus Reset.</td><td class="tag dim">Polish</td><td class="tag">P2</td></tr>
-              <tr><td class="tag">10</td><td>Natural language that populates the builder, via the AI surface already in the product.</td><td class="tag dim">Concept F</td><td class="tag">P3</td></tr>
+              <tr><td class="tag">One logic model</td><td class="tag">P0</td><td class="dim">Remove per-row and/or, keep Match all / Match any. Add explicit groups later if evidence demands.</td></tr>
+              <tr><td class="tag">Live result count</td><td class="tag">P0</td><td class="dim">"Apply · 47 results". Answers the question people asked out loud.</td></tr>
+              <tr><td class="tag">Diagnostic zero state</td><td class="tag">P0</td><td class="dim">Name the narrowest condition, so no results stops reading as broken.</td></tr>
+              <tr><td class="tag">Active filter chips</td><td class="tag">P0</td><td class="dim">Keep the query visible on the table after the popover closes.</td></tr>
+              <tr><td class="tag">Name the ceiling</td><td class="tag">P1</td><td class="dim">An inline note and a route forward, because absence explains nothing.</td></tr>
+              <tr><td class="tag">Accessibility pass</td><td class="tag">P1</td><td class="dim">Icon names, initial focus, Escape to dismiss, focus trap, non-colour toggle state.</td></tr>
+              <tr><td class="tag">Shareable saved filters</td><td class="tag">P1</td><td class="dim">Team views, not just personal ones.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="mt-16">
-          <details class="cs-more">
-            <summary>
-              <span>The eight open gaps, and how it got here</span>
-              <span class="hint">Gap audit · nine phases · element rationale</span>
-              <span class="mark" aria-hidden="true">+</span>
-            </summary>
-            <div class="cs-more-body">
-              <h4>What it doesn't do yet</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">#</th><th>Gap</th><th>Consequence</th><th>The fix</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">1</td><td>No active-filter visibility once the popover closes</td><td class="dim">The user's question becomes invisible, the exact flaw that disqualified concept B</td><td>A chips bar, or a count badge on the Filter control</td></tr>
-                    <tr><td class="tag">2</td><td>No zero-result empty state</td><td class="dim">Zero reads as "broken", not "nothing matches"</td><td>A diagnostic empty state naming the narrowest condition</td></tr>
-                    <tr><td class="tag">3</td><td>No validation or error states</td><td class="dim">Incomplete rows behave unpredictably</td><td>Ignore and inform, never block</td></tr>
-                    <tr><td class="tag">4</td><td>No pre-Apply result count</td><td class="dim">Every commit is a leap of faith</td><td>A live count on Apply</td></tr>
-                    <tr><td class="tag">5</td><td>Ambiguous mixed and/or precedence</td><td class="dim">You can build something whose meaning you can't predict</td><td>Collapse to one logic model</td></tr>
-                    <tr><td class="tag">6</td><td>Copy defects</td><td class="dim">Small, cumulative erosion of polish</td><td>A copy pass</td></tr>
-                    <tr><td class="tag">7</td><td>Accessibility unverified</td><td class="dim">Icon-only actions, colour-only toggle state, focus order</td><td>An accessibility pass</td></tr>
-                    <tr><td class="tag">8</td><td>No defined interaction with Sort by, Group by, Columns</td><td class="dim">Composition rules across sibling controls undefined</td><td>The next systems-level piece of work</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>How it evolved</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Phase</th><th>What happened</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">1 · Research</td><td class="dim">Interviews surfaced the need to dig deeper into large tables. Synthesis broke that into three distinct jobs, and turned up three things nobody asked for directly.</td></tr>
-                    <tr><td class="tag">2 · Reframing</td><td>The problem isn't "search is weak", it's "the interface can only hold one idea at a time".</td></tr>
-                    <tr><td class="tag">3 · Divergence</td><td class="dim">Seven concepts. Two survived contact, and both hid the table.</td></tr>
-                    <tr><td class="tag">4 · The decision</td><td>The modal lost its modality and became an anchored popover, which fixed the size budget, which produced the row limit.</td></tr>
-                    <tr><td class="tag">5 · Structure</td><td class="dim">The row grammar settles, with a left-to-right dependency chain that makes invalid combinations unconstructable.</td></tr>
-                    <tr><td class="tag">6 · Typed values</td><td class="dim">The date and status branches get designed as first-class flows. The point at which the feature stopped being a UI and started being correct.</td></tr>
-                    <tr><td class="tag">7 · Persistence</td><td class="dim">Save this filter moves into the builder as a toggle.</td></tr>
-                    <tr><td class="tag">8 · Testing</td><td class="dim">The simple cases flew. The two-tier logic model didn't survive contact with users.</td></tr>
-                    <tr><td class="tag">9 · Now</td><td class="dim">Not yet launched. Baselines are being instrumented ahead of a staged rollout.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Why each piece is the way it is</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Element</th><th>Problem it addresses</th><th>Why this way</th><th>Considered</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Anchored popover</td><td class="dim">People lose the thread when filtering pulls them away from the data.</td><td>The table stays visible, so question and answer occupy one screen.</td><td class="dim">Modal (hides the table), drawer or full page (separates question from data), inline expansion (layout thrash).</td></tr>
-                    <tr><td class="tag">Match all / Match any</td><td class="dim">Disjunction was impossible, so people ran two searches and merged by hand.</td><td>Plain language. Two options, one decision, no Boolean literacy required.</td><td class="dim">An AND/OR toggle (symbolic, needs teaching); per-row joiners only (the convention, and arguably should have won); nested groups (too complex).</td></tr>
-                    <tr><td class="tag">Static Where on row one</td><td class="dim">A joiner on the first row is meaningless and invites a nonsensical choice.</td><td>It removes a decision that has no valid answer, and signals that row one is structural.</td><td class="dim">A blank prefix (loses the sentence reading); a disabled select (a dead control in the primary path).</td></tr>
-                    <tr><td class="tag">Column select first</td><td class="dim">Global search returned cross-column noise.</td><td>Scoping is the single biggest precision gain over search, and column-first establishes the dependency chain.</td><td class="dim">Value-first (you can't type the input without the column); a curated subset (less consistent, more maintenance).</td></tr>
-                    <tr><td class="tag">Six operators, with negation</td><td class="dim">Exclusion was impossible, so people skipped rows visually.</td><td>Six is scannable without a submenu. Does not contain and Not equals make exclusion first-class.</td><td class="dim">An is / is-not polarity toggle (an extra control); a longer set (scanning cost); type-specific operator sets, worth doing.</td></tr>
-                    <tr><td class="tag">Value control by column type</td><td class="dim">Typed data filtered as text fails silently.</td><td>Prevention over validation. Two of the eight canvas steps go to these branches.</td><td class="dim">Free text with validation on Apply; a parsing smart input (unpredictable).</td></tr>
-                    <tr><td class="tag">Eraser on row one</td><td class="dim">People need to undo without losing everything, and the builder must never become unusable.</td><td>The zero-row state never exists, and with it an empty state, a CTA and a whole branch of copy disappear.</td><td class="dim">Allowing full deletion and designing an empty state; no per-row delete at all (too blunt).</td></tr>
-                    <tr><td class="tag">Add link hidden at three</td><td class="dim">Composition has to be possible without making the default complex.</td><td>Additive by default. Hiding at the ceiling avoids a dead control.</td><td class="dim">Three rows always visible; disabled with a tooltip; unlimited with scroll.</td></tr>
-                    <tr><td class="tag">Save toggle, inline name</td><td class="dim">The same query rebuilt every morning.</td><td>Offered during construction, when the intent exists. Off by default.</td><td class="dim">A save action in the footer (competes with Apply); auto-saving everything to history (clutter).</td></tr>
-                    <tr><td class="tag">Saved filters load into the builder</td><td class="dim">Presets that apply blind are untrustworthy and un-adaptable.</td><td>You read the question before trusting the answer, and edits become two-second changes.</td><td class="dim">Applying directly from the list (faster, but opaque).</td></tr>
-                    <tr><td class="tag">Apply left, Clear right</td><td class="dim">Commitment must be explicit and reversal must be safe.</td><td>Apply is the only filled element, and maximum separation from Clear prevents destructive mis-clicks.</td><td class="dim">Live filtering (query cost, flicker); Cancel instead of Clear (a different job).</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== CH 10 · MEASUREMENT ===================== -->
-    <section id="ch10" data-theme="ink" class="on-dark-section">
-      <div class="wrap3 pb-24 md:pb-32">
-        <p class="kicker cs-chapter" data-rv><span class="num">CH 10</span> Measurement</p>
-        <h2 class="t-display t-section mt-6 max-w-4xl" data-sp>
-          Three numbers would settle the arguments in this case study.
-        </h2>
-        <p class="cs-lead mt-8" data-rv>
-          It hasn't launched yet, so nothing here is a result. What follows is the plan,
-          and the reason it's worth showing is that each open question in the design maps
-          onto a specific measurement that would close it.
-        </p>
-
-        <div class="cs-cards three mt-14" data-rv-group>
-          <article class="cs-card">
-            <h4>Condition-count distribution</h4>
-            <span class="role">Settles the ceiling</span>
-            <p>If about 80% of applies use one condition, the simple-case-first principle was right. If a meaningful share hit exactly three, the ceiling is binding and needs an escape hatch.</p>
-          </article>
-          <article class="cs-card">
-            <h4>Match any usage rate</h4>
-            <span class="role">Settles the logic model</span>
-            <p>Whether disjunction was understood at all. Near-zero use would confirm what testing already suggested, and justify collapsing to one control.</p>
-          </article>
-          <article class="cs-card">
-            <h4>Export volume per user</h4>
-            <span class="role">The honest measure</span>
-            <p>Every avoided export is a task the product kept. Target is a 30% drop, and it's the number I'd put in front of a commercial stakeholder.</p>
-          </article>
-        </div>
-
-        <div class="mt-16">
-          <details class="cs-more">
-            <summary>
-              <span>The full measurement plan</span>
-              <span class="hint">Success · adoption · guardrails · rollout</span>
-              <span class="mark" aria-hidden="true">+</span>
-            </summary>
-            <div class="cs-more-body">
-              <h4>Did it solve the user problem?</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Metric</th><th>Definition</th><th class="tag">Direction</th><th>Target</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Time to first relevant record</td><td class="dim">Table open until the user interacts with a target row</td><td class="tag">Down</td><td>50% lower on multi-condition tasks</td></tr>
-                    <tr><td class="tag">Filter completion rate</td><td class="dim">Filters opened versus filters applied</td><td class="tag">Up</td><td>Above 85%. Abandonment above 20% signals a comprehension failure</td></tr>
-                    <tr><td class="tag">Search success rate</td><td class="dim">Sessions ending in an action on a record versus scroll-and-leave</td><td class="tag">Up</td><td>Plus 25 percentage points</td></tr>
-                    <tr><td class="tag">Reformulation rate</td><td class="dim">Consecutive filter edits within 60 seconds of an Apply</td><td class="tag">Down</td><td>At most 1.5 per successful query. Above 3 confirms the missing result count</td></tr>
-                    <tr><td class="tag">Zero-result rate</td><td class="dim">Applies returning nothing</td><td class="tag">Down, then flat</td><td>Under 10%. Persistently high is the strongest case for the empty-state work</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Adoption and depth</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Metric</th><th>Why it matters</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Filter adoption</td><td class="dim">Percentage of table users applying at least one filter per week. Target above 60% within eight weeks.</td></tr>
-                    <tr><td class="tag">Condition-count distribution</td><td>The most decision-useful metric here.</td></tr>
-                    <tr><td class="tag">Match any usage rate</td><td class="dim">Whether disjunction was understood.</td></tr>
-                    <tr><td class="tag">Negation operator usage</td><td class="dim">Whether Does not contain and Not equals are discoverable.</td></tr>
-                    <tr><td class="tag">Saved-filter creation rate</td><td class="dim">Whether the recurrence finding was real. Target above 40% of weekly filter users create at least one.</td></tr>
-                    <tr><td class="tag">Saved-filter reuse rate</td><td>The real proof of value. A saved filter created and never re-applied is a failure. Target above five applications per saved filter per month.</td></tr>
-                    <tr><td class="tag">Type-branch usage</td><td class="dim">Date and status filtering volume against the old date-search failure rate.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Business and behavioural proxies</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Metric</th><th>What it reads as</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Export volume per user, down</td><td>The most honest measure of success. Target minus 30%.</td></tr>
-                    <tr><td class="tag">Session length down, actions up</td><td class="dim">Finding things faster, not disengaging.</td></tr>
-                    <tr><td class="tag">Support tickets about finding things, down</td><td class="dim">Direct signal.</td></tr>
-                    <tr><td class="tag">Seat expansion in table-heavy accounts, up</td><td class="dim">The long-run commercial thesis.</td></tr>
-                    <tr><td class="tag">Time-to-first-value for new users, down</td><td class="dim">Whether it's learnable, or only usable by veterans.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>Qualitative</h4>
-              <div class="cs-body opacity-80">
-                <ul>
-                  <li><strong>Task-confidence rating.</strong> "How confident are you that you saw everything?" This matters more than any satisfaction score, because it measures the emotional job the whole design rests on.</li>
-                  <li><strong>Single ease question</strong> on the filter task specifically.</li>
-                  <li><strong>A diary study</strong> with five daily users over two weeks, the only reliable way to see whether saved filters actually replaced the morning ritual.</li>
-                  <li><strong>Open-comment mining</strong> for "how many results".</li>
-                </ul>
-              </div>
-
-              <h4>Counter-metrics, what success must not break</h4>
-              <div class="cs-table">
-                <table>
-                  <thead><tr><th class="tag">Guardrail</th><th>Why</th></tr></thead>
-                  <tbody>
-                    <tr><td class="tag">Simple-lookup time must not increase</td><td class="dim">If Marco's thirty-second task got slower, the first principle failed regardless of everything else.</td></tr>
-                    <tr><td class="tag">Global search usage must not collapse</td><td class="dim">Search and filter do different jobs. Search dying means people are over-applying the heavy tool.</td></tr>
-                    <tr><td class="tag">Query latency p95</td><td class="dim">An advanced filter that's slow is not an advanced filter.</td></tr>
-                    <tr><td class="tag">Tickets about wrong results</td><td class="dim">The failure mode that destroys trust, worth more attention than any speed metric.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4>How I'd run it</h4>
-              <ol class="cs-num max-w-3xl">
-                <li><span><strong>Before launch:</strong> instrument the current table. Establish baselines for time-to-record, export volume and search reformulation. Without this, none of the above is provable.</span></li>
-                <li><span><strong>Launch:</strong> staged rollout at 10%, then 50%, then 100%, with condition-count distribution and completion rate watched daily for the first fortnight.</span></li>
-                <li><span><strong>Weeks 2 to 4:</strong> qualitative check-ins with five daily users, mining reformulation and zero-result events for patterns.</span></li>
-                <li><span><strong>Week 6:</strong> decide iteration two from evidence.</span></li>
-                <li><span><strong>Week 12:</strong> full read-out against baselines, plus the diary study on saved-filter retention.</span></li>
-              </ol>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== CLOSING ============================== -->
-    <section id="closing" data-theme="ink" class="on-dark-section">
-      <div class="wrap3 pb-24 md:pb-32">
-        <div class="grid gap-10 md:grid-cols-12">
-          <h2 class="t-display t-section md:col-span-7" data-sp>
-            Get the question-building right first, then make failure legible.
-          </h2>
-          <div class="space-y-5 opacity-75 md:col-span-4 md:col-start-9" data-rv-group>
-            <p>The happy path here is solid, and the parts I'd change are the failure states rather than the core interaction. That feels like the right shape for a feature at this stage.</p>
-            <p>The thing I'd defend hardest is the ceiling. Most filter builders let you add rows forever and let the interface degrade. This one trades reach for a guarantee. For an operations tool, where being sure matters more than being clever, that's the right trade.</p>
-          </div>
-        </div>
-
         <blockquote class="mt-20 max-w-4xl" data-sp>
-          <p class="quote3"><span class="q">“</span>Half the time I'm not looking for what's
-          there. I'm looking for what's missing.<span class="q">”</span></p>
+          <p class="quote3"><span class="q">“</span>I build the same view every morning. Same
+          three things. It takes two minutes and I've done it four hundred times.<span class="q">”</span></p>
           <footer class="kicker mt-6">Logistics supervisor, research session</footer>
         </blockquote>
 
         <a class="next3 mt-24" href="/work/ikea.html">
           <p class="kicker justify-center" data-rv>Next case study · 03 of 06</p>
-          <p class="t-display t-section mt-4">Supply chain platform for IKEA →</p>
+          <p class="t-display t-section mt-4">Traceability platform for IKEA →</p>
         </a>
       </div>
     </section>
 
-    <footer data-theme="violet">
+    <footer data-theme="blue">
       <div class="wrap3 pb-10 pt-24 md:pt-32">
         <p class="kicker" data-rv>Got a project in mind?</p>
         <h2 class="t-display t-page mt-5" data-sp>
