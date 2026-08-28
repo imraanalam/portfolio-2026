@@ -1,0 +1,556 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./tokens.css";
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: thin;
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga", "calt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color var(--duration-slow) var(--ease-out-quad),
+    color var(--duration-slow) var(--ease-out-quad);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Anything animated in is hidden by JS, not by CSS. If scripts fail, or the
+   visitor has reduced motion on, content must still be readable. */
+[data-split] {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-split] {
+    visibility: visible;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html.no-js [data-split] {
+  visibility: visible;
+}
+
+/* ==========================================================================
+   Layout primitives
+   ========================================================================== */
+
+.wrap {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+}
+.wrap-narrow {
+  width: 100%;
+  max-width: 58rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transform: translateY(-300%);
+  transition: transform var(--duration-fast) var(--ease-out-quad);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ==========================================================================
+   Site chrome
+   ========================================================================== */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem clamp(1.25rem, 5vw, 4.5rem);
+  mix-blend-mode: normal;
+  transition: transform var(--duration-base) var(--ease-out-quad),
+    background-color var(--duration-base) var(--ease-out-quad);
+}
+.nav.is-hidden {
+  transform: translateY(-105%);
+}
+.nav.is-stuck {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.nav-mark {
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.03em;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 1.75rem;
+}
+@media (min-width: 860px) {
+  .nav-links {
+    display: flex;
+  }
+}
+.nav-link {
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  transition: color var(--duration-fast) var(--ease-out-quad);
+}
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--fg);
+}
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* Declared after .btn below would be cleaner, but these need to beat .btn's
+   own display, so they carry an extra class instead of relying on order. */
+.nav .nav-burger {
+  display: inline-flex;
+}
+@media (min-width: 860px) {
+  .nav .nav-burger {
+    display: none;
+  }
+}
+.nav .nav-cta {
+  display: none;
+}
+@media (min-width: 520px) {
+  .nav .nav-cta {
+    display: inline-flex;
+  }
+}
+
+/* Mobile menu. Full-sheet rather than a dropdown: at this width the list is
+   the page, and a cramped dropdown makes targets too small to hit reliably. */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: clamp(1.5rem, 8vw, 4rem);
+  background: var(--bg);
+}
+.mobile-nav[hidden] {
+  display: none;
+}
+.mobile-nav nav {
+  display: flex;
+  flex-direction: column;
+}
+.mobile-nav nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(1.75rem, 9vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: mobile-nav-in var(--duration-base) var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--i) * 45ms + 60ms);
+}
+.mobile-nav nav a[aria-current="page"] {
+  color: var(--accent);
+}
+.mobile-nav-cta {
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+@keyframes mobile-nav-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav nav a {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out-quad),
+    border-color var(--duration-fast) var(--ease-out-quad),
+    color var(--duration-fast) var(--ease-out-quad);
+}
+.btn:hover {
+  border-color: var(--fg);
+}
+.btn-primary {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.btn-icon {
+  padding: 0.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Cursor
+   Desktop only. Pointer events never touch it, so it can never intercept a
+   click; it is a visual layer over the real cursor's position.
+   ========================================================================== */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 400;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  mix-blend-mode: normal;
+  will-change: transform;
+}
+.cursor-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-fg);
+  opacity: 0;
+  white-space: nowrap;
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Page transition veil
+   ========================================================================== */
+
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  background: var(--bg);
+  pointer-events: none;
+  clip-path: circle(0% at 50% 50%);
+}
+.veil.is-covering {
+  clip-path: circle(150% at 50% 50%);
+}
+
+/* ==========================================================================
+   Lattice placement
+   ========================================================================== */
+
+.lattice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Footer
+   The close of the argument, not a utility strip.
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(4rem, 12vh, 9rem) 2.5rem;
+  overflow: hidden;
+}
+.site-footer-lattice {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  z-index: -1;
+  opacity: 0.7;
+}
+.site-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+.site-footer-heading {
+  margin: 0.5rem 0 0;
+  max-width: 18ch;
+}
+.site-footer-mail {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 0.25rem;
+  transition: color var(--duration-fast) var(--ease-out-quad),
+    border-color var(--duration-fast) var(--ease-out-quad);
+}
+.site-footer-mail:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.site-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  width: 100%;
+  margin-top: clamp(3rem, 8vh, 6rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+.site-footer-meta nav {
+  display: flex;
+  gap: 1.25rem;
+}
+.site-footer-meta a:hover {
+  color: var(--fg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: clamp(7rem, 18vh, 11rem) clamp(3rem, 8vh, 6rem);
+  overflow: hidden;
+}
+.hero-lattice {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.85;
+  mask-image: radial-gradient(ellipse 80% 70% at 60% 45%, #000 30%, transparent 78%);
+}
+
+.hero-inner {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+@media (min-width: 1000px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.hero-headline {
+  margin: 0;
+  font-size: clamp(2.6rem, 7.4vw, 6.6rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+/* Each line is its own overflow context so the entrance can slide from
+   below the baseline without the whole block clipping. */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.hero-line > span {
+  display: block;
+}
+.hero-line-accent > span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.hero-rest {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  max-width: 34rem;
+}
+.hero-lede {
+  margin: 0;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+.hero-disciplines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-disciplines li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+}
+.hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}

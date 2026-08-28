@@ -1,16 +1,31 @@
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 
+// Multi-page build. Every route is its own HTML entry, so URLs are real,
+// meta/OG tags are per page, and Cloudflare Pages needs no SPA fallback.
+// React mounts into each entry rather than owning a client-side router.
 export default defineConfig({
-  plugins: [tailwindcss()],
+  base: '/',
+  plugins: [tailwindcss(), react()],
+  resolve: {
+    alias: {
+      '@': resolve(__dirname, 'src'),
+    },
+  },
   server: {
     port: Number(process.env.PORT) || 5175,
   },
   build: {
+    target: 'es2020',
+    cssCodeSplit: true,
     rollupOptions: {
       input: {
+        // React routes
         home: resolve(__dirname, 'index.html'),
+
+        // Legacy static routes, migrated per phase
         about: resolve(__dirname, 'about.html'),
         contact: resolve(__dirname, 'contact.html'),
         work: resolve(__dirname, 'work/index.html'),

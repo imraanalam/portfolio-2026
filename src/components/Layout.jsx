@@ -1,0 +1,37 @@
+import { useEffect } from 'react';
+import Nav from '@/components/Nav';
+import Footer from '@/components/Footer';
+import Cursor from '@/components/Cursor';
+import PageVeil from '@/components/PageVeil';
+import { useLenis } from '@/hooks/useLenis';
+import { refreshScroll } from '@/utils/motion';
+
+/**
+ * Shared shell for every page. Owns the things that must exist exactly once:
+ * smooth scrolling, the cursor, the transition veil and the site chrome.
+ */
+export default function Layout({ current, children, footer = true }) {
+  useLenis();
+
+  // Images settling changes document height, which invalidates every
+  // ScrollTrigger start/end computed before they loaded.
+  useEffect(() => {
+    const onLoad = () => refreshScroll();
+    window.addEventListener('load', onLoad);
+    document.fonts?.ready.then(refreshScroll);
+    return () => window.removeEventListener('load', onLoad);
+  }, []);
+
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <PageVeil />
+      <Cursor />
+      <Nav current={current} />
+      <main id="main">{children}</main>
+      {footer && <Footer />}
+    </>
+  );
+}
