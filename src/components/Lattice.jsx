@@ -14,9 +14,13 @@ import { gsap, EASE, prefersReducedMotion, hasFinePointer } from '@/utils/motion
  * Rendered as SVG transforms only. No WebGL, no canvas, no per-frame layout.
  */
 
-const VIEW_W = 1200;
-const VIEW_H = 600;
-const DEFAULT_CELL = 11; // unit cell edge, scaled per state
+/* The viewBox is derived from cols and rows rather than fixed, so a cell is
+   always square and the grid lines up exactly with a container of the same
+   aspect. A fixed 2:1 box cropped under "slice" and the cells drifted out of
+   register with the panel behind them. */
+const UNIT = 100;
+const DEFAULT_CELL = 26; // unit cell edge, scaled per state
+
 
 /* Deterministic pseudo-randomness. Seeded so the "scattered" state is
    identical on every load and every machine: a motif that reshuffles each
@@ -65,16 +69,24 @@ const LAYOUTS = {
     };
   },
 
-  /* Components assembling into a sheet. */
+  /* Components: the cells converge into a sheet of discrete blocks.
+     Every cell in a block lands on the same point at the same size, and the
+     overlapping alpha builds a solid card, so the state reads as named parts
+     rather than as a smear of translucent bands. */
   stack: (i, g) => {
     const col = i % g.cols;
     const row = Math.floor(i / g.cols);
-    const band = Math.floor(col / 4);
+    const bx = Math.min(2, Math.floor(col / Math.ceil(g.cols / 3)));
+    const by = Math.min(1, Math.floor(row / Math.ceil(g.rows / 2)));
+    const bw = g.w / 3;
+    const bh = g.h / 2;
     return {
-      x: (band * 4 + 2) * g.cw + (row % 3) * 6,
-      y: g.cy(i),
-      sx: 3.1, sy: 1.5,
-      o: 0.14 + (col % 4) * 0.06,
+      // A small per-row offset keeps it reading as stacked cards, not one slab.
+      x: (bx + 0.5) * bw + (row % 3) * 7,
+      y: (by + 0.5) * bh + (col % 2) * 5,
+      sx: (bw * 0.68) / g.cell,
+      sy: (bh * 0.52) / g.cell,
+      o: 0.07,
       rot: 0,
     };
   },
@@ -95,7 +107,7 @@ const LAYOUTS = {
 
   /* Resolved. */
   line: (i, g) => ({
-    x: g.cx(i), y: VIEW_H / 2, sx: 1.3, sy: 0.11, o: 0.32, rot: 0,
+    x: g.cx(i), y: g.h / 2, sx: 1.3, sy: 0.11, o: 0.32, rot: 0,
   }),
 };
 
@@ -114,18 +126,20 @@ export default function Lattice({
   const cellRefs = useRef([]);
 
   const geom = useMemo(() => {
-    const cw = VIEW_W / cols;
-    const ch = VIEW_H / rows;
+    const w = cols * UNIT;
+    const h = rows * UNIT;
+    const cw = UNIT;
+    const ch = UNIT;
     const rng = mulberry32(seed);
     // Pre-draw the sequence once so rand(i) is stable and index-addressable.
     const table = Array.from({ length: cols * rows + 1200 }, () => rng());
     return {
-      cols, rows, cw, ch,
+      cols, rows, cw, ch, cell, w, h,
       cx: (i) => ((i % cols) + 0.5) * cw,
       cy: (i) => (Math.floor(i / cols) + 0.5) * ch,
       rand: (i) => table[i % table.length],
     };
-  }, [cols, rows, seed]);
+  }, [cols, rows, seed, cell]);
 
   const count = cols * rows;
 
@@ -189,7 +203,7 @@ export default function Lattice({
   return (
     <svg
       className={className}
-      viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+      viewBox={`0 0 ${geom.w} ${geom.h}`}
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
       focusable="false"

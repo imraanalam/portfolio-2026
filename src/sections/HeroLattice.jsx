@@ -3,55 +3,55 @@ import Lattice from '@/components/Lattice';
 import { prefersReducedMotion, hasFinePointer, gsap } from '@/utils/motion';
 
 /**
- * The motif as a specimen, not as wallpaper.
+ * The motif, made honest and operable.
  *
- * The earlier version put a faint full-bleed grid behind the headline, which
- * reads as texture: the concept was only legible to someone who had already
- * been told about it. Here it is a bounded, labelled panel with chunky cells
- * that cycles through its own state vocabulary, so a visitor watches a system
- * fragment and resolve without reading a word about it.
+ * An earlier version cycled on a timer with captions asserting a story arc
+ * (ordered, then fragmented, then fixed). Two things were wrong with it. The
+ * premise was false, since products do not start ordered. And it looped, so a
+ * concept named "resolve" never resolved.
  *
- * The label is the part that makes it an argument rather than an animation.
+ * What the component actually does is arrange one fixed set of cells by
+ * different layout rules. That is also what a design system is, so the motif
+ * states the real claim: same parts, different rules. The visitor drives it,
+ * which turns a decoration into something closer to a specimen.
  */
 
-const STATES = [
-  { key: 'grid', label: 'Ordered', note: 'Every product starts here.' },
-  { key: 'scattered', label: 'Fragmented', note: 'One reasonable decision at a time.' },
-  { key: 'stack', label: 'Componentised', note: 'Parts, found and named.' },
-  { key: 'table', label: 'Structured', note: 'The interface people actually use.' },
+const RULES = [
+  { key: 'grid', label: 'Grid', note: 'The spacing scale everything sits on.' },
+  { key: 'table', label: 'Table', note: 'Rows, where most of this work lives.' },
+  { key: 'stack', label: 'Components', note: 'Parts, grouped and named.' },
+  { key: 'scale', label: 'Ramp', note: 'A token scale, small to large.' },
+  { key: 'scattered', label: 'No rule', note: 'The same parts, ungoverned.' },
 ];
 
-const DWELL = 2600;
-
 export default function HeroLattice() {
-  const [i, setI] = useState(0);
+  // Opens ungoverned and settles into the grid: one resolution, not a loop.
+  const [active, setActive] = useState('scattered');
+  const [touched, setTouched] = useState(false);
   const panelRef = useRef(null);
-  const captionRef = useRef(null);
+  const noteRef = useRef(null);
 
-  // Cycle. Paused entirely under reduced motion, where it rests on the
-  // resolved state rather than looping.
   useEffect(() => {
     if (prefersReducedMotion()) {
-      setI(3);
+      setActive('grid');
       return undefined;
     }
-    const id = setInterval(() => setI((n) => (n + 1) % STATES.length), DWELL);
-    return () => clearInterval(id);
+    const id = setTimeout(() => setActive('grid'), 900);
+    return () => clearTimeout(id);
   }, []);
 
-  // Cross-fade the caption so the label change reads as deliberate.
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
-    const el = captionRef.current;
+    const el = noteRef.current;
     if (!el) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.set(el, { opacity: 0, y: 6 });
-      gsap.to(el, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' });
+      gsap.set(el, { opacity: 0, y: 5 });
+      gsap.to(el, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' });
     }, el);
 
     return () => ctx.revert();
-  }, [i]);
+  }, [active]);
 
   useEffect(() => {
     if (!hasFinePointer() || prefersReducedMotion()) return undefined;
@@ -62,33 +62,48 @@ export default function HeroLattice() {
     const ry = gsap.quickTo(el, 'rotationX', { duration: 1.1, ease: 'power3' });
 
     const onMove = (e) => {
-      rx((e.clientX / window.innerWidth - 0.5) * 7);
-      ry((e.clientY / window.innerHeight - 0.5) * -5);
+      rx((e.clientX / window.innerWidth - 0.5) * 6);
+      ry((e.clientY / window.innerHeight - 0.5) * -4);
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     return () => window.removeEventListener('mousemove', onMove);
   }, []);
 
-  const active = STATES[i];
+  const current = RULES.find((r) => r.key === active) ?? RULES[0];
 
   return (
     <figure className="hero-specimen">
       <div className="hero-specimen-panel" ref={panelRef}>
-        {/* Chunky cells: at this count each one reads as a part of a system
-            rather than dissolving into a dot screen. */}
-        <Lattice state={active.key} cols={11} rows={7} cell={26} className="lattice" />
-
-        <div className="hero-specimen-index" aria-hidden="true">
-          {STATES.map((s, n) => (
-            <span key={s.key} className={n === i ? 'is-on' : undefined} />
-          ))}
-        </div>
+        <Lattice state={active} cols={11} rows={7} cell={26} className="lattice" />
       </div>
 
-      <figcaption className="hero-specimen-caption" ref={captionRef} aria-live="polite">
-        <span className="t-meta">{active.label}</span>
-        <span className="hero-specimen-note">{active.note}</span>
+      <figcaption className="hero-specimen-caption">
+        <p className="hero-specimen-claim">
+          Same parts. <em>Different rules.</em>
+        </p>
+
+        <div className="hero-specimen-rules" role="group" aria-label="Arrange the parts by">
+          {RULES.map((r) => (
+            <button
+              key={r.key}
+              type="button"
+              aria-pressed={active === r.key}
+              className={active === r.key ? 'is-on' : undefined}
+              onClick={() => {
+                setActive(r.key);
+                setTouched(true);
+              }}
+            >
+              {r.label}
+            </button>
+          ))}
+        </div>
+
+        <p className="hero-specimen-note" ref={noteRef} aria-live="polite">
+          {current.note}
+          {!touched && <span className="hero-specimen-hint"> Try one.</span>}
+        </p>
       </figcaption>
     </figure>
   );
