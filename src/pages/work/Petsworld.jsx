@@ -47,16 +47,32 @@ export default function Petsworld() {
         title="Customers were not shopping. They were restocking."
         lead="Surveys and interviews with pet owners, plus an audit of competitors, turned up three problems. The third one is the one that reordered the whole project."
       >
+        <CSFigure
+          src="/images/petsworld/02.webp"
+          alt="Trustpilot and app store reviews of a competing pet supplies retailer, showing complaints about delivery, expiry dates and failed OTP at delivery"
+          caption="The competitor audit started in their one-star reviews. Complaints cluster after checkout, not during it, which is the first sign that the problem is not the storefront."
+          wide
+        />
+
+        <CSFigure
+          src="/images/petsworld/03.webp"
+          alt="Two personas: Rajesh Nagpal, a software engineer in his forties, and Smriti Sharma, a marketing manager in her thirties, each with goals, frustrations and a note on how the app can help"
+          caption="Two personas, both time-poor and both buying the same things repeatedly. Quick reordering appears in each of their goals independently."
+          wide
+        />
+
         <CSCards items={PROBLEMS} columns={3} />
+
         <CSCallout>
           Discovery is what an eCommerce app is usually optimised for, and repeat
           purchase is what a pet supplies customer actually does. Designing for the
           browsing customer means designing for the minority of sessions.
         </CSCallout>
+
         <CSFigure
           src="/images/petsworld/09.webp"
-          alt="The customer journey map covering rapid reordering, order tracking and discovery"
-          caption="Three critical journeys mapped. Reordering moved to the front because it is the one that repeats."
+          alt="The customer journey map across thirteen stages from app discovery to logging out, with user thoughts, pain points, an emotional curve and opportunities at each stage"
+          caption="The journey map across thirteen stages. The emotional curve dips hardest at adding to cart and at order tracking, which is where the design effort went."
           wide
         />
       </CSSection>
@@ -68,10 +84,18 @@ export default function Petsworld() {
         lead="Once reordering is the primary job, the home screen stops being a storefront and becomes a starting point. What you bought before is the fastest route to what you want now, and it is information the app already has."
       >
         <CSCards items={DECISION} columns={2} />
+
         <CSFigure
           src="/images/petsworld/04.webp"
-          alt="Checkout and one-tap reorder flows"
-          caption="Reorder sits on the primary path. Browsing stays available one level down."
+          alt="A synthesis board: identified problems and their approaches, a wall of user needs as coloured notes, and the information architecture tree for the app"
+          caption="Problems mapped to approaches, then to an information architecture. Onboarding, Home, Categories, Search, Cart and Account, with reordering reachable from the first screen rather than buried under Categories."
+          wide
+        />
+
+        <CSFigure
+          src="/images/petsworld/05.webp"
+          alt="Pencil sketches of the onboarding and home screens beside the full task flow for onboarding, search, categories and purchase"
+          caption="Sketches first, then the task flow. The guest path exists because requiring an account before a repeat customer can reorder is the fastest way to lose them."
           wide
         />
       </CSSection>
@@ -82,9 +106,9 @@ export default function Petsworld() {
         lead="A customer who cannot see where their order is will open the app repeatedly to check, then contact support, then hesitate before the next purchase. Real-time tracking is cheaper than any of those outcomes."
       >
         <CSFigure
-          src="/images/petsworld/05.webp"
-          alt="Order tracking screens showing real-time delivery status"
-          caption="Status visible without asking for it, which removes the reason to contact support and the reason to worry."
+          src="/images/petsworld/06.webp"
+          alt="Greyscale wireframes for the splash, category, product detail, home, sign-in and categories screens"
+          caption="Wireframed in greyscale so layout arguments could not be won with colour."
           wide
         />
         <CSSplit title="Built for one hand">
@@ -102,9 +126,9 @@ export default function Petsworld() {
           </p>
         </CSSplit>
         <CSFigure
-          src="/images/petsworld/08.webp"
-          alt="Final app screens across the shopping and account experience"
-          caption="The shipped app across both platforms."
+          src="/images/petsworld/01.webp"
+          alt="The shipped app: the OTP sign-in screen beside the personalised home screen with shop-by-pet, featured products and the bottom navigation"
+          caption="The shipped app. Sign in by OTP or continue as a guest, then straight into a home screen built around what this customer buys."
           wide
         />
       </CSSection>

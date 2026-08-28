@@ -16,7 +16,7 @@ import { gsap, EASE, prefersReducedMotion, hasFinePointer } from '@/utils/motion
 
 const VIEW_W = 1200;
 const VIEW_H = 600;
-const BASE = 11; // unit cell edge, scaled per state
+const DEFAULT_CELL = 11; // unit cell edge, scaled per state
 
 /* Deterministic pseudo-randomness. Seeded so the "scattered" state is
    identical on every load and every machine: a motif that reshuffles each
@@ -106,6 +106,9 @@ export default function Lattice({
   parallax = false,
   className = '',
   seed = 7,
+  // Larger cells turn the motif from a background texture into an object you
+  // look at. The hero uses this; ambient instances keep the default.
+  cell = DEFAULT_CELL,
 }) {
   const groupRef = useRef(null);
   const cellRefs = useRef([]);
@@ -142,9 +145,9 @@ export default function Lattice({
     const reduced = prefersReducedMotion();
 
     const ctx = gsap.context(() => {
-      cells.forEach((cell, i) => {
+      cells.forEach((node, i) => {
         const t = layout(i, geom);
-        gsap.to(cell, {
+        gsap.to(node, {
           x: t.x, y: t.y,
           scaleX: t.sx, scaleY: t.sy,
           rotation: t.rot,
@@ -198,11 +201,11 @@ export default function Lattice({
             <rect
               key={i}
               ref={(el) => { cellRefs.current[i] = el; }}
-              x={-BASE / 2}
-              y={-BASE / 2}
-              width={BASE}
-              height={BASE}
-              rx="1.5"
+              x={-cell / 2}
+              y={-cell / 2}
+              width={cell}
+              height={cell}
+              rx={Math.max(1.5, cell * 0.14)}
               fill={accents.has(i) ? 'var(--lattice-active)' : 'var(--lattice-idle)'}
               opacity={t.o}
               style={{ transform: `translate(${t.x}px, ${t.y}px)` }}

@@ -65,23 +65,36 @@ export function useSplitReveal({ delay = 0, start = 'top 88%' } = {}) {
       return undefined;
     }
 
-    let split;
+    /* SplitText replaces the element's children with line wrappers, which is
+       DOM React believes it owns. Reverting twice (once on complete, once on
+       unmount) leaves React reconciling against nodes that no longer exist:
+       "removeChild: node is not a child of this node". One revert, ever. */
+    let split = null;
+    let reverted = false;
+    const revertOnce = () => {
+      if (!split || reverted) return;
+      reverted = true;
+      split.revert();
+    };
+
     const ctx = gsap.context(() => {
       split = SplitText.create(el, { type: 'lines', mask: 'lines' });
       gsap.set(el, { visibility: 'visible' });
-      gsap.from(split.lines, {
-        yPercent: 115,
+      gsap.set(split.lines, { yPercent: 115 });
+      gsap.to(split.lines, {
+        yPercent: 0,
         duration: 1,
         stagger: 0.09,
         ease: EASE.out,
         delay,
         scrollTrigger: { trigger: el, start, once: true },
-        onComplete: () => split.revert(),
+        // Unwrap once settled, so descenders are not clipped by the masks.
+        onComplete: revertOnce,
       });
     }, el);
 
     return () => {
-      split?.revert();
+      revertOnce();
       ctx.revert();
     };
   }, [delay, start]);

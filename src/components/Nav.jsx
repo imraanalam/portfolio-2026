@@ -105,28 +105,26 @@ export default function Nav({ current }) {
   return (
     <>
       <header className="nav" ref={ref}>
-        <a className="nav-mark" href="/" aria-label={`${SITE.name}, home`}>
-          {SITE.name}
-        </a>
-
-        <nav className="nav-links" aria-label="Primary">
-          {NAV.map((item) => (
-            <a
-              key={item.href}
-              className="nav-link"
-              href={item.href}
-              aria-current={isCurrent(item.label) ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="nav-actions">
-          <ThemeToggle />
-          <a className="btn btn-primary nav-cta" href={`mailto:${SITE.email}`}>
-            Let&rsquo;s talk <span aria-hidden="true">&rarr;</span>
+        <div className="nav-inner">
+          <a className="nav-mark" href="/" aria-label={`${SITE.name}, home`}>
+            {SITE.name}
           </a>
+
+          <nav className="nav-links" aria-label="Primary">
+            {NAV.map((item) => (
+              <a
+                key={item.href}
+                className="nav-link"
+                href={item.href}
+                aria-current={isCurrent(item.label) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="nav-actions">
+          <ThemeToggle />
           <button
             ref={toggleRef}
             type="button"
@@ -153,7 +151,8 @@ export default function Nav({ current }) {
                 />
               )}
             </svg>
-          </button>
+            </button>
+          </div>
         </div>
       </header>
 

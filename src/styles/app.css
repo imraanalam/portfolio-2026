@@ -91,15 +91,15 @@ html.no-js [data-split] {
 
 .wrap {
   width: 100%;
-  max-width: 88rem;
+  max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+  padding-inline: var(--container-gutter);
 }
 .wrap-narrow {
   width: 100%;
-  max-width: 58rem;
+  max-width: var(--container-narrow);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+  padding-inline: var(--container-gutter);
 }
 
 .rule {
@@ -138,7 +138,7 @@ html.no-js [data-split] {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.1rem clamp(1.25rem, 5vw, 4.5rem);
+  padding: 0;
   mix-blend-mode: normal;
   transition: transform var(--duration-base) var(--ease-out-quad),
     background-color var(--duration-base) var(--ease-out-quad);
@@ -150,6 +150,19 @@ html.no-js [data-split] {
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--rule);
+}
+
+/* The bar spans the viewport so its blurred background does, but its
+   contents sit on the same measure as every section below it. */
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 1.1rem var(--container-gutter);
 }
 
 .nav-mark {
@@ -201,14 +214,6 @@ html.no-js [data-split] {
 @media (min-width: 860px) {
   .nav .nav-burger {
     display: none;
-  }
-}
-.nav .nav-cta {
-  display: none;
-}
-@media (min-width: 520px) {
-  .nav .nav-cta {
-    display: inline-flex;
   }
 }
 
@@ -481,50 +486,55 @@ html.no-js [data-split] {
 
 /* ==========================================================================
    Hero
+   Editorial split: claim on the left, the work assembling on the right.
+   The mosaic bleeds off the right edge so the composition reads as a crop
+   of something larger rather than a framed panel.
    ========================================================================== */
 
 .hero {
   position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: 100svh;
-  padding-block: clamp(7rem, 18vh, 11rem) clamp(3rem, 8vh, 6rem);
   overflow: hidden;
-}
-.hero-lattice {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.85;
-  mask-image: radial-gradient(ellipse 80% 70% at 60% 45%, #000 30%, transparent 78%);
+  padding-block: clamp(7rem, 15vh, 9.5rem) clamp(3rem, 8vh, 5rem);
 }
 
-.hero-inner {
+.hero-grid {
   display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: end;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
 }
 @media (min-width: 1000px) {
-  .hero-inner {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  .hero-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    min-height: 78svh;
   }
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 34rem;
+}
+.hero-kicker {
+  margin: 0;
+  color: var(--accent);
 }
 
 .hero-headline {
   margin: 0;
-  font-size: clamp(2.6rem, 7.4vw, 6.6rem);
+  font-size: clamp(2.7rem, 6.2vw, 5.4rem);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.045em;
-  text-wrap: balance;
 }
-/* Each line is its own overflow context so the entrance can slide from
-   below the baseline without the whole block clipping. */
 .hero-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.04em;
+  padding-bottom: 0.05em;
 }
 .hero-line > span {
   display: block;
@@ -533,7 +543,7 @@ html.no-js [data-split] {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--accent);
 }
 
@@ -541,27 +551,14 @@ html.no-js [data-split] {
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
-  max-width: 34rem;
 }
-.hero-lede {
+.hero-who {
   margin: 0;
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.55;
   color: var(--fg-muted);
   text-wrap: pretty;
-}
-.hero-disciplines {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.hero-disciplines li {
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-full);
-  font-size: 0.78rem;
-  color: var(--fg-muted);
 }
 .hero-actions {
   display: flex;
@@ -582,6 +579,132 @@ html.no-js [data-split] {
   border-radius: var(--radius-full);
   background: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.hero-clients {
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--rule);
+}
+.hero-clients ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 2.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  /* Spread edge to edge so the row reads as a band, not a sentence. */
+  .hero-clients ul {
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+}
+.hero-clients li {
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--fg-muted);
+  transition: color var(--duration-fast) var(--ease-out-quad);
+}
+.hero-clients li:hover {
+  color: var(--fg);
+}
+
+/* --- the specimen ----------------------------------------------------
+   The motif as a bounded object you look at, rather than a texture behind
+   the text. Chunky cells, a frame, and a label naming the state.
+   -------------------------------------------------------------------- */
+
+.hero-visual {
+  position: relative;
+  perspective: 1200px;
+}
+
+.hero-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.hero-specimen-panel {
+  position: relative;
+  aspect-ratio: 11 / 7;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 100% at 50% 0%, var(--bg-raised) 0%, var(--bg-sunken) 70%);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  box-shadow: 0 30px 70px -45px rgb(0 0 0 / 0.7);
+
+  /* The ambient lattice is deliberately faint. Inside the specimen it is the
+     subject, so the cells are re-tinted against the panel rather than against
+     the page. Derived from --fg, so it holds in both themes. */
+  --lattice-idle: color-mix(in srgb, var(--fg) 62%, transparent);
+  --lattice-active: var(--accent);
+}
+/* A faint rule grid under the cells, so the panel reads as a measured
+   surface rather than an empty box. */
+.hero-specimen-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: calc(100% / 11) calc(100% / 7);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.hero-specimen-panel .lattice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-specimen-index {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: flex;
+  gap: 0.3rem;
+}
+.hero-specimen-index span {
+  width: 16px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--rule-strong);
+  transition: background-color var(--duration-base) var(--ease-out-quad);
+}
+.hero-specimen-index span.is-on {
+  background: var(--accent);
+}
+
+.hero-specimen-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.85rem;
+}
+.hero-specimen-caption .t-meta {
+  color: var(--accent);
+}
+.hero-specimen-note {
+  font-size: 0.92rem;
+  color: var(--fg-muted);
+}
+
+@media (max-width: 999px) {
+  .hero-visual {
+    order: -1;
+  }
+  .hero-specimen-panel {
+    aspect-ratio: 11 / 6;
+  }
 }
 
 /* ==========================================================================
@@ -2008,7 +2131,7 @@ html.no-js [data-split] {
   margin: clamp(2rem, 6vh, 3rem) 0 0;
   padding-left: 1.35rem;
   border-left: 3px solid var(--accent);
-  max-width: 58rem;
+  max-width: var(--container-narrow);
 }
 .cs-callout p {
   margin: 0;
@@ -2052,7 +2175,7 @@ html.no-js [data-split] {
 
 .cs-aside {
   margin: clamp(2rem, 6vh, 3rem) 0 0;
-  max-width: 58rem;
+  max-width: var(--container-narrow);
   color: var(--fg-muted);
   text-wrap: pretty;
 }

@@ -1,35 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import Lattice from '@/components/Lattice';
-import { SITE, DISCIPLINES } from '@/data/site';
+import { useEffect, useRef } from 'react';
+import HeroLattice from '@/sections/HeroLattice';
+import { SITE } from '@/data/site';
+import { CLIENTS } from '@/data/experience';
 import { gsap, EASE, prefersReducedMotion } from '@/utils/motion';
 
 /**
- * The opening. It answers who / what / why-care before any scroll, and it
- * states the positioning as a claim rather than an introduction.
- *
- * The lattice behind it runs the concept in miniature: it enters scattered
- * and resolves to a grid as the headline lands, so the visitor watches a
- * fragmented system become an ordered one before reading the sentence that
- * says exactly that.
+ * Editorial split: the claim on the left, the motif as a specimen on the
+ * right. Both columns sit on the site's shared container measure, so the
+ * hero aligns with the header above it and every section below it.
  */
 export default function Hero() {
-  const [latticeState, setLatticeState] = useState('scattered');
   const sectionRef = useRef(null);
   const headlineRef = useRef(null);
   const restRef = useRef(null);
 
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      setLatticeState('grid');
-      return undefined;
-    }
+    if (prefersReducedMotion()) return undefined;
 
-    /* Explicit set() then to(), never from().
-       from() records the element's live values as its destination, so if the
-       tween is killed mid-flight (which StrictMode's mount/cleanup/mount does
-       in development) the next run inherits a displaced element as its target
-       and the hero never arrives. gsap.context().revert() restores the inline
-       styles it wrote, so every run starts from the same place. */
     const ctx = gsap.context(() => {
       const lines = headlineRef.current.querySelectorAll('.hero-line > span');
       const rest = restRef.current.children;
@@ -37,17 +24,10 @@ export default function Hero() {
       gsap.set(lines, { yPercent: 108 });
       gsap.set(rest, { opacity: 0, y: 16 });
 
-      // Words arrive first: the first meaningful content must not wait on a
-      // decorative intro, so this completes in well under a second.
       gsap
         .timeline({ delay: 0.15 })
-        .to(lines, { yPercent: 0, duration: 0.9, stagger: 0.07, ease: EASE.out })
-        .add(() => setLatticeState('grid'), 0.35)
-        .to(
-          rest,
-          { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: EASE.out },
-          '-=0.45',
-        );
+        .to(lines, { yPercent: 0, duration: 0.95, stagger: 0.08, ease: EASE.out })
+        .to(rest, { opacity: 1, y: 0, duration: 0.7, stagger: 0.09, ease: EASE.out }, '-=0.5');
     }, sectionRef);
 
     return () => ctx.revert();
@@ -55,41 +35,50 @@ export default function Hero() {
 
   return (
     <section className="hero" ref={sectionRef}>
-      <div className="hero-lattice" aria-hidden="true">
-        <Lattice state={latticeState} cols={22} rows={12} parallax className="lattice" />
-      </div>
-
-      <div className="wrap hero-inner">
-        <h1 className="hero-headline" ref={headlineRef}>
-          <span className="hero-line"><span>Product design for</span></span>
-          <span className="hero-line"><span>systems that got</span></span>
-          <span className="hero-line hero-line-accent"><span>too complex</span></span>
-          <span className="hero-line"><span>to use.</span></span>
-        </h1>
-
-        <div className="hero-rest" ref={restRef}>
-          <p className="t-lede hero-lede">
-            I&rsquo;m {SITE.name}, a {SITE.role.toLowerCase()} working on B2B and SaaS
-            products where the hard part is not the screen, it&rsquo;s the structure
-            underneath it. Currently {SITE.current.title} at {SITE.current.company}.
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <p className="t-meta hero-kicker">
+            {SITE.current.title} at {SITE.current.company}
           </p>
 
-          <ul className="hero-disciplines" aria-label="Areas of focus">
-            {DISCIPLINES.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
+          <h1 className="hero-headline" ref={headlineRef}>
+            <span className="hero-line"><span>Complex products,</span></span>
+            <span className="hero-line hero-line-accent"><span>made obvious.</span></span>
+          </h1>
 
-          <div className="hero-actions">
-            <a className="btn btn-primary" href="/work/" data-cursor="View">
-              See the work <span aria-hidden="true">&rarr;</span>
-            </a>
-            <span className="hero-status">
-              <span className="hero-dot" aria-hidden="true" />
-              {SITE.availability}
-            </span>
+          <div className="hero-rest" ref={restRef}>
+            <p className="hero-who">
+              I&rsquo;m {SITE.name}. I design design systems and the data-heavy
+              interfaces of B2B and SaaS products, where the hard part is never
+              the screen, it&rsquo;s the structure underneath it.
+            </p>
+
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="/work/" data-cursor="View">
+                See the work <span aria-hidden="true">&rarr;</span>
+              </a>
+              <span className="hero-status">
+                <span className="hero-dot" aria-hidden="true" />
+                {SITE.availability}
+              </span>
+            </div>
           </div>
         </div>
+
+        <div className="hero-visual">
+          <HeroLattice />
+        </div>
+      </div>
+
+      {/* Full width beneath both columns: the client list is evidence for the
+          whole hero, not a footnote to the left-hand copy. */}
+      <div className="wrap hero-clients">
+        <p className="t-meta">Worked on products for</p>
+        <ul>
+          {CLIENTS.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

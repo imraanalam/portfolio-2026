@@ -57,6 +57,14 @@
   --spacing-32: 128px;
   --spacing-40: 160px;
 
+  /* --- container ---------------------------------------------------------
+     One measure for the whole site. The header, the hero and every section
+     align to the same left and right edge, so nothing is full-bleed by
+     accident. Change these two values and the entire site re-gutters.     */
+  --container-max: 82rem;
+  --container-narrow: 58rem;
+  --container-gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+
   /* --- radius ------------------------------------------------------------ */
   --radius-none: 0px;
   --radius-xs: 2px;

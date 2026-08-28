@@ -101,8 +101,8 @@ export const PROJECTS = [
     duration: '4 months',
     sector: 'eCommerce',
     tags: ['Mobile', 'eCommerce', 'Research'],
-    image: '/images/petsworld/02.webp',
-    imageAlt: 'Onboarding and home screens from the Petsworld app',
+    image: '/images/petsworld/01.webp',
+    imageAlt: 'The Petsworld app: OTP sign-in and the personalised home screen',
     metrics: [
       { value: '1-tap', label: 'Reordering' },
       { value: '3', label: 'Journeys mapped' },
