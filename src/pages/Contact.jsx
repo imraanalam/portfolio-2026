@@ -64,9 +64,9 @@ export default function Contact() {
         <div className="wrap">
           <p className="t-meta">Contact · usually replies within a day</p>
           <h1 className="t-display page-head-title" data-split ref={headingRef}>
-            Have a complex product
+            Something worth
             <br />
-            worth <em className="t-serif page-head-em">simplifying?</em>
+            <em className="t-serif page-head-em">simplifying?</em>
           </h1>
 
           <div className="contact-actions" ref={bodyRef}>

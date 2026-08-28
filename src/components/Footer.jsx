@@ -39,9 +39,9 @@ export default function Footer() {
         <p className="t-meta">Currently {SITE.availability.toLowerCase()}</p>
 
         <h2 className="t-display site-footer-heading" data-split ref={headingRef}>
-          Have a complex product
+          Something worth
           <br />
-          worth simplifying?
+          simplifying?
         </h2>
 
         <a className="site-footer-mail" href={`mailto:${SITE.email}`} data-cursor="Write">

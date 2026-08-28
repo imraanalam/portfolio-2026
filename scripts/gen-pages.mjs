@@ -79,7 +79,7 @@ export const PAGES = [
     description:
       'Open to Senior, Lead and Principal product design roles. Based in Hyderabad, working with teams globally.',
     ogTitle: 'Contact · Imraan Alam',
-    ogDescription: 'Have a complex product worth simplifying?',
+    ogDescription: 'Something worth simplifying?',
   },
 ];
 
