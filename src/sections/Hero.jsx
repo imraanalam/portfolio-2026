@@ -14,43 +14,47 @@ import { gsap, EASE, prefersReducedMotion } from '@/utils/motion';
  */
 export default function Hero() {
   const [latticeState, setLatticeState] = useState('scattered');
+  const sectionRef = useRef(null);
   const headlineRef = useRef(null);
   const restRef = useRef(null);
 
   useEffect(() => {
-    const reduced = prefersReducedMotion();
-
-    if (reduced) {
+    if (prefersReducedMotion()) {
       setLatticeState('grid');
-      gsap.set([headlineRef.current, restRef.current], { opacity: 1, y: 0 });
       return undefined;
     }
 
-    const lines = headlineRef.current?.querySelectorAll('.hero-line span');
-    const rest = restRef.current?.children;
+    /* Explicit set() then to(), never from().
+       from() records the element's live values as its destination, so if the
+       tween is killed mid-flight (which StrictMode's mount/cleanup/mount does
+       in development) the next run inherits a displaced element as its target
+       and the hero never arrives. gsap.context().revert() restores the inline
+       styles it wrote, so every run starts from the same place. */
+    const ctx = gsap.context(() => {
+      const lines = headlineRef.current.querySelectorAll('.hero-line > span');
+      const rest = restRef.current.children;
 
-    const tl = gsap.timeline({ delay: 0.15 });
+      gsap.set(lines, { yPercent: 108 });
+      gsap.set(rest, { opacity: 0, y: 16 });
 
-    // Words arrive first. The first meaningful content must not wait on a
-    // decorative intro, so this runs under a second in total.
-    tl.from(lines, {
-      yPercent: 108,
-      duration: 0.9,
-      stagger: 0.07,
-      ease: EASE.out,
-    })
-      .to({}, { duration: 0.05, onComplete: () => setLatticeState('grid') }, 0.35)
-      .from(
-        rest,
-        { opacity: 0, y: 16, duration: 0.7, stagger: 0.08, ease: EASE.out },
-        '-=0.45',
-      );
+      // Words arrive first: the first meaningful content must not wait on a
+      // decorative intro, so this completes in well under a second.
+      gsap
+        .timeline({ delay: 0.15 })
+        .to(lines, { yPercent: 0, duration: 0.9, stagger: 0.07, ease: EASE.out })
+        .add(() => setLatticeState('grid'), 0.35)
+        .to(
+          rest,
+          { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: EASE.out },
+          '-=0.45',
+        );
+    }, sectionRef);
 
-    return () => tl.kill();
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section className="hero">
+    <section className="hero" ref={sectionRef}>
       <div className="hero-lattice" aria-hidden="true">
         <Lattice state={latticeState} cols={22} rows={12} parallax className="lattice" />
       </div>

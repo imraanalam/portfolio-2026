@@ -24,11 +24,13 @@ export default defineConfig({
       input: {
         // React routes
         home: resolve(__dirname, 'index.html'),
-
-        // Legacy static routes, migrated per phase
-        about: resolve(__dirname, 'about.html'),
-        contact: resolve(__dirname, 'contact.html'),
         work: resolve(__dirname, 'work/index.html'),
+        about: resolve(__dirname, 'about.html'),
+        system: resolve(__dirname, 'system.html'),
+        playground: resolve(__dirname, 'playground.html'),
+        contact: resolve(__dirname, 'contact.html'),
+
+        // Case studies, still static HTML pending the case study template
         shipeezi: resolve(__dirname, 'work/shipeezi.html'),
         'shipeezi-filter': resolve(__dirname, 'work/shipeezi-filter.html'),
         ikea: resolve(__dirname, 'work/ikea.html'),

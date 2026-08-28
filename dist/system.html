@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Design system · Imraan Alam</title>
+  <meta name="description" content="The tokens, type scale, spacing and components this site is built from, documented live with the design decision, usage and accessibility behaviour behind each one." />
+  <link rel="canonical" href="https://imraan.co.in/system.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://imraan.co.in/system.html" />
+  <meta property="og:title" content="The design system behind this site" />
+  <meta property="og:description" content="Not a screenshot of a component library. The real thing, documented." />
+  <meta property="og:image" content="https://imraan.co.in/images/covers/shipeezi.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The design system behind this site" />
+  <meta name="twitter:description" content="Not a screenshot of a component library. The real thing, documented." />
+  <meta name="twitter:image" content="https://imraan.co.in/images/covers/shipeezi.webp" />
+
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preload" href="/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Applied before first paint so the correct theme never flashes. -->
+  <script>
+    document.documentElement.classList.remove('no-js');
+    try {
+      var t = localStorage.getItem('ia-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="/assets/system-BLxT3oqZ.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/lenis-CgRStV-j.js">
+  <link rel="modulepreload" crossorigin href="/assets/Layout-BOekGEOd.js">
+  <link rel="stylesheet" crossorigin href="/assets/Layout-COHBWUid.css">
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>

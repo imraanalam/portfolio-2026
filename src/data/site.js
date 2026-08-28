@@ -13,7 +13,7 @@ export const SITE = {
   timezone: 'Asia/Kolkata',
   availability: 'Open to Senior, Lead and Principal roles',
   current: {
-    title: 'Senior UI/UX Designer',
+    title: 'Senior Designer',
     company: 'Z2Data',
     note: 'supply chain risk and compliance intelligence',
   },
