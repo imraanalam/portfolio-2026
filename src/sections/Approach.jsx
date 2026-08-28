@@ -11,8 +11,8 @@ import { useSplitReveal, useReveal } from '@/hooks/useReveal';
 const PRINCIPLES = [
   {
     n: '01',
-    title: 'Choose the problem before solving it',
-    body: 'Most briefs arrive already framed, and the framing is usually the thing that is wrong. Petsworld asked for a better storefront and shipped a product organised around repeat purchase, because that was the behaviour the research actually found.',
+    title: 'Discover the problem before solving it',
+    body: 'Most briefs arrive already framed, and the framing is usually the thing that is wrong. Petsworld asked for a better storefront and shipped a product organised around repeat purchase, because that was the behaviour the research actually found. Nobody offered that as an option.',
     proof: 'Petsworld',
   },
   {
