@@ -48,7 +48,7 @@ export const PAGES = [
     description:
       'Product designer with a psychology background, working on enterprise, B2B and SaaS products across supply chain, logistics, healthcare and commerce.',
     ogTitle: 'About · Imraan Alam',
-    ogDescription: 'Solving the right problem is most of the job.',
+    ogDescription: 'Solving the right problem.',
     preloadSerif: true,
   },
   {

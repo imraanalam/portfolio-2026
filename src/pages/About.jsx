@@ -39,9 +39,9 @@ export default function About() {
         <div className="wrap">
           <p className="t-meta">About</p>
           <h1 className="t-display page-head-title" data-split ref={headingRef}>
-            Solving <em className="t-serif page-head-em">the right problem</em>
+            Solving
             <br />
-            is most of the job.
+            <em className="t-serif page-head-em">the right problem</em>
           </h1>
         </div>
       </section>
