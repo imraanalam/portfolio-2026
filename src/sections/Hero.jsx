@@ -48,9 +48,9 @@ export default function Hero() {
 
           <div className="hero-rest" ref={restRef}>
             <p className="hero-who">
-              I&rsquo;m {SITE.name}. I design design systems and the data-heavy
-              interfaces of B2B and SaaS products, where the hard part is never
-              the screen, it&rsquo;s the structure underneath it.
+              I&rsquo;m {SITE.name}. I design products, experiences and design
+              systems for Enterprise, B2B and SaaS products, where the hard part
+              is never the screen, it&rsquo;s the structure underneath it.
             </p>
 
             <div className="hero-actions">
