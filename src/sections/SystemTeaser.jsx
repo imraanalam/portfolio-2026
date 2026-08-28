@@ -21,9 +21,9 @@ export default function SystemTeaser() {
       <div className="wrap system-teaser-inner">
         <p className="t-meta">The design system</p>
         <h2 className="t-h1" data-split ref={headingRef}>
-          This site runs on the
+          Built on
           <br />
-          system it documents.
+          <em className="t-serif system-teaser-em">its own system.</em>
         </h2>
 
         <div className="system-teaser-body" ref={bodyRef}>

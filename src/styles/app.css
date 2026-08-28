@@ -1026,6 +1026,12 @@ html.no-js [data-split] {
 .system-teaser-inner h2 {
   margin: 0;
 }
+.system-teaser-em {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--accent);
+}
 .system-teaser-body {
   display: flex;
   flex-direction: column;
