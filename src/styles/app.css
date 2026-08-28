@@ -252,7 +252,7 @@ html.no-js [data-split] {
   animation-delay: calc(var(--i) * 45ms + 60ms);
 }
 .mobile-nav nav a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .mobile-nav-cta {
   margin-top: 2rem;
@@ -417,6 +417,12 @@ html.no-js [data-split] {
   padding-block: clamp(4rem, 12vh, 9rem) 2.5rem;
   overflow: hidden;
 }
+.site-footer.is-minimal {
+  padding-block: 0 2.5rem;
+}
+.site-footer.is-minimal .site-footer-meta {
+  margin-top: 0;
+}
 .site-footer-lattice {
   position: absolute;
   inset: auto 0 0 0;
@@ -448,7 +454,7 @@ html.no-js [data-split] {
     border-color var(--duration-fast) var(--ease-out-quad);
 }
 .site-footer-mail:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 .site-footer-meta {
@@ -521,7 +527,7 @@ html.no-js [data-split] {
 }
 .hero-kicker {
   margin: 0;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .hero-headline {
@@ -544,7 +550,7 @@ html.no-js [data-split] {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.025em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .hero-rest {
@@ -681,7 +687,7 @@ html.no-js [data-split] {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Real buttons: the point is that the visitor arranges the parts, so this
@@ -816,7 +822,7 @@ html.no-js [data-split] {
   margin: 0;
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
   font-style: italic;
 }
 .chapter-meta {
@@ -873,7 +879,7 @@ html.no-js [data-split] {
   gap: 0.5rem;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .chapter-cta span {
   transition: transform var(--duration-fast) var(--ease-out-quad);
@@ -918,7 +924,7 @@ html.no-js [data-split] {
   letter-spacing: -0.02em;
 }
 .work-all:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ==========================================================================
@@ -960,7 +966,7 @@ html.no-js [data-split] {
   color: var(--fg-subtle);
 }
 .principle.is-open .principle-n {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .principle-title {
   font-size: clamp(1.15rem, 2.6vw, 1.85rem);
@@ -970,7 +976,7 @@ html.no-js [data-split] {
   transition: color var(--duration-fast) var(--ease-out-quad);
 }
 .principle button:hover .principle-title {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .principle-mark {
   position: relative;
@@ -1056,7 +1062,7 @@ html.no-js [data-split] {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.025em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .system-teaser-body {
   display: flex;
@@ -1097,7 +1103,7 @@ html.no-js [data-split] {
 }
 .page-head-em {
   font-style: italic;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .page-head-lede {
   margin: 1.75rem 0 0;
@@ -1131,7 +1137,7 @@ html.no-js [data-split] {
 .work-row-index {
   font-size: 1.75rem;
   font-style: italic;
-  color: var(--accent);
+  color: var(--accent-text);
   line-height: 1;
 }
 .work-row-main {
@@ -1147,7 +1153,7 @@ html.no-js [data-split] {
   line-height: 1.15;
 }
 .work-row:hover .work-row-title {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .work-row-argument {
   max-width: 52ch;
@@ -1165,7 +1171,7 @@ html.no-js [data-split] {
 }
 .work-row:hover .work-row-arrow {
   transform: translateX(4px);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 @media (min-width: 900px) {
   .work-row {
@@ -1291,7 +1297,7 @@ html.no-js [data-split] {
 .timeline-role {
   margin: 0.2rem 0 0;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .timeline-note {
   margin: 0.5rem 0 0;
@@ -1374,7 +1380,7 @@ html.no-js [data-split] {
   padding-bottom: 0.2rem;
 }
 .contact-mail:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 .contact-buttons {
@@ -1670,7 +1676,7 @@ html.no-js [data-split] {
   color: var(--fg);
 }
 .demo-table th[aria-sort]:not([aria-sort="none"]) button {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .demo-table .is-numeric,
 .demo-table th.is-numeric button {
@@ -1701,7 +1707,7 @@ html.no-js [data-split] {
   background: currentColor;
 }
 .status-delayed {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
@@ -1902,7 +1908,7 @@ html.no-js [data-split] {
   cursor: pointer;
 }
 .fb-remove:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 .fb-add {
@@ -1910,7 +1916,7 @@ html.no-js [data-split] {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: var(--accent-text);
   font: inherit;
   font-size: 0.88rem;
   font-weight: 500;
@@ -2134,7 +2140,7 @@ html.no-js [data-split] {
 .cs-card-role {
   display: block;
   margin-top: 0.35rem;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .cs-card p {
   margin: 0.75rem 0 0;
@@ -2303,5 +2309,5 @@ html.no-js [data-split] {
   text-wrap: balance;
 }
 .cs-next:hover .cs-next-title {
-  color: var(--accent);
+  color: var(--accent-text);
 }

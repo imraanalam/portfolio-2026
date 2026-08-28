@@ -56,7 +56,7 @@ export default function Contact() {
   const helpRef = useReveal('stagger');
 
   return (
-    <Layout current="contact" footer={false}>
+    <Layout current="contact" footer="minimal">
       <section className="page-head contact-head">
         <div className="page-head-lattice" aria-hidden="true">
           <Lattice state="line" cols={22} rows={10} className="lattice" seed={44} />

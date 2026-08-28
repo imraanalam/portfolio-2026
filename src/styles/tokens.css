@@ -101,12 +101,17 @@
   --bg-raised: #ffffff;
   --bg-sunken: var(--color-paper-200);
   --fg: var(--color-ink-900);
-  --fg-muted: var(--color-ink-400);
-  --fg-subtle: var(--color-ink-300);
+  /* ink-400 measured 4.38:1 on --bg-sunken, just under AA for body text. */
+  --fg-muted: #5f5f6b;
+  --fg-subtle: var(--color-ink-400);
   --rule: var(--color-paper-300);
   --rule-strong: var(--color-paper-400);
   --accent: var(--color-accent-deep);
   --accent-fg: #ffffff;
+  /* A fill and a label have different contrast requirements. On paper the
+     accent fill passes as a background but fails AA as small text, so text
+     gets its own darker value. Both stay recognisably the same hue. */
+  --accent-text: #ad2d0b;
   --focus: var(--color-accent-deep);
 
   /* lattice: the visual motif reads against the page, never over it */
@@ -127,6 +132,7 @@
   --rule-strong: var(--color-ink-500);
   --accent: var(--color-accent);
   --accent-fg: var(--color-ink-900);
+  --accent-text: var(--color-accent);
   --focus: var(--color-accent);
 
   --lattice-idle: var(--color-ink-600);
@@ -148,6 +154,7 @@
     --rule-strong: var(--color-ink-500);
     --accent: var(--color-accent);
     --accent-fg: var(--color-ink-900);
+    --accent-text: var(--color-accent);
     --focus: var(--color-accent);
 
     --lattice-idle: var(--color-ink-600);

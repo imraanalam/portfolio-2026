@@ -11,7 +11,7 @@ import { useSplitReveal, useReveal } from '@/hooks/useReveal';
 const COLOUR_TOKENS = [
   '--bg', '--bg-raised', '--bg-sunken',
   '--fg', '--fg-muted', '--fg-subtle',
-  '--rule', '--rule-strong', '--accent',
+  '--rule', '--rule-strong', '--accent', '--accent-text',
 ];
 const SPACING_TOKENS = [
   '--spacing-0_5', '--spacing-1', '--spacing-1_5', '--spacing-2', '--spacing-2_5',
@@ -112,6 +112,13 @@ export default function System() {
               only: interactive state, focus, key metrics and resolved nodes in
               the lattice. It is never a decorative fill, which is what keeps it
               meaning something when it does appear.
+            </p>
+            <p>
+              It carries two values because a fill and a label have different
+              contrast requirements. On paper the accent passes as a background
+              but fails AA as small text, so <code>--accent-text</code> is a
+              darker cut of the same hue used wherever the accent colours words.
+              Flip the theme and both re-resolve.
             </p>
           </header>
 

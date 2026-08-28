@@ -10,7 +10,7 @@ import { refreshScroll } from '@/utils/motion';
  * Shared shell for every page. Owns the things that must exist exactly once:
  * smooth scrolling, the cursor, the transition veil and the site chrome.
  */
-export default function Layout({ current, children, footer = true }) {
+export default function Layout({ current, children, footer = 'full' }) {
   useLenis();
 
   // Images settling changes document height, which invalidates every
@@ -31,7 +31,7 @@ export default function Layout({ current, children, footer = true }) {
       <Cursor />
       <Nav current={current} />
       <main id="main">{children}</main>
-      {footer && <Footer />}
+      {footer !== false && <Footer minimal={footer === 'minimal'} />}
     </>
   );
 }
