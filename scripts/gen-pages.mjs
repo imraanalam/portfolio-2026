@@ -62,16 +62,6 @@ export const PAGES = [
     ogDescription: 'Not a screenshot of a component library. The real thing, documented.',
   },
   {
-    file: 'playground.html',
-    url: '/playground.html',
-    entry: '/src/entries/playground.jsx',
-    title: 'Playground · Imraan Alam',
-    description:
-      'Small interaction experiments, each drawn from a real product problem: a filter builder, a brand ramp generator and a density study.',
-    ogTitle: 'Playground · Imraan Alam',
-    ogDescription: 'Interaction experiments, each from a real product problem.',
-  },
-  {
     file: 'contact.html',
     url: '/contact.html',
     entry: '/src/entries/contact.jsx',

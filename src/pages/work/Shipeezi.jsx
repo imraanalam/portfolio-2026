@@ -1,6 +1,7 @@
 import CaseStudyPage, {
-  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSMetrics, CSQuote,
+  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSMetrics, CSQuote, CSDemo,
 } from '@/components/casestudy/CaseStudy';
+import BrandRamp from '@/components/demos/BrandRamp';
 import { getProject } from '@/data/projects';
 
 const project = getProject('shipeezi');
@@ -168,6 +169,13 @@ export default function Shipeezi() {
             so a hover state stays coherent whatever colour arrives.
           </p>
         </CSSplit>
+        <CSDemo
+          title="Try it: one hex, eleven steps"
+          note="A tenant supplies one colour and the system derives the ramp. The two checks fail independently: whether a step can carry text on the page, and whether a button painted with it keeps its label. Flip the surface and the answers change, which is exactly why an off-the-shelf theme layer cannot make this promise."
+        >
+          <BrandRamp />
+        </CSDemo>
+
         <CSSplit title="What building cost me">
           <p>
             Months, during which the product looked exactly as broken as before. More

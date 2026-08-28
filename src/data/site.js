@@ -26,8 +26,6 @@ export const SITE = {
 export const NAV = [
   { label: 'Work', href: '/work/' },
   { label: 'About', href: '/about.html' },
-  { label: 'System', href: '/system.html' },
-  { label: 'Playground', href: '/playground.html' },
   { label: 'Contact', href: '/contact.html' },
 ];
 

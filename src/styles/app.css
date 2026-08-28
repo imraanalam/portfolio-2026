@@ -306,6 +306,35 @@ html.no-js [data-split] {
   justify-content: center;
 }
 
+/* Disabled. Deliberately not a blanket opacity: fading a filled button reads
+   as "still loading" rather than "not available". Instead the fill drops out
+   entirely, so a disabled primary is visibly a different object from an
+   active one, and hover is neutralised so nothing suggests it will respond. */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--fg-subtle);
+  border-style: dashed;
+}
+.btn:disabled:hover,
+.btn[aria-disabled="true"]:hover {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--fg-subtle);
+}
+
+/* Form controls in the embedded demos inherit the same logic. */
+.fb select:disabled,
+.fb input:disabled,
+.ramp-input:disabled {
+  cursor: not-allowed;
+  color: var(--fg-subtle);
+  border-style: dashed;
+  border-color: var(--rule);
+}
+
 /* ==========================================================================
    Cursor
    Desktop only. Pointer events never touch it, so it can never intercept a
@@ -1522,43 +1551,40 @@ html.no-js [data-split] {
 }
 
 /* ==========================================================================
-   Playground
+   Embedded demos
+   Live pieces of the product, shown inside the case study that argues for
+   them rather than collected on a separate page.
    ========================================================================== */
 
-.experiments {
-  display: flex;
-  flex-direction: column;
+.cs-demo {
+  margin-top: clamp(2rem, 6vh, 3.5rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
-.experiment {
-  padding-block: clamp(3rem, 10vh, 6rem);
-  border-top: 1px solid var(--rule);
+.cs-demo > header {
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border-bottom: 1px solid var(--rule);
 }
-.experiment-head {
-  width: 100%;
-  max-width: 88rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
-  margin-bottom: 2.5rem;
+.cs-demo h3 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
-.experiment-n {
-  color: var(--accent);
-  margin-right: 0.5rem;
-}
-.experiment-title {
-  margin: 0.75rem 0 0.85rem;
-  max-width: 20ch;
-}
-.experiment-question {
-  margin: 0;
-  max-width: 58ch;
+.cs-demo-note {
+  margin: 0.6rem 0 0;
+  max-width: 68ch;
+  font-size: 0.95rem;
   color: var(--fg-muted);
   text-wrap: pretty;
 }
-.experiment-stage {
-  width: 100%;
-  max-width: 88rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+.cs-demo-stage {
+  padding: clamp(1rem, 3vw, 1.6rem);
+  background: var(--bg-sunken);
+}
+.cs-demo-stage > * {
+  max-width: none;
 }
 
 /* --- Brand ramp ------------------------------------------------------- */

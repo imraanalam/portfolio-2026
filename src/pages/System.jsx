@@ -195,6 +195,23 @@ export default function System() {
         </div>
       </section>
 
+      {/* --- The motif --------------------------------------------------- */}
+      <section className="sys-section">
+        <div className="wrap">
+          <header className="sys-head">
+            <h2 className="t-h2">The motif</h2>
+            <p>
+              The lattice running through this site is one component with six named
+              states, not a decoration redrawn per page. A system is only demonstrated
+              by its range, so the whole vocabulary is here at once rather than cycling.
+              It is seeded, so it renders identically on every load: a motif that
+              reshuffles each visit reads as noise rather than as a system.
+            </p>
+          </header>
+          <LatticeStates />
+        </div>
+      </section>
+
       {/* --- Components -------------------------------------------------- */}
       <section className="sys-section">
         <div className="wrap">
@@ -214,7 +231,7 @@ export default function System() {
               summary="One action, three levels of emphasis."
               decision="Two variants and one icon size, not a matrix. Every extra variant is a decision an engineer has to make under time pressure, and they will make it by proximity to whatever is already imported."
               usage="Primary for the single most important action on a view, and never more than one per view. Secondary for everything else. If a screen seems to need two primaries, the screen is doing two jobs."
-              a11y="Real button elements, so Enter and Space work without handlers. Focus ring is the accent at 2px with 3px offset, which clears the border radius. Hover and focus are never signalled by colour alone: the border changes weight too."
+              a11y="Real button elements, so Enter and Space work without handlers, and disabled is the real attribute rather than a class, so assistive tech skips it. Focus ring is the accent at 2px with 3px offset, which clears the border radius. Disabled is signalled by three things at once, not by colour alone: the fill drops out, the border goes dashed, and the cursor changes."
               code="Rendered by .btn, .btn-primary and .btn-icon in app.css. Colours come from --fg, --bg and --accent, so the button re-themes with the page and is never given a hard-coded value."
             >
               <div className="stage-row">
@@ -262,5 +279,34 @@ export default function System() {
         </div>
       </section>
     </Layout>
+  );
+}
+
+/* The motif's full state vocabulary, shown together. Moved here from the
+   retired playground: it documents the system rather than experimenting. */
+function LatticeStates() {
+  const states = [
+    ['scattered', 'A fragmented system'],
+    ['grid', 'Order imposed'],
+    ['table', 'The data table'],
+    ['stack', 'Components assembling'],
+    ['scale', 'The spacing ramp'],
+    ['line', 'Resolved'],
+  ];
+
+  return (
+    <div className="lattice-states">
+      {states.map(([state, label]) => (
+        <figure key={state}>
+          <div className="lattice-states-box">
+            <Lattice state={state} cols={14} rows={7} className="lattice" seed={7} />
+          </div>
+          <figcaption>
+            <code className="t-meta">{state}</code>
+            <span className="t-caption">{label}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }

@@ -154,6 +154,27 @@ export function CSSplit({ title, children }) {
   );
 }
 
+/**
+ * A working piece of the product, embedded in the argument that produced it.
+ *
+ * Deliberately labelled and framed rather than dropped in bare: an
+ * interactive widget with no stated question reads as a toy, and the point
+ * is that the reader can verify the claim the paragraph above just made.
+ */
+export function CSDemo({ title, note, children }) {
+  const ref = useReveal('rise');
+  return (
+    <section className="cs-demo" ref={ref}>
+      <header>
+        <p className="t-meta">Interactive</p>
+        <h3>{title}</h3>
+        {note && <p className="cs-demo-note">{note}</p>}
+      </header>
+      <div className="cs-demo-stage">{children}</div>
+    </section>
+  );
+}
+
 export function CSTable({ head, rows }) {
   const ref = useReveal('rise');
   return (

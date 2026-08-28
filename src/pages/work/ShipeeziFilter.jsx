@@ -1,6 +1,7 @@
 import CaseStudyPage, {
-  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSTable, CSQuote,
+  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSTable, CSQuote, CSDemo,
 } from '@/components/casestudy/CaseStudy';
+import FilterBuilder from '@/components/demos/FilterBuilder';
 import { getProject } from '@/data/projects';
 
 const project = getProject('shipeezi-filter');
@@ -203,6 +204,13 @@ export default function ShipeeziFilter() {
           status you select from a list. The error is made impossible rather than
           caught.
         </CSCallout>
+
+        <CSDemo
+          title="Try it: a query you cannot build wrong"
+          note="The column decides the operator, and the operator decides the value control. Switch a row to ETA or Status and watch the input change. Then try to add a fourth condition: the link is gone rather than disabled, because a greyed control invites a click and then explains a refusal."
+        >
+          <FilterBuilder />
+        </CSDemo>
         <CSFigure
           src="/images/shipeezi-filter/canvas.webp"
           alt="The full design canvas: every screen state of the filter flow, with the date and status column branches laid out below"
