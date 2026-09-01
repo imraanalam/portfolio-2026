@@ -103,7 +103,9 @@
   --fg: var(--color-ink-900);
   /* ink-400 measured 4.38:1 on --bg-sunken, just under AA for body text. */
   --fg-muted: #5f5f6b;
-  --fg-subtle: var(--color-ink-400);
+  /* Carries section numbers and the rail, so it is read and not merely
+     seen. ink-400 measured 3.86:1, under AA for small text. */
+  --fg-subtle: #66666f;
   --rule: var(--color-paper-300);
   --rule-strong: var(--color-paper-400);
   --accent: var(--color-accent-deep);
@@ -127,7 +129,7 @@
   --bg-sunken: #08080a;
   --fg: var(--color-paper-100);
   --fg-muted: var(--color-ink-300);
-  --fg-subtle: var(--color-ink-400);
+  --fg-subtle: var(--color-ink-200);
   --rule: var(--color-ink-600);
   --rule-strong: var(--color-ink-500);
   --accent: var(--color-accent);
@@ -149,7 +151,7 @@
     --bg-sunken: #08080a;
     --fg: var(--color-paper-100);
     --fg-muted: var(--color-ink-300);
-    --fg-subtle: var(--color-ink-400);
+    --fg-subtle: var(--color-ink-200);
     --rule: var(--color-ink-600);
     --rule-strong: var(--color-ink-500);
     --accent: var(--color-accent);

@@ -1,71 +1,78 @@
 import Layout from '@/components/Layout';
-import Lattice from '@/components/Lattice';
+import DensityControl from '@/components/DensityControl';
 import { PROJECTS } from '@/data/projects';
-import { useSplitReveal, useReveal } from '@/hooks/useReveal';
+import { useSplitReveal } from '@/hooks/useReveal';
+import { AtLeast } from '@/hooks/useDensity';
 
 /**
- * The index. Deliberately denser than the home page: this is the page you
- * land on when you already know you want to compare projects, so it favours
- * scanning over storytelling.
+ * The index as a document contents page.
+ *
+ * No cards and no thumbnails: a contents page is for deciding what to read,
+ * and a thumbnail of a dashboard tells you nothing you can decide on. Each
+ * entry gives the client, the claim and the countable facts, which is what
+ * the decision actually turns on.
  */
-function Row({ project }) {
-  const ref = useReveal('rise');
-
-  return (
-    <a className="work-row" href={project.href} ref={ref} data-cursor="View case">
-      <span className="work-row-index t-serif" aria-hidden="true">
-        {project.index}
-      </span>
-
-      <span className="work-row-main">
-        <span className="work-row-client t-meta">
-          {project.client} · {project.year}
-        </span>
-        <span className="work-row-title">{project.title}</span>
-        <span className="work-row-argument">{project.argument}</span>
-      </span>
-
-      <span className="work-row-discipline t-meta">{project.discipline}</span>
-
-      <span className="work-row-thumb" aria-hidden="true">
-        <img src={project.image} alt="" loading="lazy" decoding="async" />
-      </span>
-
-      <span className="work-row-arrow" aria-hidden="true">&rarr;</span>
-    </a>
-  );
-}
-
 export default function Work() {
-  const headingRef = useSplitReveal();
-  const ledeRef = useReveal('rise');
+  const h = useSplitReveal();
 
   return (
     <Layout current="work">
-      <section className="page-head">
-        <div className="page-head-lattice" aria-hidden="true">
-          <Lattice state="table" autoFit className="lattice" seed={19} />
-        </div>
-        <div className="wrap">
-          <p className="t-meta">Work · {PROJECTS.length} case studies</p>
-          <h1 className="t-display page-head-title" data-split ref={headingRef}>
-            Selected work
-          </h1>
-          <p className="t-lede page-head-lede" ref={ledeRef}>
-            Design systems, complex data interfaces and enterprise UX. Each case
-            study leads with the decision worth arguing about, and says plainly
-            what was measured and what was not.
+      <div className="wrap">
+        <section className="doc-section">
+          <p className="doc-num">
+            <b>§</b> &nbsp;Work &middot; {PROJECTS.length} case studies
           </p>
-        </div>
-      </section>
+          <h1 className="doc-h" data-split ref={h}>
+            Six systems that <em>got too complex.</em>
+          </h1>
+          <p className="doc-lead">
+            Each one leads with the decision worth arguing about, and says
+            plainly what was measured and what was not. Set the detail level
+            and every one of them obeys it.
+          </p>
 
-      <section className="work-rows">
-        <div className="wrap">
-          {PROJECTS.map((p) => (
-            <Row key={p.slug} project={p} />
-          ))}
-        </div>
-      </section>
+          <div className="work-lever">
+            <DensityControl />
+          </div>
+        </section>
+
+        <section className="doc-section">
+          <ol className="doc-index">
+            {PROJECTS.map((p) => (
+              <li key={p.slug}>
+                <a href={p.href} className="work-entry" data-cursor="Read">
+                  <span className="work-entry-n">{p.index}</span>
+
+                  <span className="work-entry-main">
+                    <span className="work-entry-client">
+                      {p.client} &middot; {p.year} &middot; {p.sector}
+                    </span>
+                    <span className="work-entry-title">{p.title}</span>
+                    <AtLeast level="standard">
+                      <span className="work-entry-arg">{p.argument}</span>
+                    </AtLeast>
+                  </span>
+
+                  <AtLeast level="standard">
+                    <span className="work-entry-facts">
+                      {p.metrics.map((m) => (
+                        <span key={m.label}>
+                          <b>{m.value}</b>
+                          {m.label}
+                        </span>
+                      ))}
+                    </span>
+                  </AtLeast>
+
+                  <span className="work-entry-go" aria-hidden="true">
+                    &rarr;
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </Layout>
   );
 }
