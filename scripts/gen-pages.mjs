@@ -150,7 +150,7 @@ const CASE_STUDIES = PROJECTS.filter((p) => p.migrated).map((p) => ({
   file: `work/${p.slug}.html`,
   url: p.href,
   entry: `/src/entries/work-${p.slug}.jsx`,
-  title: `${p.client} · ${p.shortTitle} · Imraan Alam`,
+  title: `${p.client} · ${p.title} · Imraan Alam`,
   description: p.argument,
   ogTitle: `${p.client} · ${p.title}`,
   // og description can run longer than the meta one; search snippets cap ~160.

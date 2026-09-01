@@ -27,7 +27,7 @@ function buildField() {
   for (const p of PROJECTS) {
     bits.push(p.client, p.sector, ...p.discipline.split(' · '));
     for (const m of p.metrics) bits.push(`${m.value} ${m.label}`);
-    for (const w of p.shortTitle.split(' ')) if (w.length > 3) bits.push(w);
+    for (const w of p.title.split(' ')) if (w.length > 3) bits.push(w);
   }
   bits.push(
     'tokens', 'variants', 'contrast', 'handoff', 'audit', 'roadmap',

@@ -10,12 +10,10 @@
 export const PROJECTS = [
   {
     slug: 'shipeezi',
-    href: '/work/shipeezi.html',
-    shortTitle: 'Design system from scratch',
-    index: '01',
+    href: '/work/shipeezi.html',    index: '01',
     year: '2025',
     client: 'Shipeezi',
-    title: 'A design system built from scratch',
+    title: 'Design system from scratch',
     argument:
       'A freight platform its customers resell under their own brand, rebuilt on one token system without the roadmap ever pausing.',
     discipline: 'Design systems · Multi-brand tokens',
@@ -36,12 +34,10 @@ export const PROJECTS = [
   },
   {
     slug: 'shipeezi-filter',
-    href: '/work/shipeezi-filter.html',
-    shortTitle: 'Advanced filter for a shipment table',
-    index: '02',
+    href: '/work/shipeezi-filter.html',    index: '02',
     year: '2025',
     client: 'Shipeezi',
-    title: "They could see their freight data. They couldn't question it",
+    title: 'Advanced filter for a shipment table',
     argument:
       'A search box and column filters became a bounded filter builder, and the ceiling on it fell out of one decision about surface.',
     discipline: 'UX research · Interaction design',
@@ -62,12 +58,10 @@ export const PROJECTS = [
   },
   {
     slug: 'ikea',
-    href: '/work/ikea.html',
-    shortTitle: 'Supply chain traceability',
-    index: '03',
+    href: '/work/ikea.html',    index: '03',
     year: '2024',
     client: 'IKEA',
-    title: 'Tracing raw materials from forest to facility',
+    title: 'Supply chain traceability platform',
     argument:
       'Twelve roles needed to see where a material was, and the record had to answer all twelve questions without being reorganised for each.',
     discipline: 'Enterprise UX · Information architecture',
@@ -88,14 +82,12 @@ export const PROJECTS = [
   },
   {
     slug: 'petsworld',
-    href: '/work/petsworld.html',
-    shortTitle: 'eCommerce app built for restocking',
-    index: '04',
+    href: '/work/petsworld.html',    index: '04',
     year: '2024',
     client: 'Petsworld',
-    title: 'Customers were not shopping. They were restocking',
+    title: 'Pet supplies eCommerce app',
     argument:
-      'Research reframed the brief: a repeat purchase problem wearing the clothes of a browsing problem.',
+      'Research found the core behaviour was repeat purchase, not browsing, so the app was reorganised around reordering.',
     discipline: 'Mobile commerce · Research',
     role: 'UI/UX Designer, research through to UI on both platforms',
     duration: '4 months',
@@ -113,12 +105,10 @@ export const PROJECTS = [
   },
   {
     slug: 'kaiser',
-    href: '/work/kaiser.html',
-    shortTitle: 'POS monitoring portal',
-    index: '05',
+    href: '/work/kaiser.html',    index: '05',
     year: '2023',
     client: 'Kaiser Permanente',
-    title: 'Monitoring a POS estate where downtime is a care problem',
+    title: 'POS monitoring portal',
     argument:
       'Admins read raw logs by hand while a register stayed down. Triage, not monitoring, turned out to be the design problem.',
     discipline: 'Enterprise UX · Operational tooling',
@@ -138,12 +128,10 @@ export const PROJECTS = [
   },
   {
     slug: 'liverpool',
-    href: '/work/liverpool.html',
-    shortTitle: 'Mobile POS for the shop floor',
-    index: '06',
+    href: '/work/liverpool.html',    index: '06',
     year: '2023',
     client: 'Liverpool',
-    title: 'A till that walks the shop floor',
+    title: 'Mobile POS for sales reps',
     argument:
       'A rep who has to walk a customer to a till often arrives without them. Every decision was settled on seconds.',
     discipline: 'Mobile POS · Retail',
