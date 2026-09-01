@@ -1,5 +1,5 @@
 import CaseStudyPage, {
-  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSMetrics,
+  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSMetrics, CSAside
 } from '@/components/casestudy/CaseStudy';
 import { getProject } from '@/data/projects';
 
@@ -90,12 +90,12 @@ export default function Liverpool() {
         title="Piloted on the floor, not in a meeting room."
         lead="In-store pilot testing with real staff during real trading shaped the final navigation and interface. A shop floor introduces conditions a usability lab never will: noise, interruption, a queue forming, and a rep who is being watched by the customer they are serving."
       >
-        <p className="cs-aside">
+        <CSAside>
           The clearest lesson was about micro-interactions. Confirmations that felt
           unnecessary in review turned out to matter a great deal in front of a
           customer, because a rep needs to know an action landed before they say it did
           out loud.
-        </p>
+        </CSAside>
       </CSSection>
 
       <CSSection tone="dark" kicker="Results" title="What shipped, and what I can defend.">

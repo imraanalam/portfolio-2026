@@ -1,5 +1,5 @@
 import CaseStudyPage, {
-  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSMetrics, CSQuote, CSDemo,
+  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSMetrics, CSQuote, CSDemo, CSAside
 } from '@/components/casestudy/CaseStudy';
 import BrandRamp from '@/components/demos/BrandRamp';
 import { getProject } from '@/data/projects';
@@ -281,12 +281,12 @@ export default function Shipeezi() {
           to work in fragments, and that is a stronger system than one that only makes
           sense once complete.
         </CSCallout>
-        <p className="cs-aside">
+        <CSAside>
           The honest cost: for months the product was half migrated, and a half-migrated
           product looks worse than a consistently old one. Two visual languages side by
           side read as carelessness. I still think it was right, because the alternative
           was a system that never shipped, but the middle was uncomfortable to defend.
-        </p>
+        </CSAside>
       </CSSection>
 
       <CSSection tone="dark" kicker="Results" title="What shipped, and what I can defend.">
@@ -315,11 +315,11 @@ export default function Shipeezi() {
             more work.
           </p>
         </CSSplit>
-        <p className="cs-aside">
+        <CSAside>
           I was the only designer on the system, but none of it would have survived
           contact with the product without the Shipeezi frontend team, who took the
           components seriously enough to argue with me about them.
-        </p>
+        </CSAside>
       </CSSection>
     </CaseStudyPage>
   );

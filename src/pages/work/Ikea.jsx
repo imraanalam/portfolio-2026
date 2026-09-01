@@ -1,5 +1,5 @@
 import CaseStudyPage, {
-  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSMetrics, CSQuote,
+  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSMetrics, CSQuote, CSAside
 } from '@/components/casestudy/CaseStudy';
 import { getProject } from '@/data/projects';
 
@@ -79,11 +79,11 @@ export default function Ikea() {
           caption="“Difficulty locating materials” becomes “real-time location updates” becomes a requirement the build can be checked against."
           wide
         />
-        <p className="cs-aside">
+        <CSAside>
           The value of the matrix was not the translation. It was that a requirement
           could be traced back to the person who raised it, which settled several later
           arguments about whether something was necessary.
-        </p>
+        </CSAside>
       </CSSection>
 
       <CSSection

@@ -1,5 +1,5 @@
 import CaseStudyPage, {
-  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSTable, CSQuote, CSDemo,
+  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSTable, CSQuote, CSDemo, CSAside
 } from '@/components/casestudy/CaseStudy';
 import FilterBuilder from '@/components/demos/FilterBuilder';
 import { getProject } from '@/data/projects';
@@ -103,11 +103,11 @@ export default function ShipeeziFilter() {
         title="The problem isn't that search is weak. It's that the interface can only hold one idea at a time."
         lead="That sentence is the moment the project changed. It moves the brief from “improve search” to “let users compose and keep a question”, and those are different products."
       >
-        <p className="cs-aside">
+        <CSAside>
           It is also what turned Columns, Group by, Sort by, Pinned items and Kanban
           view from a feature list into a coherent system. They are all answers to the
           same question: how does anyone control a table too large to scan?
-        </p>
+        </CSAside>
       </CSSection>
 
       <CSSection
@@ -226,11 +226,11 @@ export default function ShipeeziFilter() {
         lead="Eight to ten participants, moderated, sixty minutes, on realistic seeded data of a few thousand rows, enough that scrolling is not a viable strategy. Tasks were phrased as goals, never as instructions, and never naming a UI element."
       >
         <CSCards items={TESTING} columns={2} />
-        <p className="cs-aside">
+        <CSAside>
           Negation was discovered only when someone opened the operator list for another
           reason, which confirms the research finding. People do not look for what they
           cannot imagine.
-        </p>
+        </CSAside>
       </CSSection>
 
       <CSSection

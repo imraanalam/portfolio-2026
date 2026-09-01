@@ -2,6 +2,8 @@ import Layout from '@/components/Layout';
 import Lattice from '@/components/Lattice';
 import { getNext } from '@/data/projects';
 import { useSplitReveal, useReveal } from '@/hooks/useReveal';
+import { useDensity } from '@/hooks/useDensity';
+import DensityControl from '@/components/DensityControl';
 
 /**
  * Editorial case study primitives.
@@ -28,6 +30,10 @@ export function CSHero({ project }) {
           </a>{' '}
           · {project.index} of 06 · {project.year}
         </p>
+
+        <div className="cs-hero-lever">
+          <DensityControl compact />
+        </div>
 
         <h1 className="cs-hero-title" data-split ref={titleRef}>
           {project.title}
@@ -87,8 +93,10 @@ export function CSIntro({ lead, then, context, objective, role }) {
   );
 }
 
-export function CSSection({ kicker, title, lead, children, tone = 'default' }) {
+export function CSSection({ kicker, title, lead, children, tone = 'default', level = 'terse' }) {
   const titleRef = useSplitReveal();
+  const { atLeast } = useDensity();
+  if (!atLeast(level)) return null;
   return (
     <section className={`cs-section is-${tone}`}>
       <div className="wrap">
@@ -105,8 +113,10 @@ export function CSSection({ kicker, title, lead, children, tone = 'default' }) {
   );
 }
 
-export function CSCards({ items, columns = 3 }) {
+export function CSCards({ items, columns = 3, level = 'terse' }) {
   const ref = useReveal('stagger');
+  const { atLeast } = useDensity();
+  if (!atLeast(level)) return null;
   return (
     <div className={`cs-cards is-${columns}`} ref={ref}>
       {items.map((item) => (
@@ -122,13 +132,32 @@ export function CSCards({ items, columns = 3 }) {
   );
 }
 
-export function CSFigure({ src, alt, caption, wide = false }) {
+export function CSFigure({ src, alt, caption, wide = false, level = 'standard' }) {
   const ref = useReveal('pop');
+  const { atLeast } = useDensity();
+  // An artefact is evidence for a claim. At terse the claim stands alone.
+  if (!atLeast(level)) return null;
   return (
     <figure className={`cs-figure${wide ? ' is-wide' : ''}`} ref={ref}>
       <img src={src} alt={alt} loading="lazy" decoding="async" />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
+  );
+}
+
+/**
+ * Caveats, acknowledgements and the honest cost of a decision. Reference
+ * material rather than argument, so it belongs at full: a reader skimming
+ * for the decision does not need it, and a reader assessing rigour does.
+ */
+export function CSAside({ children, level = 'full' }) {
+  const ref = useReveal('rise');
+  const { atLeast } = useDensity();
+  if (!atLeast(level)) return null;
+  return (
+    <p className="cs-aside" ref={ref}>
+      {children}
+    </p>
   );
 }
 
@@ -142,8 +171,10 @@ export function CSCallout({ children }) {
 }
 
 /** Two columns: a claim on the left, the reasoning on the right. */
-export function CSSplit({ title, children }) {
+export function CSSplit({ title, children, level = 'standard' }) {
   const titleRef = useSplitReveal();
+  const { atLeast } = useDensity();
+  if (!atLeast(level)) return null;
   return (
     <div className="cs-split">
       <h3 className="cs-split-title" data-split ref={titleRef}>
@@ -161,8 +192,10 @@ export function CSSplit({ title, children }) {
  * interactive widget with no stated question reads as a toy, and the point
  * is that the reader can verify the claim the paragraph above just made.
  */
-export function CSDemo({ title, note, children }) {
+export function CSDemo({ title, note, children, level = 'standard' }) {
   const ref = useReveal('rise');
+  const { atLeast } = useDensity();
+  if (!atLeast(level)) return null;
   return (
     <section className="cs-demo" ref={ref}>
       <header>
@@ -175,8 +208,11 @@ export function CSDemo({ title, note, children }) {
   );
 }
 
-export function CSTable({ head, rows }) {
+export function CSTable({ head, rows, level = 'full' }) {
   const ref = useReveal('rise');
+  const { atLeast } = useDensity();
+  // Reference material: it belongs at full unless a page says otherwise.
+  if (!atLeast(level)) return null;
   return (
     <div className="cs-table" ref={ref}>
       <table>

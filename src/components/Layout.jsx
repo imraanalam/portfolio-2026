@@ -5,6 +5,7 @@ import Cursor from '@/components/Cursor';
 import PageVeil from '@/components/PageVeil';
 import { useLenis } from '@/hooks/useLenis';
 import { refreshScroll } from '@/utils/motion';
+import { DensityProvider } from '@/hooks/useDensity';
 
 /**
  * Shared shell for every page. Owns the things that must exist exactly once:
@@ -23,7 +24,7 @@ export default function Layout({ current, children, footer = 'full' }) {
   }, []);
 
   return (
-    <>
+    <DensityProvider>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -32,6 +33,6 @@ export default function Layout({ current, children, footer = 'full' }) {
       <Nav current={current} />
       <main id="main">{children}</main>
       {footer !== false && <Footer minimal={footer === 'minimal'} />}
-    </>
+    </DensityProvider>
   );
 }

@@ -2327,3 +2327,386 @@ html.no-js [data-split] {
 .cs-next:hover .cs-next-title {
   color: var(--accent-text);
 }
+
+/* ==========================================================================
+   REDUCTION
+   The entry, and the site's organising idea. Complexity resolving into a
+   sentence, using the site's own contents rather than decorative noise.
+   ========================================================================== */
+
+.reduction {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(6rem, 14vh, 9rem) var(--container-gutter) clamp(3rem, 8vh, 5rem);
+  overflow: hidden;
+}
+
+.reduction-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Edges fall off so the field reads as a fragment of something larger
+     rather than a rectangle that ran out of room. */
+  -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 48%, #000 42%, transparent 92%);
+  mask-image: radial-gradient(ellipse 88% 78% at 50% 48%, #000 42%, transparent 92%);
+}
+.reduction-field span {
+  position: absolute;
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  will-change: opacity, filter;
+}
+
+.reduction-line {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 20ch;
+  font-size: clamp(2.6rem, 8.2vw, 8rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-align: center;
+  text-wrap: balance;
+}
+.reduction-line span {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+/* The second clause is the resolved half, so it carries the accent. */
+.reduction-line .is-second {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+}
+
+/* ==========================================================================
+   The density lever
+   ========================================================================== */
+
+.density {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.density-legend {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+.density-rail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+/* The rail is presentational: the control is three radios. */
+.density-rail::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 5px;
+  height: 1px;
+  background: var(--rule-strong);
+}
+.density-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  flex: 1 1 0;
+  padding: 0 0.75rem 0 0;
+  border: 0;
+  background: none;
+  color: var(--fg-subtle);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-align: left;
+  transition: color var(--duration-fast) var(--ease-out-quad);
+}
+.density-step:last-child {
+  flex: 0 0 auto;
+  padding-right: 0;
+}
+.density-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  transition: background-color var(--duration-fast) var(--ease-out-quad),
+    border-color var(--duration-fast) var(--ease-out-quad),
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+.density-step:hover {
+  color: var(--fg);
+}
+.density-step:hover .density-dot {
+  border-color: var(--fg);
+}
+.density-step.is-on {
+  color: var(--fg);
+}
+.density-step.is-on .density-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.25);
+}
+.density-step:focus-visible {
+  outline: none;
+}
+.density-step:focus-visible .density-dot {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.density-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+}
+
+.density.is-compact .density-rail::before {
+  display: none;
+}
+.density.is-compact .density-step {
+  flex: 0 0 auto;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+}
+.density.is-compact .density-step.is-on {
+  border-color: var(--rule-strong);
+}
+.density.is-compact .density-dot {
+  width: 7px;
+  height: 7px;
+}
+
+/* ==========================================================================
+   Handoff
+   The beat straight after the reduction, where the lever changes hands.
+   ========================================================================== */
+
+/* Enters after the reduction has resolved, on its own clock. Never gated on
+   a JavaScript callback: content that only appears when an animation reports
+   success is content that can silently never appear at all. */
+.handoff {
+  padding-block: 0 clamp(4rem, 12vh, 7rem);
+  animation: handoff-in var(--duration-slow) var(--ease-out-expo) 1.55s both;
+}
+@keyframes handoff-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .handoff {
+    animation: none;
+  }
+}
+
+.handoff-inner {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding-top: clamp(2rem, 6vh, 3.5rem);
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 900px) {
+  .handoff-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+  }
+}
+.handoff-who {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.handoff-lever {
+  max-width: 26rem;
+}
+.handoff-clients {
+  grid-column: 1 / -1;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.handoff-clients ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 2rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .handoff-clients ul {
+    justify-content: space-between;
+  }
+}
+.handoff-clients li {
+  font-size: clamp(0.88rem, 1.1vw, 1rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--fg-muted);
+}
+
+/* ==========================================================================
+   Tuner
+   Six projects in one stack. Attention is what gets allocated, not presence.
+   ========================================================================== */
+
+.tuner {
+  padding-block: clamp(3rem, 10vh, 6rem);
+  border-top: 1px solid var(--rule);
+}
+.tuner-head {
+  margin-bottom: clamp(2rem, 6vh, 3.5rem);
+}
+.tuner-title {
+  margin: 0.7rem 0 0;
+  font-size: clamp(2rem, 5.4vw, 4.2rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+}
+.tuner-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+}
+
+.tuner-body {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+@media (min-width: 1000px) {
+  .tuner-body {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+}
+
+/* The stage echoes the focused row. Purely visual: the list is the control. */
+.tuner-stage {
+  display: none;
+}
+@media (min-width: 1000px) {
+  .tuner-stage {
+    position: sticky;
+    top: 22vh;
+    display: grid;
+    min-height: 20rem;
+  }
+}
+.tuner-layer {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  will-change: opacity, transform, filter;
+}
+.tuner-layer-index {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.8;
+  color: var(--accent-text);
+}
+.tuner-layer-client {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.tuner-layer-title {
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+  max-width: 20ch;
+}
+
+.tuner-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.tuner-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: 0.5rem 1.25rem;
+  align-items: baseline;
+  padding: clamp(1rem, 2.6vh, 1.6rem) 0;
+  border-bottom: 1px solid var(--rule);
+  transition: padding-inline var(--duration-base) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-quad);
+}
+.tuner-row.is-on {
+  padding-inline: 0.65rem;
+}
+.tuner-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.tuner-row-client {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+.tuner-row-title {
+  font-size: clamp(1.05rem, 2.1vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.tuner-row.is-on .tuner-row-title {
+  color: var(--accent-text);
+}
+.tuner-row-argument {
+  max-width: 52ch;
+  font-size: 0.92rem;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+.tuner-row-index,
+.tuner-row-meta {
+  color: var(--fg-subtle);
+}
+
+/* Terse strips the stage as well: at that level the list is the whole page. */
+:root[data-density="terse"] .tuner-stage {
+  display: none;
+}
+
+/* The lever sits with the case study's own metadata, not in the chrome:
+   it is a property of this document, not of the site. */
+.cs-hero-lever {
+  margin-top: 1.25rem;
+}

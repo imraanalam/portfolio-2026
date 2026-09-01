@@ -1,5 +1,5 @@
 import CaseStudyPage, {
-  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSMetrics,
+  CSIntro, CSSection, CSCards, CSFigure, CSCallout, CSSplit, CSMetrics, CSAside
 } from '@/components/casestudy/CaseStudy';
 import { getProject } from '@/data/projects';
 
@@ -130,13 +130,13 @@ export default function Kaiser() {
           caption="Editing a role rather than a person. The same change applies everywhere it should, and only there."
           wide
         />
-        <p className="cs-aside">
+        <CSAside>
           Per-person permissions drift. Someone covers a shift, gets an extra
           permission, and keeps it. Standardising on roles made access changes
           reviewable, and it removed the category of configuration error where a
           well-meaning admin grants slightly more than they meant to at the end of a
           long incident.
-        </p>
+        </CSAside>
         <CSSplit title="Validated with the people who would use it">
           <p>
             Stakeholder walkthroughs with working prototypes refined the interaction
